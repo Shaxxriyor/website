@@ -87,6 +87,8 @@ h3 {
 .day-card__num,
 .vunit__num,
 .stat__value,
+.mini-stats__value,
+.activity__value,
 .marathon__count,
 .mgrid__count {
   font-weight: 900;
@@ -94,7 +96,8 @@ h3 {
 }
 .marathon__title,
 .profile__name,
-.day-card__name {
+.day-card__name,
+.empty__title {
   font-weight: 800;
 }
 .label {
@@ -207,6 +210,168 @@ h3 {
 .mgrid__day.is-strong {
   color: var(--forest);
   background: var(--lime);
+}
+
+/* ---------- Section pages (tabs) ---------- */
+
+/* The header card at the top of every tab: heavy title, lime icon tile */
+.marathon__head {
+  gap: 18px;
+  padding: 20px 24px 20px 20px;
+  border-radius: var(--r-xl);
+}
+.marathon__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  color: var(--forest);
+  background: var(--lime);
+  box-shadow: none;
+  transition: transform 0.5s var(--spring);
+}
+.marathon__head:hover .marathon__icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+.marathon__title {
+  font-size: clamp(26px, 3.6cqi, 38px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.marathon__intro .muted-sm {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* Day, unit and book cards: flat section colour, bigger corners, a playful lift */
+.day-card,
+.vunit,
+.vbook {
+  border-radius: var(--r-lg);
+  box-shadow: none;
+}
+.day-card,
+.vbook {
+  background: var(--tone, var(--panel));
+}
+.day-card:hover,
+.vunit:hover,
+.vbook:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: 0 22px 36px -24px color-mix(in srgb, var(--tone-deep, #6a6d68) 70%, #000);
+}
+.day-card .day-card__status,
+.vunit .day-card__status {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.75);
+}
+.day-card__num {
+  font-size: 44px;
+}
+.vbook {
+  padding: 18px 20px;
+}
+.vbook .vbook__title,
+.vbook > :first-child {
+  font-weight: 800;
+}
+.vbook.is-active {
+  box-shadow: inset 0 0 0 2.5px var(--ink);
+}
+
+/* Practice list rows: white pills with a coloured badge that tilts on hover */
+.plib {
+  gap: 10px;
+}
+.plib__item {
+  padding: 10px 16px 10px 10px;
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--highlight);
+}
+.plib__item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--highlight), var(--shadow-md);
+}
+.plib__no {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: none;
+  transition: transform 0.5s var(--spring);
+}
+.plib__item:hover .plib__no {
+  transform: rotate(-8deg) scale(1.06);
+}
+.plib__text > :first-child {
+  font-weight: 700;
+}
+
+/* Search and filter chips */
+.search {
+  height: 48px;
+  background: var(--panel);
+  box-shadow: var(--highlight);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.search input {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--panel);
+  box-shadow: var(--highlight);
+}
+.chip.is-active {
+  color: #fff;
+  background: var(--ink);
+  box-shadow: none;
+}
+
+/* Secondary buttons: white with a hairline; disabled ones read as unfinished, not grey */
+.btn--glass {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.btn--glass:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.btn:disabled {
+  opacity: 1;
+  color: var(--muted);
+  background: var(--panel-solid);
+  box-shadow: none;
+}
+
+/* Sign-up and sign-in: the main action is lime */
+.student-signin__btn:not(:disabled) {
+  color: var(--forest);
+  background: var(--lime);
+}
+.student-signin__btn:hover:not(:disabled) {
+  background: var(--lime-hover);
+  box-shadow: 0 14px 28px -14px rgba(22, 51, 0, 0.55);
+}
+.login__title {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.login__mark {
+  background: var(--lime);
+  color: var(--forest);
 }
 
 /* ---------- 2. Home ---------- */
@@ -793,6 +958,26 @@ h3 {
   }
   .tab-pane {
     animation: pane-in 0.45s var(--out) both;
+  }
+  /* Tab pages: the first cards of every grid and list rise in one after another */
+  .day-card,
+  .vunit,
+  .vbook,
+  .plib > li {
+    animation: card-in 0.6s var(--out) both;
+  }
+  .day-card:nth-child(2), .vunit:nth-child(2), .vbook:nth-child(2), .plib > li:nth-child(2) { animation-delay: 0.04s; }
+  .day-card:nth-child(3), .vunit:nth-child(3), .plib > li:nth-child(3) { animation-delay: 0.08s; }
+  .day-card:nth-child(4), .vunit:nth-child(4), .plib > li:nth-child(4) { animation-delay: 0.12s; }
+  .day-card:nth-child(5), .vunit:nth-child(5), .plib > li:nth-child(5) { animation-delay: 0.16s; }
+  .day-card:nth-child(6), .vunit:nth-child(6), .plib > li:nth-child(6) { animation-delay: 0.2s; }
+  .day-card:nth-child(7), .vunit:nth-child(7), .plib > li:nth-child(7) { animation-delay: 0.24s; }
+  .day-card:nth-child(8), .vunit:nth-child(8), .plib > li:nth-child(8) { animation-delay: 0.28s; }
+  .day-card:nth-child(9), .vunit:nth-child(9), .plib > li:nth-child(9) { animation-delay: 0.32s; }
+  .day-card:nth-child(10), .vunit:nth-child(10), .plib > li:nth-child(10) { animation-delay: 0.36s; }
+  .day-card:nth-child(n + 11), .vunit:nth-child(n + 11), .plib > li:nth-child(n + 11) { animation-delay: 0.4s; }
+  .marathon__head {
+    animation: rise-soft 0.6s var(--out) both;
   }
   /* Sections below the fold reveal as they scroll in (they start visible
      without JavaScript: only data-in="false" hides them) */

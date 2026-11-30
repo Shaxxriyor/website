@@ -12,5 +12,8 @@ export default defineConfig(({ mode }) => {
     // Relative base so the build also works from a subfolder on other hosts.
     base: './',
     plugins: [react(), devApi()],
+    // No PostCSS here; saying so stops Vite from picking up a postcss.config
+    // from a parent folder (one in the home folder broke local builds).
+    css: { postcss: {} },
   };
 });

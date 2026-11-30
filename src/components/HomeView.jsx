@@ -1,7 +1,8 @@
 import { navigate } from '../lib/router.js';
 import { CategoryTabs } from './CategoryTabs.jsx';
 import { CourseCard } from './CourseCard.jsx';
-import { FeaturedCourse } from './FeaturedCourse.jsx';
+import { StreakHero } from './StreakHero.jsx';
+import { UzbekBand, RatingTeaser, CloseBand } from './HomeSections.jsx';
 import { MarathonView } from './MarathonView.jsx';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { VocabularyView } from './VocabularyView.jsx';
@@ -32,14 +33,18 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
         <span className="brand__tag">IELTS Reading & Listening</span>
       </a>
 
-      <div className="hero">
-        <h1 className="hero-title">
-          Prepare with{' '}
-          <br />
-          the best
-        </h1>
-        <p className="hero-sub">IELTS Reading and Listening in CDI format: daily marathons, real exam tests and vocabulary, with every score saved for your teacher</p>
-      </div>
+      {tab === 'all' ? (
+        <StreakHero results={results} />
+      ) : (
+        <div className="hero">
+          <h1 className="hero-title">
+            Prepare with{' '}
+            <br />
+            the best
+          </h1>
+          <p className="hero-sub">IELTS Reading and Listening in CDI format: daily marathons, real exam tests and vocabulary, with every score saved for your teacher</p>
+        </div>
+      )}
 
       <CategoryTabs items={categories} active={tab} onChange={setTab} />
 
@@ -72,25 +77,21 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
           </div>
         ) : (
           <>
-            <section aria-labelledby="popular-title">
-              <div className="section-head">
-                <h2 id="popular-title" className="label">Most popular</h2>
+            <section aria-labelledby="practice-title" className="pick">
+              <div className="pick__head">
+                <h2 id="practice-title" className="pick__title">Pick your practice</h2>
+                <p className="pick__sub">Every format opens on the CDI screen with the real timer. Finish it and the score is saved.</p>
               </div>
-              <div className="course-grid">
-                {popularCourses.map((c) => (
-                  <CourseCard key={c.id} course={c} onOpen={setTab} />
+              <div className="course-grid course-grid--bold">
+                {popularCourses.map((c, i) => (
+                  <CourseCard key={c.id} course={c} onOpen={setTab} index={i} />
                 ))}
               </div>
             </section>
 
-            {readingMarathon.days.length > 0 && (
-              <section aria-labelledby="featured-title">
-                <div className="section-head">
-                  <h2 id="featured-title" className="label">Featured</h2>
-                </div>
-                <FeaturedCourse results={results} />
-              </section>
-            )}
+            <UzbekBand />
+            <RatingTeaser />
+            {readingMarathon.days.length > 0 && <CloseBand />}
           </>
         )}
       </div>

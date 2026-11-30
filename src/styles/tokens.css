@@ -1,72 +1,84 @@
-/* READING_CDI design tokens: paper surfaces and graphite text, a soft colour for
-   each section (mint, peach, rose, lilac), and the red tick of the logo as the accent. */
+/* READING_CDI design tokens — "Streak" direction.
+   A pale sage page, near-black ink, lime as the brand colour (always with deep-green
+   text on it, never as text itself), and one bright fill per section. Heavy Urbanist
+   for numbers and headings, DM Mono for small data. Token names are kept from the
+   previous theme so every existing component picks the new look up. */
 :root {
-  /* Canvas: one warm-grey ramp */
-  --bg-mint: #f6f4f0; /* page */
-  --bg-mint-2: #f6f4f0;
-  --shell: #f6f4f0;
+  /* Canvas */
+  --bg-mint: #f4f7f1; /* page */
+  --bg-mint-2: #eef3ea;
+  --shell: #f4f7f1;
   --panel: #ffffff; /* card */
-  --panel-solid: #efebe4; /* raised: active row, input, chip */
+  --panel-solid: #e6ece1; /* raised: active row, input, chip */
   --white: #ffffff;
   --white-glass: #ffffff;
 
-  /* Ink: three text roles */
-  --ink: #1f1b16;
-  --ink-2: #5e554a;
-  --muted: #776e62;
-  --line: rgba(31, 27, 22, 0.08);
+  /* Ink */
+  --ink: #0e0f0c;
+  --ink-2: #454745;
+  --muted: #6a6d68;
+  --line: rgba(14, 15, 12, 0.09);
 
-  /* Section colours: each section has its own soft colour (flat, no gradients).
-     --x is the card fill, --x-deep the filled cells, bars and chart series. */
-  --rose: #fbe0dc;
-  --rose-deep: #ef9d95;
-  --peach: #fdebd2;
-  --peach-deep: #f4bd73;
-  --lilac: #e6e2fb;
-  --lilac-deep: #a99ff0;
-  --mint: #daf3e7;
-  --mint-deep: #73cfa6;
-  --sky: #ddecfb;
-  --sky-deep: #8ebfec;
-  --lemon: #f8f0c6;
-  --lemon-deep: #e3c548;
+  /* Brand: lime with deep-green ink */
+  --lime: #9fe870;
+  --lime-hover: #b6f28f;
+  --lime-pale: #e2f6d5;
+  --forest: #163300; /* text on lime, the dark streak card */
+  --sage: #c5edab; /* light text on forest */
 
-  /* Chart series: one colour per kind of practice */
-  --chart-reading: #a99ff0;
-  --chart-listening: #ef9d95;
-  --chart-vocabulary: #f4bd73;
-  --chart-mock: #73cfa6;
-  --chart-other: #e4ddd3;
+  /* Section colours: --x is the card fill, --x-deep the filled cells, bars and chart series. */
+  --rose: #ffd3b4; /* Reading Practice: peach-orange */
+  --rose-deep: #ff9a52;
+  --peach: #ffe590; /* Listening Marathon: sun */
+  --peach-deep: #f2b800;
+  --lilac: #bfeaff; /* Listening Practice: sky */
+  --lilac-deep: #38b6f0;
+  --mint: #c9f3a8; /* Reading Marathon: lime */
+  --mint-deep: #6fcf3a;
+  --sky: #d3e8ff; /* Vocabulary, Prediction: cornflower */
+  --sky-deep: #5b9cf5;
+  --lemon: #fff3c4; /* Mock tests */
+  --lemon-deep: #ffd11a;
 
-  --sand: #efebe4;
-  --sand-deep: #ddd5c9;
-  --danger: #c8322b;
-  --success: #1f8a55;
+  /* Chart series */
+  --chart-reading: #6fcf3a;
+  --chart-listening: #38b6f0;
+  --chart-vocabulary: #ff9a52;
+  --chart-mock: #f2b800;
+  --chart-other: #dfe5da;
 
-  /* Accent: the red of the logo's tick (4.9:1 on white) */
-  --accent: #d6282f;
-  --accent-ink: #b61f25;
-  --accent-red: #d6282f;
-  --brand-red: #d6282f;
-  --star: #d6282f;
+  --sand: #e6ece1;
+  --sand-deep: #d2dacb;
+  --danger: #d03238;
+  --success: #2ead4b;
 
-  /* Shape */
-  --r-xl: 20px;
-  --r-lg: 16px;
-  --r-md: 12px;
-  --r-sm: 8px;
-  --r-ctl: 10px;
+  /* Accent: a readable deep green for text, rings and small fills (5.6:1 on white).
+     Lime itself is --lime and only ever sits behind --forest text. */
+  --accent: #2f7d14;
+  --accent-ink: #235f0f;
+  --accent-red: #d03238; /* notification dots */
+  --brand-red: #2f7d14; /* the wordmark's underscore */
+  --star: #f2b800;
+
+  /* Shape: big soft cards, pill controls */
+  --r-xl: 28px;
+  --r-lg: 24px;
+  --r-md: 20px;
+  --r-sm: 10px;
+  --r-ctl: 14px;
   --r-pill: 999px;
 
-  /* Depth: neutral, small */
-  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
-  --shadow-md: 0 8px 24px rgba(31, 27, 22, 0.06);
-  --shadow-lg: 0 8px 24px rgba(31, 27, 22, 0.08);
-  --highlight: inset 0 0 0 1px rgba(31, 27, 22, 0.08); /* a hairline, not a glass sheen */
+  /* Depth: almost flat; lift comes from motion, not shadow */
+  --shadow-sm: 0 1px 2px rgba(14, 15, 12, 0.05);
+  --shadow-md: 0 16px 32px -18px rgba(14, 15, 12, 0.35);
+  --shadow-lg: 0 24px 48px -28px rgba(14, 15, 12, 0.3);
+  --highlight: inset 0 0 0 1px rgba(14, 15, 12, 0.06);
 
-  /* Motion: one curve */
+  /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* a small overshoot */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --font: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }

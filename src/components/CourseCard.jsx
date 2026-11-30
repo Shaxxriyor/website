@@ -1,13 +1,15 @@
 import { ArrowRight } from './Icons.jsx';
+import { CountUp } from '../lib/motion.jsx';
 
 /** Home page course card: opens its tab, or shows "Coming soon" when there is nothing yet. */
-export function CourseCard({ course, onOpen }) {
+export function CourseCard({ course, onOpen, index = 0 }) {
   const { tone, icon: Icon, figure, unit, title, meta, tab } = course;
   const ready = Boolean(tab);
   const Tag = ready ? 'button' : 'article';
   return (
     <Tag
       className={`course-card tone-${tone} ${ready ? '' : 'is-soon'}`}
+      style={{ '--i': index }}
       {...(ready ? { type: 'button', onClick: () => onOpen(tab) } : {})}
     >
       <span className="course-card__head">
@@ -19,7 +21,7 @@ export function CourseCard({ course, onOpen }) {
 
       {figure && (
         <span className="course-card__figure">
-          <span className="num">{figure}</span> {unit}
+          <CountUp value={figure} className="num" /> <span className="course-card__unit">{unit}</span>
         </span>
       )}
       <span className="course-card__title">{title}</span>

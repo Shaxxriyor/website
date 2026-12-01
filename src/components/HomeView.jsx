@@ -4,6 +4,7 @@ import { CourseCard } from './CourseCard.jsx';
 import { StreakHero } from './StreakHero.jsx';
 import { UzbekBand, RatingTeaser, CloseBand } from './HomeSections.jsx';
 import { LivePulse } from './LivePulse.jsx';
+import { LiveShowcase } from './LiveShowcase.jsx';
 import { useSpotlight } from '../lib/motion.jsx';
 import { MarathonView } from './MarathonView.jsx';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
@@ -103,6 +104,7 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
               </div>
             </section>
 
+            <LiveShowcase />
             <UzbekBand />
             <RatingTeaser />
             {readingMarathon.days.length > 0 && <CloseBand />}

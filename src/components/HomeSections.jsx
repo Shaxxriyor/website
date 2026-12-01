@@ -1,16 +1,10 @@
 import { ArrowRight } from './Icons.jsx';
 import { readingMarathon } from '../data/mock.js';
 import { useReveal } from '../lib/motion.jsx';
+import { ParaphraseMorph } from './LiveShowcase.jsx';
 
-// Real paraphrase pairs from a Reading Marathon answer key: the question's words,
-// the passage's words, and the Uzbek meaning students see in the review.
-const PAIRS = [
-  { q: 'had a negative effect on', p: 'suffered from predation by', uz: 'salbiy taʼsir koʻrsatdi' },
-  { q: 'pose a risk to', p: 'at risk from', uz: 'xavf tugʻdiradi' },
-  { q: 'plenty of food', p: 'an ample food supply', uz: 'ozuqa koʻp' },
-];
-
-/** Dark band: the Uzbek support that comes with every Reading Marathon passage. */
+/** Dark band: the Uzbek support that comes with every Reading Marathon passage, with real
+ *  paraphrase pairs from a marathon review morphing through on their own. */
 export function UzbekBand() {
   const ref = useReveal();
   return (
@@ -24,20 +18,7 @@ export function UzbekBand() {
           paraphrased in the text.
         </p>
       </div>
-      <ol className="uz-pairs" aria-label="Paraphrases from a Reading Marathon review">
-        {PAIRS.map((x, n) => (
-          <li key={x.q} className="uz-pair" style={{ '--i': n }}>
-            <span className="uz-pair__q">{x.q}</span>
-            <span className="uz-pair__arrow" aria-hidden="true">
-              <ArrowRight size={14} />
-            </span>
-            <span className="uz-pair__p">{x.p}</span>
-            <span className="uz-pair__uz" lang="uz">
-              {x.uz}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <ParaphraseMorph />
     </section>
   );
 }

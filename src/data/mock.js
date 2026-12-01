@@ -12,6 +12,8 @@ import { LISTENING_QUESTIONS, READING_QUESTIONS } from '../lib/marathons.js';
 import { MOCKS } from '../lib/mocks.js';
 import { predictionListening } from './predictionListening.js';
 import { predictionReading } from './predictionReading.js';
+import { readingPractice } from './readingPractice.js';
+import { listeningPractice } from './listeningPractice.js';
 
 // Static files in /public are served next to index.html, wherever it lives.
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
@@ -82,7 +84,7 @@ export const popularCourses = [
     category: 'Reading Practice',
     skill: 'reading',
     icon: ReadingIcon,
-    figure: '137',
+    figure: String(readingPractice.length),
     unit: 'passages',
     title: 'Reading Practice',
     meta: 'Real exam passages 1, 2 and 3, 13 to 14 questions each',
@@ -94,7 +96,7 @@ export const popularCourses = [
     category: 'Listening Practice',
     skill: 'listening',
     icon: ListeningIcon,
-    figure: '101',
+    figure: String(listeningPractice.length),
     unit: 'tests',
     title: 'Listening Practice',
     meta: 'Full IELTS Listening tests with audio and transcripts',

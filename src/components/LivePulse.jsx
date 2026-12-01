@@ -10,21 +10,26 @@ const SHOWN = 12; // newest entries the strip cycles through
 const STEP_MS = 4500; // time each entry stays on screen
 const REFRESH_MS = 45000;
 
+const TELEGRAM = 'https://t.me/READING_CDI';
+
 /**
  * The home page's "Live" strip: how many students practised today, and the newest
- * activity cycling past, refreshed while the page is open. The feed is only for
- * signed-in students and the teacher, so it renders nothing for visitors.
+ * activity cycling past, refreshed while the page is open. Everyone sees it: signed-in
+ * students and the teacher get full names and profile links, visitors get the server's
+ * short-name copy ("Malika R.") with no profile to open.
  */
 export function LivePulse({ meId = null }) {
   const [items, setItems] = useState(null);
+  const [publicCount, setPublicCount] = useState(null); // visitors: counted by the server
   const [at, setAt] = useState(0);
   const [paused, setPaused] = useState(false);
   const [, tick] = useState(0); // re-render so "2 min ago" stays true
 
   const load = useCallback(async () => {
     try {
-      const { feed } = await api.activityFeed();
-      setItems(feed);
+      const data = await api.activityFeed();
+      setItems(data.feed ?? []);
+      setPublicCount(data.public ? data.students_today ?? 0 : null);
     } catch {
       setItems((x) => x ?? []);
     }
@@ -50,9 +55,13 @@ export function LivePulse({ meId = null }) {
   if (!items || !items.length) return null;
 
   const today = tashkentDay(new Date().toISOString());
-  const studentsToday = new Set(items.filter((e) => tashkentDay(e.at) === today).map((e) => e.student_id)).size;
+  const studentsToday =
+    publicCount ?? new Set(items.filter((e) => tashkentDay(e.at) === today).map((e) => e.student_id)).size;
   const e = recent[at % recent.length];
   const x = describe(e);
+  const isVisitor = publicCount != null;
+  // Visitors' entries carry no student id: the line is plain text, not a profile link.
+  const Item = e.student_id ? 'a' : 'div';
 
   return (
     <section
@@ -72,8 +81,12 @@ export function LivePulse({ meId = null }) {
       </span>
 
       {/* Keyed by entry, so each new one plays the slide-in. */}
-      <a key={`${e.type}-${e.at}-${e.student_id}`} className="live__item" href={`#/u/${e.student_id}`}>
-        <Avatar name={e.full_name} size={34} studentId={e.student_id} v={e.avatar_v} />
+      <Item
+        key={`${e.type}-${e.at}-${e.full_name}`}
+        className="live__item"
+        {...(e.student_id ? { href: `#/u/${e.student_id}` } : {})}
+      >
+        <Avatar name={e.full_name} size={34} studentId={e.student_id ?? null} v={e.avatar_v} />
         <span className="live__text">
           <span className="live__name">
             {e.student_id === meId ? 'You' : e.full_name}
@@ -87,7 +100,7 @@ export function LivePulse({ meId = null }) {
             {x.result && <b className="live__result">{x.result}</b>}
           </span>
         </span>
-      </a>
+      </Item>
 
       <span className="live__dots" aria-hidden="true">
         {recent.map((r, n) => (
@@ -95,9 +108,15 @@ export function LivePulse({ meId = null }) {
         ))}
       </span>
 
-      <a className="live__all" href="#/rating/activity">
-        All activity <ArrowRight size={14} />
-      </a>
+      {isVisitor ? (
+        <a className="live__all" href={TELEGRAM} target="_blank" rel="noopener">
+          Join @READING_CDI <ArrowRight size={14} />
+        </a>
+      ) : (
+        <a className="live__all" href="#/rating/activity">
+          All activity <ArrowRight size={14} />
+        </a>
+      )}
     </section>
   );
 }

@@ -39,8 +39,9 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
       {tab === 'all' ? (
         <>
           <StreakHero results={results} />
-          {/* The feed is for signed-in students and the teacher only. */}
-          {(signedIn || admin) && <LivePulse meId={me?.student?.id ?? null} />}
+          {/* Everyone sees it; visitors get short names from the server. Rendered once the
+              session check is done, so a signed-in student never flashes the visitor copy. */}
+          {!checking && <LivePulse key={signedIn || admin ? 'member' : 'visitor'} meId={me?.student?.id ?? null} />}
         </>
       ) : (
         <div className="hero">
@@ -87,7 +88,13 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
             <section aria-labelledby="practice-title" className="pick">
               <div className="pick__head">
                 <h2 id="practice-title" className="pick__title">Pick your practice</h2>
-                <p className="pick__sub">Every format opens on the CDI screen with the real timer. Finish it and the score is saved.</p>
+                <p className="pick__sub">
+                  Every format opens on the CDI screen with the real timer. Finish it and the score is saved.{' '}
+                  {/* A real address (not #/), so search engines can follow it to every passage page. */}
+                  <a className="pick__all" href="/passages/">
+                    Browse all Reading passages →
+                  </a>
+                </p>
               </div>
               <div className="course-grid course-grid--bold">
                 {popularCourses.map((c, i) => (

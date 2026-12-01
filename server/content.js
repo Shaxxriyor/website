@@ -1,5 +1,9 @@
 import { readFile } from 'node:fs/promises';
-import { join, normalize, extname } from 'node:path';
+import { join, extname, posix } from 'node:path';
+
+// Content paths are URL paths: always "/"-separated, whatever the server's OS (on Windows,
+// path.normalize turned "practice/reading/x" into "practice\\reading\\x" and every check failed).
+const normalize = posix.normalize;
 import { sectionLabel, sectionOf } from '../src/lib/access.js';
 
 // Course materials live in /content (not /public) and are served only through
@@ -47,16 +51,19 @@ export function lockedPage(path, reason = 'signin') {
     reason === 'access'
       ? `<h1>${what} is not open for you yet</h1>
 <p>Your teacher opens each section for your account. Until then you can try one ${section === 'mock' ? 'section' : 'item'} of every section. Write to your teacher to open ${what}.</p>
-<a href="/#/${back}">Back to READING_CDI</a>`
+<a class="go" href="/#/${back}">Back to READING_CDI</a>`
       : `<h1>Create a free account</h1>
 <p>Sign up on READING_CDI to try one day or test of every section. Your teacher then opens the full course for you.</p>
-<a href="/#/${back}">Sign up on READING_CDI</a>`;
+<a class="go" href="/#/${back}">Sign up on READING_CDI</a>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Locked · READING_CDI</title><meta name="robots" content="noindex">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-color:#1f1b16;background:#f6f4f0}.c{max-width:400px;margin:24px;padding:32px 28px;border-radius:20px;text-align:center;background:#fff;
-box-shadow:0 8px 24px rgba(31,27,22,.08)}.i{width:44px;height:44px;margin:0 auto 6px;border-radius:12px;background:#fbe0dc;display:grid;place-items:center}
-h1{margin:8px 0 6px;font-size:21px;font-weight:600}p{margin:0 0 20px;color:#5e554a}a{display:inline-block;padding:12px 22px;border-radius:10px;
-color:#fff;text-decoration:none;font-weight:600;background:#1f1b16}</style></head>
-<body><div class="c"><div class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b61f25" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>${body}</div></body></html>`;
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;800;900&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:500 16px/1.5 Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif;
+color:#0e0f0c;background:#f4f7f1}.c{max-width:420px;margin:24px;padding:36px 30px;border-radius:28px;text-align:center;background:#fff;
+box-shadow:inset 0 0 0 1px rgba(14,15,12,.06)}.i{width:56px;height:56px;margin:0 auto 8px;border-radius:18px;background:#9fe870;display:grid;place-items:center}
+h1{margin:10px 0 8px;font-size:30px;font-weight:900;letter-spacing:-.035em;line-height:1.05}p{margin:0 0 22px;color:#454745}
+a{display:flex;justify-content:center;align-items:center;min-height:50px;margin-top:10px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:800}
+.go{color:#163300;background:#9fe870}.tg{color:#fff;background:#0e0f0c}</style></head>
+<body><div class="c"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#163300" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>${body}
+<a class="tg" href="https://t.me/READING_CDI" rel="noopener">Telegram: @READING_CDI</a></div></body></html>`;
 }

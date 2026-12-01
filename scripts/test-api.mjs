@@ -509,8 +509,18 @@ for (const bad of ['../package.json', 'marathon/../../.env', '/etc/passwd', 'mar
   for (let i = 1; i < feed.length; i++) assert.ok(feed[i - 1].at >= feed[i].at, 'newest first');
   const raw = JSON.stringify(feed);
   assert.ok(!raw.includes('@example.com') && !raw.includes('+998') && !raw.includes('access_code'), 'no private data');
+  // Visitors get the home page's short-name copy: no ids, no photos, no surnames.
   const anon = await api.rating.GET(new Request('https://example.test/api/rating?feed=1'));
-  assert.equal(anon.status, 401, 'visitors do not see it');
+  assert.equal(anon.status, 200, 'visitors see the short-name feed');
+  const pub = await anon.json();
+  assert.equal(pub.public, true);
+  assert.ok(Number.isInteger(pub.students_today), 'visitors get the count of students today');
+  assert.ok(pub.feed.length > 0 && pub.feed.every((e) => e.student_id === undefined && e.avatar_v === undefined), 'no ids or photos');
+  assert.ok(pub.feed.every((e) => /^\S+( \p{Lu}\.)?$/u.test(e.full_name)), 'first name and initial only');
+  const pubRaw = JSON.stringify(pub);
+  assert.ok(!pubRaw.includes('@example.com') && !pubRaw.includes('+998') && !pubRaw.includes('access_code'), 'no private data for visitors');
+  const anonOlder = await api.rating.GET(new Request(`https://example.test/api/rating?feed=1&before=${encodeURIComponent(feed.at(-1).at)}`));
+  assert.equal(anonOlder.status, 401, 'visitors cannot page through older activity');
   const older = await api.rating.GET(new Request(`https://example.test/api/rating?feed=1&before=${encodeURIComponent(feed.at(-1).at)}`, { headers: { cookie: studentCookie } }));
   assert.equal(older.status, 200);
   const board = await api.rating.GET(new Request('https://example.test/api/rating?period=month', { headers: { cookie: studentCookie } }));

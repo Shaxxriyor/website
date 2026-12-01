@@ -12,7 +12,9 @@
     "import-practice": "node scripts/import-practice.mjs",
     "import-listening": "node scripts/import-listening.mjs",
     "remove-timers": "node scripts/remove-timers.mjs",
-    "build:seo": "node scripts/build-seo.mjs"
+    "build:seo": "node scripts/build-seo.mjs",
+    "merge-practice": "node scripts/merge-practice.mjs",
+    "share-engine": "node scripts/share-engine.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",

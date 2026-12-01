@@ -436,6 +436,13 @@ const engineFile = readdirSync('content/practice/listening/_shared').find((f) =>
 r = await get(`practice/listening/_shared/${engineFile}`);
 assert.equal(r.status, 200, 'shared engine is public');
 assert.match(r.headers.get('cache-control'), /immutable/);
+r = await get('practice/reading/_shared/' + readdirSync('content/practice/reading/_shared').find((f) => f.endsWith('.css')));
+assert.equal(r.status, 200, 'the reading engine styles are public too');
+r = await get('practice/reading/p2-bird-migration.html');
+assert.equal(r.status, 401, 'a new Reading passage stays locked for visitors');
+r = await get('practice/reading/p2-bird-migration.html', studentCookie);
+assert.equal(r.status, 200, 'a new Reading passage opens for a course student');
+assert.match(await r.text(), /_shared\/[a-f0-9]{12}\.css/);
 r = await get('practice/listening/_shared/../../../package.json');
 assert.equal(r.status, 404);
 r = await get('vocab/evil.js', studentCookie);

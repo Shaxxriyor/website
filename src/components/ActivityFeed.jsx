@@ -8,10 +8,10 @@ import { EmptyState, ErrorNote, Skeleton } from './admin/ui.jsx';
 import { SparkleIcon } from './Icons.jsx';
 
 const band = (b) => (b == null ? null : Number(b).toFixed(1));
-const tashkentDay = (iso) => new Date(new Date(iso).getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10);
+export const tashkentDay = (iso) => new Date(new Date(iso).getTime() + 5 * 3600 * 1000).toISOString().slice(0, 10);
 
 /** One line of the feed: what was done, and its result. */
-function describe(e) {
+export function describe(e) {
   if (e.type === 'vocab') {
     const book = vocabularyBooks.find((b) => b.id === e.book);
     return {

@@ -10,6 +10,7 @@ export function CourseCard({ course, onOpen, index = 0 }) {
     <Tag
       className={`course-card tone-${tone} ${ready ? '' : 'is-soon'}`}
       style={{ '--i': index }}
+      data-spot
       {...(ready ? { type: 'button', onClick: () => onOpen(tab) } : {})}
     >
       <span className="course-card__head">

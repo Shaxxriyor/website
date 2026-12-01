@@ -82,6 +82,37 @@ export function useReveal({ threshold = 0.15 } = {}) {
   return ref;
 }
 
+/**
+ * A soft light that follows the mouse over any element marked data-spot: sets
+ * --mx / --my (pixels inside the element) for the CSS to place a highlight.
+ * Mouse only; touch and reduced motion leave the cards still.
+ */
+export function useSpotlight() {
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    let raf = 0;
+    let last = null;
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      last = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const el = last.target.closest?.('[data-spot]');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${last.clientX - r.left}px`);
+        el.style.setProperty('--my', `${last.clientY - r.top}px`);
+      });
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      document.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+}
+
 /** A figure such as "2,952" that counts up when it comes into view. */
 export function CountUp({ value, className = '' }) {
   const n = Number(String(value).replace(/[^\d]/g, ''));

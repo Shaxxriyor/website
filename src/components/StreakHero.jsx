@@ -85,7 +85,7 @@ export function StreakCard({ results = [] }) {
     .map((r) => ({ day: r.day, pct: Math.max(0.08, r.correct / r.total) }));
 
   return (
-    <a className="streak" href={next.href}>
+    <a className="streak" href={next.href} data-spot>
       <span className="streak__top">
         <span className="streak__heading">
           <span className="streak__title">Reading Marathon</span>

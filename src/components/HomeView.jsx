@@ -3,6 +3,8 @@ import { CategoryTabs } from './CategoryTabs.jsx';
 import { CourseCard } from './CourseCard.jsx';
 import { StreakHero } from './StreakHero.jsx';
 import { UzbekBand, RatingTeaser, CloseBand } from './HomeSections.jsx';
+import { LivePulse } from './LivePulse.jsx';
+import { useSpotlight } from '../lib/motion.jsx';
 import { MarathonView } from './MarathonView.jsx';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { VocabularyView } from './VocabularyView.jsx';
@@ -22,6 +24,7 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
   // Each section is opened per student by the teacher; until then a student may try one item.
   // While the session is still being checked nothing is shown as locked (the server enforces it anyway).
   const has = (section) => Boolean(admin) || checking || Boolean(me?.student?.access?.includes(section));
+  useSpotlight();
 
   return (
     <>
@@ -34,7 +37,11 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
       </a>
 
       {tab === 'all' ? (
-        <StreakHero results={results} />
+        <>
+          <StreakHero results={results} />
+          {/* The feed is for signed-in students and the teacher only. */}
+          {(signedIn || admin) && <LivePulse meId={me?.student?.id ?? null} />}
+        </>
       ) : (
         <div className="hero">
           <h1 className="hero-title">

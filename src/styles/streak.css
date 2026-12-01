@@ -909,6 +909,179 @@ h3 {
   letter-spacing: -0.045em;
 }
 
+/* Live strip (signed-in students and the teacher) */
+.live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 14px 12px 12px;
+  border-radius: var(--r-xl);
+  background: var(--panel);
+  box-shadow: var(--highlight);
+}
+.live__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: var(--lime);
+}
+.live__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--forest);
+}
+.live__today {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.live__today b {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+}
+.live__item {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 12px 6px 6px;
+  border-radius: 18px;
+  background: var(--bg-mint);
+  transition: background-color 0.25s var(--ease);
+}
+.live__item:hover {
+  background: var(--panel-solid);
+}
+.live__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.live__name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.live__time {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.live__what {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.live__result {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--forest);
+  background: var(--lime-pale);
+}
+.live__dots {
+  display: flex;
+  gap: 4px;
+}
+.live__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--panel-solid);
+  transition: background-color 0.3s var(--ease), width 0.4s var(--spring);
+}
+.live__dots i.is-on {
+  width: 16px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.live__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.live__all svg {
+  transition: transform 0.35s var(--spring);
+}
+.live__all:hover svg {
+  transform: translateX(3px);
+}
+@media (max-width: 720px) {
+  .live__dots {
+    display: none;
+  }
+  .live__what {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}
+
+/* Mouse light: a soft glow that follows the pointer across a card (set by useSpotlight) */
+[data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+.streak {
+  overflow: hidden;
+}
+.streak > * {
+  position: relative;
+  z-index: 1;
+}
+.streak::before,
+.course-grid--bold .course-card::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot, rgba(255, 255, 255, 0.45)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.streak {
+  --spot: rgba(159, 232, 112, 0.22);
+}
+.streak:hover::before,
+.course-grid--bold .course-card:hover::after {
+  opacity: 1;
+}
+.course-grid--bold .course-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- 3. Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Headline: each word rises out of a soft blur, one after another */
@@ -1010,6 +1183,82 @@ h3 {
   .rate-teaser[data-in='false'] .podium__step {
     transform: scaleY(0);
   }
+  /* ---- Ambient: small loops that keep the home page alive while it is open.
+     Browsers stop them in background tabs; reduced motion turns them off. ---- */
+
+  /* A glint runs across the lime highlight every few seconds */
+  /* (drawn in the highlight's own box, so the letters' descenders are never clipped) */
+  .sk-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0.08em -0.02em 0.02em;
+    z-index: -1;
+    border-radius: 0.18em;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%) no-repeat;
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    animation: glint 7s var(--ease) 2.2s infinite;
+  }
+  /* A slow lime glow drifts behind the headline */
+  .sk-hero {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip; /* the glow must never widen the page on phones */
+  }
+  .sk-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -60px;
+    left: 30%;
+    width: min(520px, 60%);
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(159, 232, 112, 0.35), transparent);
+    filter: blur(20px);
+    animation: drift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  /* A light wave runs along the 20 days, as if the marathon were being read through */
+  .streak__cell:not(.is-next) {
+    animation:
+      cell-in 0.5s var(--spring) both calc(0.75s + var(--i) * 0.035s),
+      wave 6s ease-in-out calc(2.5s + var(--i) * 0.06s) infinite;
+  }
+  /* The streak card's next-day pill bobs gently */
+  .streak__pill {
+    animation: bob 3.2s ease-in-out 2s infinite;
+  }
+  /* Practice card icons float, each on its own beat */
+  .course-grid--bold .chip-cat__icon {
+    animation: float 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.6s);
+  }
+  /* The Uzbek pairs take turns lighting up */
+  .uz-band[data-in='true'] .uz-pair {
+    animation: spotlight-pair 9s ease-in-out infinite;
+    animation-delay: calc(1.2s + var(--i) * 3s);
+  }
+  /* The winner's step breathes */
+  .rate-teaser[data-in='true'] .podium__step--1 {
+    animation: podium-glow 3.6s ease-in-out 1.4s infinite;
+  }
+  /* Live strip: the dot pulses, each new entry slides in */
+  .live {
+    animation: rise-soft 0.7s var(--out) 0.9s both;
+  }
+  .live__dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--forest);
+    animation: ping 1.8s var(--out) infinite;
+  }
+  .live__item {
+    animation: live-in 0.55s var(--out) both;
+  }
+
   /* The passage titles drift past; hovering pauses them */
   .ticker__track {
     animation: marquee 60s linear infinite;
@@ -1067,6 +1316,90 @@ h3 {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+@keyframes glint {
+  0% {
+    background-position: 150% 0;
+  }
+  18%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-140px, 60px) scale(1.15);
+  }
+}
+@keyframes wave {
+  0%,
+  12%,
+  100% {
+    filter: none;
+    transform: none;
+  }
+  5% {
+    filter: brightness(1.6);
+    transform: translateY(-2px);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+}
+@keyframes spotlight-pair {
+  0%,
+  28%,
+  100% {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  8%,
+  22% {
+    background: rgba(159, 232, 112, 0.16);
+  }
+}
+@keyframes podium-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(159, 232, 112, 0);
+  }
+  50% {
+    box-shadow: 0 -10px 30px -6px rgba(111, 207, 58, 0.55);
+  }
+}
+@keyframes ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes live-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
   }
 }
 @keyframes marquee {

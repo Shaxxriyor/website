@@ -5,6 +5,7 @@ import { StreakHero } from './StreakHero.jsx';
 import { UzbekBand, RatingTeaser, CloseBand } from './HomeSections.jsx';
 import { LivePulse } from './LivePulse.jsx';
 import { LiveShowcase } from './LiveShowcase.jsx';
+import { FocusCarousel, FocusView } from './FocusReading.jsx';
 import { useSpotlight } from '../lib/motion.jsx';
 import { MarathonView } from './MarathonView.jsx';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
@@ -59,7 +60,9 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
 
       {/* Keyed by tab, so switching tabs plays the slide-in animation. */}
       <div className="tab-pane" key={tab}>
-        {tab === 'reading-practice' ? (
+        {tab === 'focus-reading' ? (
+          <FocusView signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
+        ) : tab === 'reading-practice' ? (
           <PracticeLibrary key="reading" skill="reading" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-practice')} />
         ) : tab === 'vocabulary' ? (
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
@@ -86,6 +89,7 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
           </div>
         ) : (
           <>
+            <FocusCarousel signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
             <section aria-labelledby="practice-title" className="pick">
               <div className="pick__head">
                 <h2 id="practice-title" className="pick__title">Pick your practice</h2>

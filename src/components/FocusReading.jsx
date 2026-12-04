@@ -1,0 +1,109 @@
+import { focusReading } from '../data/focusReading.js';
+import { askForAccess, askToSignIn, isTrialPractice } from '../lib/access.js';
+import { navigate } from '../lib/router.js';
+import { useReveal } from '../lib/motion.jsx';
+import { ArrowRight, LockIcon, Tick } from './Icons.jsx';
+
+const href = (id) => `${import.meta.env.BASE_URL}practice/reading/${id}.html`;
+
+/** How one Focus passage opens for this visitor: a link, a sign-in ask, an access ask, or not yet. */
+function useOpen({ signedIn, unlocked }) {
+  return (p) => {
+    if (!p.id) return { state: 'soon' };
+    const open = unlocked || (signedIn && isTrialPractice(p.id));
+    if (open) return { state: 'open', href: href(p.id) };
+    return {
+      state: 'locked',
+      onClick: () => (signedIn ? askForAccess(p.title, 'reading-practice') : askToSignIn(p.title, 'practice')),
+    };
+  };
+}
+
+function Card({ p, how, best, style }) {
+  const Tag = how.state === 'open' ? 'a' : how.state === 'locked' ? 'button' : 'div';
+  const props = how.state === 'open' ? { href: how.href } : how.state === 'locked' ? { type: 'button', onClick: how.onClick } : {};
+  return (
+    <Tag className={`focus-card is-${how.state}`} style={style} {...props}>
+      <span className="focus-card__img">
+        <img src={p.image} alt="" loading="lazy" draggable="false" />
+        <span className="focus-card__badge">Passage {p.passage}</span>
+      </span>
+      <span className="focus-card__body">
+        <strong className="focus-card__title">{p.title}</strong>
+        <span className="focus-card__sub">{p.sub}</span>
+        <span className="focus-card__foot">
+          {how.state === 'soon' ? (
+            <span className="focus-card__soon">Coming soon</span>
+          ) : best ? (
+            <span className="focus-card__done">
+              <Tick size={12} /> {best.correct}/{best.total}
+            </span>
+          ) : how.state === 'locked' ? (
+            <span className="focus-card__go">
+              <LockIcon size={13} /> Open test
+            </span>
+          ) : (
+            <span className="focus-card__go">
+              Open test <ArrowRight size={14} />
+            </span>
+          )}
+        </span>
+      </span>
+    </Tag>
+  );
+}
+
+/** Home page: the Focus passages on a slowly turning ring. Hover or focus pauses it. */
+export function FocusCarousel({ signedIn = false, unlocked = false, results = [] }) {
+  const ref = useReveal();
+  const how = useOpen({ signedIn, unlocked });
+  const best = new Map(results.map((r) => [r.item, r]));
+  const n = focusReading.length;
+  return (
+    <section className="focus reveal" ref={ref} aria-labelledby="focus-title">
+      <div className="focus__head">
+        <span className="focus__kicker">December · Focus Reading</span>
+        <h2 id="focus-title" className="focus__title">
+          Passages that may come up <span>this month</span>
+        </h2>
+        <button type="button" className="btn btn--dark" onClick={() => navigate('/focus-reading')}>
+          See all {n} <ArrowRight size={16} />
+        </button>
+      </div>
+      <div className="focus__stage">
+        <div className="focus__ring" style={{ '--n': n }}>
+          {focusReading.map((p, i) => (
+            <Card key={p.title} p={p} how={how(p)} best={p.id && best.get(p.id)} style={{ '--i': i }} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The Focus Reading tab: every passage as a card. */
+export function FocusView({ signedIn = false, unlocked = false, results = [] }) {
+  const how = useOpen({ signedIn, unlocked });
+  const best = new Map(results.map((r) => [r.item, r]));
+  const ready = focusReading.filter((p) => p.id).length;
+  return (
+    <section className="marathon" aria-labelledby="focus-view-title">
+      <header className="marathon__head card-white focus-view__head">
+        <div className="marathon__intro">
+          <h2 id="focus-view-title" className="marathon__title">
+            Focus Reading
+          </h2>
+          <p className="muted-sm">
+            Passages that may appear in the December exams. {ready} of {focusReading.length} are ready as full CDI tests; the
+            rest are coming soon.
+          </p>
+        </div>
+      </header>
+      <div className="focus-grid">
+        {focusReading.map((p, i) => (
+          <Card key={p.title} p={p} how={how(p)} best={p.id && best.get(p.id)} style={{ '--i': i }} />
+        ))}
+      </div>
+    </section>
+  );
+}

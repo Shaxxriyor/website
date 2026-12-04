@@ -5,11 +5,11 @@
    previous theme so every existing component picks the new look up. */
 :root {
   /* Canvas */
-  --bg-mint: #f4f7f1; /* page */
-  --bg-mint-2: #eef3ea;
-  --shell: #f4f7f1;
+  --bg-mint: #f5f7fb; /* page */
+  --bg-mint-2: #eef2f8;
+  --shell: #f5f7fb;
   --panel: #ffffff; /* card */
-  --panel-solid: #e6ece1; /* raised: active row, input, chip */
+  --panel-solid: #e7ecf3; /* raised: active row, input, chip */
   --white: #ffffff;
   --white-glass: #ffffff;
 
@@ -20,11 +20,11 @@
   --line: rgba(14, 15, 12, 0.09);
 
   /* Brand: lime with deep-green ink */
-  --lime: #9fe870;
-  --lime-hover: #b6f28f;
-  --lime-pale: #e2f6d5;
-  --forest: #163300; /* text on lime, the dark streak card */
-  --sage: #c5edab; /* light text on forest */
+  --lime: #ff8f9b;
+  --lime-hover: #ffa9b2;
+  --lime-pale: #ffe4e7;
+  --forest: #12284a; /* text on lime, the dark streak card */
+  --sage: #cfe5ff; /* light text on forest */
 
   /* Section colours: --x is the card fill, --x-deep the filled cells, bars and chart series. */
   --rose: #ffd3b4; /* Reading Practice: peach-orange */
@@ -33,31 +33,31 @@
   --peach-deep: #f2b800;
   --lilac: #bfeaff; /* Listening Practice: sky */
   --lilac-deep: #38b6f0;
-  --mint: #c9f3a8; /* Reading Marathon: lime */
-  --mint-deep: #6fcf3a;
+  --mint: #ffd5da; /* Reading Marathon: lime */
+  --mint-deep: #ef5b6c;
   --sky: #d3e8ff; /* Vocabulary, Prediction: cornflower */
   --sky-deep: #5b9cf5;
   --lemon: #fff3c4; /* Mock tests */
   --lemon-deep: #ffd11a;
 
   /* Chart series */
-  --chart-reading: #6fcf3a;
+  --chart-reading: #ef5b6c;
   --chart-listening: #38b6f0;
   --chart-vocabulary: #ff9a52;
   --chart-mock: #f2b800;
-  --chart-other: #dfe5da;
+  --chart-other: #dfe5ee;
 
-  --sand: #e6ece1;
-  --sand-deep: #d2dacb;
+  --sand: #e7ecf3;
+  --sand-deep: #d3dae5;
   --danger: #d03238;
   --success: #2ead4b;
 
   /* Accent: a readable deep green for text, rings and small fills (5.6:1 on white).
      Lime itself is --lime and only ever sits behind --forest text. */
-  --accent: #2f7d14;
-  --accent-ink: #235f0f;
+  --accent: #c8102e;
+  --accent-ink: #a00d25;
   --accent-red: #d03238; /* notification dots */
-  --brand-red: #2f7d14; /* the wordmark's underscore */
+  --brand-red: #c8102e; /* the wordmark's underscore */
   --star: #f2b800;
 
   /* Shape: big soft cards, pill controls */

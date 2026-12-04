@@ -27,10 +27,12 @@ export const sectionTones = {
   vocabulary: 'sky',
   mock: 'lemon',
   prediction: 'sky',
+  'focus-reading': 'rose',
 };
 
 export const categories = [
   { id: 'all', label: 'All' },
+  { id: 'focus-reading', label: 'Focus Reading', icon: SparkleIcon },
   { id: 'reading-practice', label: 'Reading Practice', icon: ReadingIcon },
   { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'reading-marathon', label: 'Reading Marathon', icon: ReadingMarathonIcon },

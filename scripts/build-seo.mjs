@@ -79,7 +79,7 @@ async function passages() {
 }
 
 const CSS = `
-:root{--bg:#f4f7f1;--card:#fff;--soft:#e6ece1;--ink:#0e0f0c;--ink2:#454745;--muted:#6a6d68;--lime:#9fe870;--forest:#163300;
+:root{--bg:#f5f7fb;--card:#fff;--soft:#e7ecf3;--ink:#0e0f0c;--ink2:#454745;--muted:#6a6d68;--lime:#ff8f9b;--forest:#12284a;
 --line:rgba(14,15,12,.09)}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-left))}
@@ -94,16 +94,16 @@ h1{margin:40px 0 12px;font-size:clamp(40px,7vw,76px);font-weight:900;line-height
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;
 transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s}.btn:hover{transform:translateY(-2px)}
-.btn--lime{background:var(--lime);color:var(--forest)}.btn--lime:hover{background:#b6f28f}
+.btn--lime{background:var(--lime);color:var(--forest)}.btn--lime:hover{background:#ffa9b2}
 .btn--dark{background:var(--ink);color:#fff}.btn--line{box-shadow:inset 0 0 0 2px var(--ink)}
 .card{margin-top:36px;padding:28px;border-radius:28px;background:var(--forest);color:#fff}
-.card h2{margin:0 0 8px;font-size:28px;font-weight:900;letter-spacing:-.03em}.card p{margin:0 0 18px;color:#c5edab;max-width:36em}
+.card h2{margin:0 0 8px;font-size:28px;font-weight:900;letter-spacing:-.03em}.card p{margin:0 0 18px;color:#cfe5ff;max-width:36em}
 h2.sec{margin:48px 0 14px;font-size:30px;font-weight:900;letter-spacing:-.03em}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .list a{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--card);
 box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:700;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .list a:hover{transform:translateY(-2px)}.list i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;
-font-style:normal;font-size:13px;font-weight:800;background:var(--soft)}.list .p1 i{background:#ffd3b4}.list .p2 i{background:#bfeaff}.list .p3 i{background:#c9f3a8}
+font-style:normal;font-size:13px;font-weight:800;background:var(--soft)}.list .p1 i{background:#ffd3b4}.list .p2 i{background:#bfeaff}.list .p3 i{background:#ffd5da}
 footer{margin:56px 0 24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{font-weight:700;color:var(--ink);text-decoration:none}
 @media (max-width:560px){.btn{width:100%;justify-content:center}}`;
@@ -122,7 +122,7 @@ const head = ({ title, description, path, jsonLd }) => `<!doctype html>
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${path}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f4f7f1">
+<meta name="theme-color" content="#f5f7fb">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&display=swap" rel="stylesheet">

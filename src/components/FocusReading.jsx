@@ -70,10 +70,16 @@ export function FocusCarousel({ signedIn = false, unlocked = false, results = []
           See all {n} <ArrowRight size={16} />
         </button>
       </div>
+      {/* One row that slides left forever: the list twice, so the end meets the start.
+          The second copy is only for the loop, so screen readers and Tab skip it. */}
       <div className="focus__stage">
-        <div className="focus__ring" style={{ '--n': n }}>
-          {focusReading.map((p, i) => (
-            <Card key={p.title} p={p} how={how(p)} best={p.id && best.get(p.id)} style={{ '--i': i }} />
+        <div className="focus__track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="focus__set" aria-hidden={copy === 1 || undefined} inert={copy === 1 || undefined}>
+              {focusReading.map((p) => (
+                <Card key={p.title} p={p} how={how(p)} best={p.id && best.get(p.id)} />
+              ))}
+            </div>
           ))}
         </div>
       </div>

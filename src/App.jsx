@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Sidebar } from './components/Sidebar.jsx';
 import { HomeView } from './components/HomeView.jsx';
 import { StudentHomePanel } from './components/StudentHomePanel.jsx';
@@ -14,6 +15,12 @@ import { Sheet, Skeleton } from './components/admin/ui.jsx';
 import { sectionLabel, SECTIONS } from './lib/access.js';
 import { api, setUnauthorizedHandler } from './lib/api.js';
 import { navigate, useRoute } from './lib/router.js';
+import { XIcon } from './components/Icons.jsx';
+
+// Phones: the account panel lives on its own Profile tab, and pops up as a sheet
+// when a visitor taps something locked.
+const PHONE = '(max-width: 720px)';
+const isPhone = () => window.matchMedia(PHONE).matches;
 
 const ADMIN_ROUTES = ['students', 'practice', 'mock-results'];
 
@@ -31,6 +38,13 @@ export default function App() {
   const [me, setMe] = useState(undefined);
   // A student tapped a section the teacher hasn't opened for them yet.
   const [accessAsk, setAccessAsk] = useState(null);
+  // A visitor tapped a locked lesson on a phone: the sign-up sheet, with what they tapped.
+  const [signinAsk, setSigninAsk] = useState(null);
+  useEffect(() => {
+    const onNeed = (e) => isPhone() && setSigninAsk(e.detail || {});
+    window.addEventListener('rcdi:need-signin', onNeed);
+    return () => window.removeEventListener('rcdi:need-signin', onNeed);
+  }, []);
   useEffect(() => {
     const onAsk = (e) => setAccessAsk(e.detail || {});
     window.addEventListener('rcdi:need-access', onAsk);
@@ -78,6 +92,8 @@ export default function App() {
   }, [toast]);
 
   useEffect(() => setProfile(null), [route.id]);
+  // Moving to another page closes the phone sign-up sheet.
+  useEffect(() => setSigninAsk(null), [route.name, route.id]);
 
   // Deter saving the book pages and translations: no right-click/long-press menu on
   // images for students and visitors (the teacher keeps the normal menu).
@@ -101,6 +117,7 @@ export default function App() {
       me={me}
       onSignedIn={async (isNew) => {
         await loadMe();
+        setSigninAsk(null);
         notify(isNew ? 'Account created — try one item of every section' : 'Signed in — your progress will be saved');
       }}
       onAdminSignedIn={async () => {
@@ -117,7 +134,24 @@ export default function App() {
       notify={notify}
     />
   );
-  if (route.name === 'u' && route.id) {
+  // Visitors and students see the account panel beside every page on wider screens;
+  // phones keep it on the Profile tab only.
+  if (route.name === 'profile') {
+    main = (
+      <section className="profile-page" aria-labelledby="profile-title">
+        <h1 id="profile-title" className="profile-page__title">
+          {me ? 'Your profile' : 'Profile'}
+        </h1>
+        <p className="profile-page__sub">
+          {me
+            ? 'Your scores, study time and the sections your teacher has opened for you.'
+            : 'Create a free account to try one day or test of every section, or sign in to see your progress.'}
+        </p>
+        {!me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel}
+      </section>
+    );
+    panel = null;
+  } else if (route.name === 'u' && route.id) {
     main = <PublicProfile id={route.id} myId={me?.student.id} />;
     panel = !me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel;
   } else if (route.name === 'rating') {
@@ -151,13 +185,42 @@ export default function App() {
         <span className="orb orb--3" />
       </div>
 
-      <div className="shell">
-        <Sidebar active={isAdminRoute ? route.name : route.name === 'rating' || route.name === 'u' ? 'rating' : 'home'} userName={isAdminRoute ? admin || null : me?.student.full_name} userId={isAdminRoute ? null : me?.student.id} userAvatar={isAdminRoute ? null : me?.student.avatar_v} teacher={Boolean(admin) || isAdminRoute} />
+      <div className={`shell ${panel ? '' : 'shell--wide'} ${isAdminRoute ? '' : 'shell--public'}`}>
+        <Sidebar active={isAdminRoute ? route.name : route.name === 'rating' || route.name === 'u' ? 'rating' : route.name === 'profile' ? 'profile' : 'home'} userName={isAdminRoute ? admin || null : me?.student.full_name} userId={isAdminRoute ? null : me?.student.id} userAvatar={isAdminRoute ? null : me?.student.avatar_v} teacher={Boolean(admin) || isAdminRoute} />
         <main className="main" key={isAdminRoute || route.name === 'rating' || route.name === 'u' ? `${route.name}/${route.id ?? ''}` : 'home'}>
           {main}
         </main>
         {panel}
       </div>
+
+      {signinAsk &&
+        !me &&
+        createPortal(
+          <div className="sheet-backdrop signin-sheet" onMouseDown={(e) => e.target === e.currentTarget && setSigninAsk(null)}>
+            <div className="signin-sheet__card" role="dialog" aria-modal="true" aria-label="Create a free account">
+              <button type="button" className="icon-btn icon-btn--ghost signin-sheet__close" aria-label="Close" onClick={() => setSigninAsk(null)}>
+                <XIcon size={18} />
+              </button>
+              <StudentHomePanel
+                me={null}
+                wanted={signinAsk}
+                onSignedIn={async (isNew) => {
+                  await loadMe();
+                  setSigninAsk(null);
+                  notify(isNew ? 'Account created — try one item of every section' : 'Signed in — your progress will be saved');
+                }}
+                onAdminSignedIn={async () => {
+                  const s = await api.session().catch(() => ({ admin: null }));
+                  setAdmin(s.admin);
+                  setSigninAsk(null);
+                  navigate('/students');
+                }}
+                notify={notify}
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
 
       {accessAsk && (
         <Sheet

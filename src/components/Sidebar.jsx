@@ -1,9 +1,11 @@
-import { LogoMark, HomeIcon, UsersIcon, LessonIcon, TrophyIcon, MockTestIcon } from './Icons.jsx';
+import { LogoMark, HomeIcon, UsersIcon, LessonIcon, TrophyIcon, MockTestIcon, UserCircleIcon } from './Icons.jsx';
 import { Avatar } from './Avatar.jsx';
 
 const nav = [
   { id: 'home', label: 'Home', icon: HomeIcon, href: '#/' },
   { id: 'rating', label: 'Rating', icon: TrophyIcon, href: '#/rating' },
+  // Visitors and students: sign up / sign in, or their own progress.
+  { id: 'profile', label: 'Profile', icon: UserCircleIcon, href: '#/profile', student: true },
   // Teacher-only: shown when the teacher is signed in (or already on a teacher page).
   { id: 'students', label: 'Students', icon: UsersIcon, href: '#/students', teacher: true },
   { id: 'practice', label: 'Practice', icon: LessonIcon, href: '#/practice', teacher: true },
@@ -19,7 +21,7 @@ export function Sidebar({ active, userName, userId = null, userAvatar = null, te
 
 
       <nav className="sidebar__nav">
-        {nav.filter((item) => teacher || !item.teacher).map(({ id, label, icon: Icon, href }) => (
+        {nav.filter((item) => (teacher ? !item.student : !item.teacher)).map(({ id, label, icon: Icon, href }) => (
           <a key={id} href={href} className={`nav-item ${active === id ? 'is-active' : ''}`} aria-current={active === id ? 'page' : undefined}>
             <span className="icon-btn nav-btn" aria-hidden="true">
               <Icon />

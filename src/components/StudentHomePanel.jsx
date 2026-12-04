@@ -16,11 +16,11 @@ import { SECTIONS } from '../lib/access.js';
  * the code from the teacher, or the teacher signs in as admin.
  * Signed in: the student's own progress, saved automatically from the marathon pages.
  */
-export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, onChanged, notify }) {
+export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, onChanged, notify, wanted = null }) {
   if (me === undefined) {
     return <aside className="panel glass" aria-label="Your progress" aria-busy="true" />;
   }
-  if (!me) return <SignInPanel onSignedIn={onSignedIn} onAdminSignedIn={onAdminSignedIn} />;
+  if (!me) return <SignInPanel onSignedIn={onSignedIn} onAdminSignedIn={onAdminSignedIn} initialWanted={wanted} />;
 
   const { student: s, stats, marathon, practice, recent, activity, attempts, vocab } = me;
   return (
@@ -95,14 +95,15 @@ const MODES = {
   admin: { title: 'Teacher / admin', button: 'Sign in as admin', busy: 'Signing in…' },
 };
 
-function SignInPanel({ onSignedIn, onAdminSignedIn }) {
+function SignInPanel({ onSignedIn, onAdminSignedIn, initialWanted = null }) {
   const [mode, setMode] = useState('signup');
   const [form, setForm] = useState({ full_name: '', phone: '', email: '', password: '', code: '', admin: '' });
   const [error, setError] = useState('');
   const [fields, setFields] = useState({});
   const [busy, setBusy] = useState(false);
-  const [wanted, setWanted] = useState(null);
-  const [pulse, setPulse] = useState(0);
+  // Opened from a locked lesson (the phone sheet): explain why straight away.
+  const [wanted, setWanted] = useState(initialWanted);
+  const [pulse, setPulse] = useState(initialWanted ? 1 : 0);
   const formRef = useRef(null);
 
   // A visitor tapped a locked lesson: bring this panel into view and explain.

@@ -18,7 +18,7 @@ const TELEGRAM = 'https://t.me/READING_CDI';
  * students and the teacher get full names and profile links, visitors get the server's
  * short-name copy ("Malika R.") with no profile to open.
  */
-export function LivePulse({ meId = null }) {
+export function LivePulse({ meId = null, titled = false }) {
   const [items, setItems] = useState(null);
   const [publicCount, setPublicCount] = useState(null); // visitors: counted by the server
   const [at, setAt] = useState(0);
@@ -63,7 +63,7 @@ export function LivePulse({ meId = null }) {
   // Visitors' entries carry no student id: the line is plain text, not a profile link.
   const Item = e.student_id ? 'a' : 'div';
 
-  return (
+  const strip = (
     <section
       className="live"
       aria-label="Live activity"
@@ -118,5 +118,12 @@ export function LivePulse({ meId = null }) {
         </a>
       )}
     </section>
+  );
+  if (!titled) return strip;
+  return (
+    <div className="home-live">
+      <h2 className="pick__title">Live activity</h2>
+      {strip}
+    </div>
   );
 }

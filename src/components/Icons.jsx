@@ -179,6 +179,13 @@ export const SpeakerIcon = make(
   </>
 );
 
+export const MicIcon = make(
+  <>
+    <rect x="9" y="3.5" width="6" height="11" rx="3" />
+    <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V20.5M9 20.5h6" />
+  </>
+);
+
 export const VocabularyIcon = make(
   <>
     <path d="M4 6.5 12 3l8 3.5-8 3.5Z" />

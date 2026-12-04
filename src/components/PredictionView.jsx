@@ -9,8 +9,8 @@ const PARTS = [
 ];
 
 /** December Prediction: the tests predicted for this month's exams, Listening and Reading. */
-export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false }) {
-  const [part, setPart] = useState('listening');
+export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, initial = 'listening' }) {
+  const [part, setPart] = useState(initial === 'reading' ? 'reading' : 'listening');
   return (
     <>
       <div className="seg-tabs pred-switch" role="tablist" aria-label="Skill">

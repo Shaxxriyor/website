@@ -1,10 +1,7 @@
 import { navigate } from '../lib/router.js';
 import { CategoryTabs } from './CategoryTabs.jsx';
-import { CourseCard } from './CourseCard.jsx';
-import { StreakHero } from './StreakHero.jsx';
-import { UzbekBand, RatingTeaser, CloseBand } from './HomeSections.jsx';
+import { PredictionCards, MoreCards } from './HomeTemplate.jsx';
 import { LivePulse } from './LivePulse.jsx';
-import { LiveShowcase } from './LiveShowcase.jsx';
 import { FocusCarousel, FocusView } from './FocusReading.jsx';
 import { useSpotlight } from '../lib/motion.jsx';
 import { MarathonView } from './MarathonView.jsx';
@@ -13,20 +10,37 @@ import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
 import { ReadingMarathonIcon, ListeningMarathonIcon, LogoMark, Wordmark, SparkleIcon } from './Icons.jsx';
-import { categories, popularCourses, listeningMarathon, readingMarathon } from '../data/mock.js';
+import { categories, listeningMarathon, readingMarathon } from '../data/mock.js';
 
 const SOON = {};
 
 /** The public student-facing dashboard (marathons and courses). */
 // The open tab lives in the address (#/reading-practice), so the test pages'
 // back button and the browser's Back button return to the same tab.
-export function HomeView({ onChanged, tab: routeTab, results = [], practice = [], signedIn = false, checking = false, me = null, admin = null }) {
+export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], practice = [], signedIn = false, checking = false, me = null, admin = null }) {
   const tab = categories.some((c) => c.id === routeTab) ? routeTab : 'all';
   const setTab = (id) => navigate(id === 'all' ? '/' : `/${id}`);
   // Each section is opened per student by the teacher; until then a student may try one item.
   // While the session is still being checked nothing is shown as locked (the server enforces it anyway).
   const has = (section) => Boolean(admin) || checking || Boolean(me?.student?.access?.includes(section));
   useSpotlight();
+
+  // The home page is only the four blocks of the sketch and fits one screen:
+  // Focus Reading sliding past, the four predictions, live activity, then Rating,
+  // Listening, Reading passages and the marathons.
+  if (tab === 'all') {
+    return (
+      <div className="home-fit">
+        <h1 className="sr-only">IELTS Reading, Listening, Writing and Speaking predictions</h1>
+        <FocusCarousel bare signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
+        <PredictionCards onOpen={setTab} />
+        {/* Everyone sees it; visitors get short names from the server. Rendered once the
+            session check is done, so a signed-in student never flashes the visitor copy. */}
+        {!checking && <LivePulse key={signedIn || admin ? 'member' : 'visitor'} meId={me?.student?.id ?? null} />}
+        <MoreCards />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -38,23 +52,14 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
         <span className="brand__tag">IELTS Reading & Listening</span>
       </a>
 
-      {tab === 'all' ? (
-        <>
-          <StreakHero results={results} />
-          {/* Everyone sees it; visitors get short names from the server. Rendered once the
-              session check is done, so a signed-in student never flashes the visitor copy. */}
-          {!checking && <LivePulse key={signedIn || admin ? 'member' : 'visitor'} meId={me?.student?.id ?? null} />}
-        </>
-      ) : (
-        <div className="hero">
-          <h1 className="hero-title">
-            Prepare with{' '}
-            <br />
-            the best
-          </h1>
-          <p className="hero-sub">IELTS Reading and Listening in CDI format: daily marathons, real exam tests and vocabulary, with every score saved for your teacher</p>
-        </div>
-      )}
+      <div className="hero">
+        <h1 className="hero-title">
+          Prepare with{' '}
+          <br />
+          the best
+        </h1>
+        <p className="hero-sub">IELTS Reading and Listening in CDI format: daily marathons, real exam tests and vocabulary, with every score saved for your teacher</p>
+      </div>
 
       <CategoryTabs items={categories} active={tab} onChange={setTab} />
 
@@ -73,7 +78,7 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
         ) : tab === 'reading-marathon' ? (
           <MarathonView marathon={readingMarathon} icon={ReadingMarathonIcon} skill="reading" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-marathon')} />
         ) : tab === 'prediction' ? (
-          <PredictionView results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
+          <PredictionView initial={sub} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
         ) : tab === 'mock' ? (
           <MockView unlocked={has('mock')} isStudent={Boolean(me)} teacher={Boolean(admin)} />
         ) : SOON[tab] ? (
@@ -87,33 +92,7 @@ export function HomeView({ onChanged, tab: routeTab, results = [], practice = []
               Try the Reading Marathon
             </button>
           </div>
-        ) : (
-          <>
-            <FocusCarousel signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
-            <section aria-labelledby="practice-title" className="pick">
-              <div className="pick__head">
-                <h2 id="practice-title" className="pick__title">Pick your practice</h2>
-                <p className="pick__sub">
-                  Every format opens on the CDI screen with the real timer. Finish it and the score is saved.{' '}
-                  {/* A real address (not #/), so search engines can follow it to every passage page. */}
-                  <a className="pick__all" href="/passages/">
-                    Browse all Reading passages →
-                  </a>
-                </p>
-              </div>
-              <div className="course-grid course-grid--bold">
-                {popularCourses.map((c, i) => (
-                  <CourseCard key={c.id} course={c} onOpen={setTab} index={i} />
-                ))}
-              </div>
-            </section>
-
-            <LiveShowcase />
-            <UzbekBand />
-            <RatingTeaser />
-            {readingMarathon.days.length > 0 && <CloseBand />}
-          </>
-        )}
+        ) : null}
       </div>
     </>
   );

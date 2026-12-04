@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 // Hash routes (#/students/12) need no server rewrites on any host.
 function parse() {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  return { name: parts[0] || 'home', id: parts[1] ? Number(parts[1]) : null };
+  // `sub` keeps the second part as text (#/prediction/reading); `id` is it as a number.
+  return { name: parts[0] || 'home', id: parts[1] ? Number(parts[1]) : null, sub: parts[1] || null };
 }
 
 export function useRoute() {

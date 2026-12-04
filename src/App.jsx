@@ -13,6 +13,7 @@ import { LoginView } from './components/admin/LoginView.jsx';
 import { OverviewPanel, SignedOutPanel, StudentPanel } from './components/admin/AdminPanel.jsx';
 import { Sheet, Skeleton } from './components/admin/ui.jsx';
 import { sectionLabel, SECTIONS } from './lib/access.js';
+import { categories } from './data/mock.js';
 import { api, setUnauthorizedHandler } from './lib/api.js';
 import { navigate, useRoute } from './lib/router.js';
 import { XIcon } from './components/Icons.jsx';
@@ -41,7 +42,8 @@ export default function App() {
   // A visitor tapped a locked lesson on a phone: the sign-up sheet, with what they tapped.
   const [signinAsk, setSigninAsk] = useState(null);
   useEffect(() => {
-    const onNeed = (e) => isPhone() && setSigninAsk(e.detail || {});
+    // The home page has no account panel beside it, so the sheet opens there on any screen.
+    const onNeed = (e) => (isPhone() || document.querySelector('.home-fit')) && setSigninAsk(e.detail || {});
     window.addEventListener('rcdi:need-signin', onNeed);
     return () => window.removeEventListener('rcdi:need-signin', onNeed);
   }, []);
@@ -158,8 +160,10 @@ export default function App() {
     main = <RatingView signedIn={Boolean(me) || Boolean(admin)} version={version} />;
     panel = !me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel;
   } else if (!isAdminRoute) {
-    main = <HomeView tab={route.name} results={me?.marathon} practice={me?.practice} signedIn={Boolean(me)} checking={me === undefined} me={me} admin={admin} onChanged={loadMe} />;
-    panel = studentPanel;
+    main = <HomeView tab={route.name} sub={route.sub} results={me?.marathon} practice={me?.practice} signedIn={Boolean(me)} checking={me === undefined} me={me} admin={admin} onChanged={loadMe} />;
+    // The home page is only what fits one screen: no account panel beside it.
+    const home = !categories.some((c) => c.id === route.name && c.id !== 'all');
+    panel = home ? null : studentPanel;
   } else if (admin === undefined) {
     main = <Skeleton rows={4} />;
     panel = <SignedOutPanel />;

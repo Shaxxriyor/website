@@ -2255,3 +2255,19 @@ h3 {
     display: none;
   }
 }
+.focus-card__lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--panel-solid);
+  color: var(--muted);
+  font-size: 12px;
+}
+.focus-card__go--read {
+  padding: 3px 11px;
+  border-radius: var(--r-pill);
+  background: var(--lilac);
+  color: var(--forest);
+}

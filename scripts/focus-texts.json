@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "heart-of-the-community",
+    "passage": 2,
+    "title": "Heart of the Community",
+    "sub": "New Zealand’s corner shop – known as the ‘dairy’ – is a national institution",
+    "image": "heart-of-the-community",
+    "complete": false,
+    "paragraphs": [
+      ["A", "For many New Zealanders, their earliest memories of childhood independence will have been the Saturday morning walk down to the local dairy to buy a newspaper for their parents, with the understanding that they could spend the change on sweets. Dairies were where all the maths they were learning at school suddenly made sense. And dairies have long been part of the nation’s creative life: children in local films inevitably gather at the dairy; playwright Jacob Rajan interwove the Indian love story of the Taj Mahal among the shelves of <i>Krishnan’s Dairy</i>; and then there is the famous book for children, <i>Hairy Maclary from Donaldson’s Dairy</i>."],
+      ["B", "It is a distinctive trait of New Zealand, the use of the word ‘dairy’ to mean a corner store. The <i>Encyclopedia of New Zealand</i> reveals that the term began as ‘dairy-produce sellers’ because they were once the only shops allowed to sell milk, cream, cheese and so on. ‘The term “dairy” only became commonly applied to small grocery stores from the late 1930s,’ reads the Encyclopedia entry. ‘Before then a small shop selling groceries would have been called a “cash grocer”.’ In 1945 a law was passed that put an end to most shops opening on Saturdays. Dairies, however, were able to be open outside of normal trading hours (Saturdays and evenings). They also expanded their range of goods."]
+    ]
+  },
+  {
+    "slug": "are-dreams-really-meaningful",
+    "passage": 1,
+    "title": "Are Dreams Really Meaningful?",
+    "sub": "A dream researcher describes the development of dream analysis",
+    "image": "are-dreams-really-meaningful",
+    "complete": false,
+    "paragraphs": [
+      ["", "Virtually every culture throughout history has developed methods to interpret dreams – most notably in the modern era, the psychoanalytic approach. But today most people assume that this quest has been unsuccessful. Science, they say, has proved that dream interpretation is a kind of superstition, and that dreams are just random signals sent from primitive regions of the brain, signifying nothing."],
+      ["", "However, this conclusion is premature. In fact, for many years, researchers have been systematically analyzing the content of dreams."],
+      ["", "The latest findings from these studies provide compelling evidence that dreaming is not meaningless noise, but rather a coherent and sophisticated mode of psychological functioning. Furthermore, advances in digital technology are expanding this approach, potentially boosting our ability to understand the recurring patterns in people’s dreams. You could say that we are learning how to data-mine dreaming."],
+      ["", "Dream content was first studied in this way more than a century ago by an American psychologist called Mary Whiton Calkins."]
+    ]
+  },
+  {
+    "slug": "red-and-brown-seaweed",
+    "passage": 2,
+    "title": "Red and Brown Seaweed",
+    "sub": "",
+    "image": "red-and-brown-seaweed",
+    "complete": false,
+    "paragraphs": [
+      ["A", "Red and brown seaweeds are highly successful marine organisms that can be found in many shallow seas. Although they have many plant-like features, red and brown seaweeds are not true plants. Like plants, they obtain food by photosynthesis using solar energy, converting this energy into organic matter. But unlike plants, they use pigments other than chlorophyll to trap the sunlight, hence their red and brown colours. There is disagreement among scientists on how to classify them. Some regard red and brown seaweeds as algae (simple photosynthetic organisms) and green seaweeds as plants, others view all seaweeds as algae, there are even some who classify all seaweeds as kinds of plants."],
+      ["B", "Red and brown seaweeds live in and are supported by water, so they have no need for strong skeletal supports or moisture-retaining tissues. Some seaweeds have stiff stalks, and others have chambers filled with gas, called pneumatophores, that hold up their long leaves towards the light and away from grazing sea-bed animals."]
+    ]
+  }
+]

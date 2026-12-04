@@ -2,18 +2,23 @@ import { focusReading } from '../data/focusReading.js';
 import { askForAccess, askToSignIn, isTrialPractice } from '../lib/access.js';
 import { navigate } from '../lib/router.js';
 import { useReveal } from '../lib/motion.jsx';
-import { ArrowRight, LockIcon, Tick } from './Icons.jsx';
+import { ArrowRight, BookIcon, LockIcon, Tick } from './Icons.jsx';
 
-const href = (id) => `${import.meta.env.BASE_URL}practice/reading/${id}.html`;
+const href = (file) => `${import.meta.env.BASE_URL}practice/reading/${file}.html`;
 
-/** How one Focus passage opens for this visitor: a link, a sign-in ask, an access ask, or not yet. */
+/** How one Focus passage opens for this visitor. Everything is locked except for students
+ *  the teacher has opened Reading Practice for: they get "Open test" for a ready CDI test,
+ *  or "Read" for a passage that so far exists only as text. (The server enforces the same.) */
 function useOpen({ signedIn, unlocked }) {
   return (p) => {
-    if (!p.id) return { state: 'soon' };
-    const open = unlocked || (signedIn && isTrialPractice(p.id));
-    if (open) return { state: 'open', href: href(p.id) };
+    const file = p.id || (p.read && `focus-${p.read}`);
+    if (!file) return { state: 'soon' };
+    const open = unlocked || (signedIn && p.id && isTrialPractice(p.id));
+    const kind = p.id ? 'test' : 'read';
+    if (open) return { state: 'open', kind, href: href(file) };
     return {
       state: 'locked',
+      kind,
       onClick: () => (signedIn ? askForAccess(p.title, 'reading-practice') : askToSignIn(p.title, 'practice')),
     };
   };
@@ -39,8 +44,12 @@ function Card({ p, how, best, style }) {
               <Tick size={12} /> {best.correct}/{best.total}
             </span>
           ) : how.state === 'locked' ? (
-            <span className="focus-card__go">
-              <LockIcon size={13} /> Open test
+            <span className="focus-card__lock">
+              <LockIcon size={13} /> Locked
+            </span>
+          ) : how.kind === 'read' ? (
+            <span className="focus-card__go focus-card__go--read">
+              <BookIcon size={14} /> Read
             </span>
           ) : (
             <span className="focus-card__go">
@@ -100,8 +109,9 @@ export function FocusView({ signedIn = false, unlocked = false, results = [] }) 
             Focus Reading
           </h2>
           <p className="muted-sm">
-            Passages that may appear in the December exams. {ready} of {focusReading.length} are ready as full CDI tests; the
-            rest are coming soon.
+            Passages that may appear in the December exams. {ready} are full CDI tests and{' '}
+            {focusReading.length - ready} can be read as text for now. They open once your teacher opens Reading Practice for
+            you.
           </p>
         </div>
       </header>

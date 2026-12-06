@@ -133,7 +133,8 @@ export function lessonInput(input) {
 const STUDENT_COLUMNS = `s.id, s.full_name, s.phone, s.email, s.group_name, s.level,
   s.registered_at::text AS registered_at, s.status, s.notes, s.access_code, s.avatar_v,
   s.access, s.self_registered, (s.password_hash IS NOT NULL) AS has_password,
-  to_char(s.last_active_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS last_active_at`;
+  to_char(s.last_active_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS last_active_at,
+  to_char(s.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS created_at`;
 
 const LESSON_COLUMNS = `l.id, l.student_id, l.lesson_date::text AS lesson_date, l.kind, l.skill, l.day, l.topic,
   l.correct, l.total, l.duration_minutes, l.notes, l.source, l.item, s.full_name AS student_name, s.group_name,

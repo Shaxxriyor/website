@@ -58,6 +58,8 @@ export function StudentsView({ version, onChanged, notify }) {
       (!group || s.group_name === group) &&
       (!q || [s.full_name, s.phone, s.email, s.group_name].some((v) => v?.toLowerCase().includes(q))),
   );
+  // Waiting for approval: the newest sign-ups first.
+  if (status === 'waiting') visible.sort((a, b) => String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')));
 
   return (
     <>
@@ -168,8 +170,14 @@ export function StudentsView({ version, onChanged, notify }) {
                     ) : null}
                   </strong>
                   <span className="muted-sm">
-                    {s.self_registered ? 'Signed up · ' : ''}
-                    {s.last_active_at ? `On the site ${timeAgo(s.last_active_at)}` : `Since ${formatDate(s.registered_at)}`}
+                    {isWaiting(s) && s.created_at ? (
+                      <>Signed up {timeAgo(s.created_at)}</>
+                    ) : (
+                      <>
+                        {s.self_registered ? 'Signed up · ' : ''}
+                        {s.last_active_at ? `On the site ${timeAgo(s.last_active_at)}` : `Since ${formatDate(s.registered_at)}`}
+                      </>
+                    )}
                   </span>
                 </span>
               </span>

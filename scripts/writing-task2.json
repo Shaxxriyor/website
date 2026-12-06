@@ -1,0 +1,30 @@
+{
+  "title": "Focus Writing 30.11 - 7.12",
+  "week": "30.11 – 7.12",
+  "note": "PAY ATTENTION: This is only a part of the IELTS test bank. Do not rely too much on it in any form to avoid psychological effects.",
+  "pdf": "focus-writing-task2.pdf",
+  "types": [
+    { "id": "opinion", "label": "Agree or disagree" },
+    { "id": "discussion", "label": "Discuss both views" },
+    { "id": "positive-negative", "label": "Positive or negative" },
+    { "id": "advantages", "label": "Advantages and disadvantages" },
+    { "id": "two-part", "label": "Two-part question" }
+  ],
+  "questions": [
+    { "no": 1, "type": "discussion", "text": "Some people believe that governments should ban dangerous sports. While others believe it is freedom for people to choose activities that they want. Discuss both views and give your opinion." },
+    { "no": 2, "type": "positive-negative", "text": "In many countries, young people increasingly spend their free time in shopping centres instead of engaging in traditional leisure activities such as sports or music. Do you think this is a positive or negative development?" },
+    { "no": 3, "type": "opinion", "text": "The best way to improve family life is to make fathers and mothers take courses regarding parents and child development. To what extent do you agree or disagree?" },
+    { "no": 4, "type": "discussion", "text": "Governments spend huge amounts of money on arts. Some people feel that this is justified, whereas others feel that this money can be used for public health and education. Discuss both the views and give your opinion." },
+    { "no": 5, "type": "opinion", "text": "Some people say that it is impossible for a country to be both economically successful and have a clean environment.", "ask": "To what extent do you agree or disagree?" },
+    { "no": 6, "type": "discussion", "text": "A small number of people earn extremely high salaries. Some people believe this is good for the country, but others think governments should not allow wages above a certain level. Discuss both these views and give your own opinion." },
+    { "no": 7, "type": "positive-negative", "text": "Some countries achieve international success by building specialized facilities to train top athletes instead of providing sports facilities that everyone can use. Is it a positive or negative development?" },
+    { "no": 8, "type": "advantages", "text": "In today’s world, private companies rather than the government pay for and conduct most scientific research. Do you think the advantages outweigh disadvantages?" },
+    { "no": 9, "type": "discussion", "text": "Some people believe that space exploration is a necessary investment in humanity's future. Others regard it as a luxury the world cannot justify." },
+    { "no": 10, "type": "two-part", "text": "In the past people used to travel abroad to look for many differences from their home country. Nowadays, cities throughout the world are becoming more and more similar. What are the reasons? Do the advantages outweigh the disadvantages?" },
+    { "no": 11, "type": "discussion", "text": "Some people think that paying taxes is enough to contribute to the society. Others argue that being a citizen involves more responsibilities. Discuss, what is your opinion?" },
+    { "no": 12, "type": "two-part", "text": "Today news plays a crucial role in people’s lives and more significantly influences people than before. Why is this the case? Is it a positive or negative development?" },
+    { "no": 13, "type": "opinion", "text": "Some people believe that governments should pay full course fees for students who want to study in universities.", "ask": "Do you agree or disagree?" },
+    { "no": 14, "type": "opinion", "text": "Some countries spend a lot of money preparing competitors to take part in major competitions such as Olympic Games or football World Cup. Some people say that it would be better to spend this money encouraging children to take up sports from a young age. To what extent do you agree or disagree?" },
+    { "no": 15, "type": "two-part", "text": "Nowadays more and more people want to get things done instantly (services, information, tasks). Why is this? Do you think this is a positive or negative development?" }
+  ]
+}

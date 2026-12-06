@@ -3,12 +3,13 @@ import { ArrowRight, EditIcon, ListeningIcon, ListeningMarathonIcon, MicIcon, Re
 import { CountUp, useReveal } from '../lib/motion.jsx';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
+import { predictionWriting } from '../data/predictionWriting.js';
 import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { listeningMarathon, readingMarathon } from '../data/mock.js';
 
-// The four December predictions, one card per IELTS skill. Writing and Speaking have no
-// tests yet, so their cards have no `tab` and show "Coming soon".
+// The four December predictions, one card per IELTS skill. Speaking has no questions
+// yet, so its card has no `tab` and shows "Coming soon".
 const PREDICTIONS = [
   {
     id: 'pred-reading',
@@ -34,8 +35,11 @@ const PREDICTIONS = [
     id: 'pred-writing',
     tone: 'peach',
     icon: EditIcon,
+    figure: String(predictionWriting.total),
+    unit: 'questions',
     title: 'Writing Prediction',
-    meta: 'Task 1 and Task 2 topics predicted for this month',
+    meta: 'Task 2 questions predicted for this week, by question type',
+    tab: 'prediction/writing',
   },
   {
     id: 'pred-speaking',

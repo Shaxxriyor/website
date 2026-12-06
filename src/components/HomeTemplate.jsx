@@ -36,9 +36,9 @@ const PREDICTIONS = [
     tone: 'peach',
     icon: EditIcon,
     figure: String(predictionWriting.total),
-    unit: 'questions',
+    unit: 'tasks',
     title: 'Writing Prediction',
-    meta: 'Task 2 questions predicted for this week, by question type',
+    meta: 'Task 1 charts and Task 2 questions predicted for this week, by type',
     tab: 'prediction/writing',
   },
   {

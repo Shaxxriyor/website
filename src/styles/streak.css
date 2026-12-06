@@ -2958,3 +2958,10 @@ h3 {
     min-height: 88px;
   }
 }
+
+/* Writing Prediction: Task 1 above Task 2, each with its own buttons. */
+.wp-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}

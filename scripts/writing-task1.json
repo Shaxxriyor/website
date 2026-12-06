@@ -1,0 +1,30 @@
+{
+  "title": "Focus Writing 2.11 - 9.11",
+  "header": "FOCUS WRITING 2.11- 9.11",
+  "week": "2.11 – 9.11",
+  "pdf": "focus-writing-task1.pdf",
+  "types": [
+    { "id": "table", "label": "Table" },
+    { "id": "bar", "label": "Bar chart" },
+    { "id": "pie", "label": "Pie chart" },
+    { "id": "line", "label": "Line graph" },
+    { "id": "map", "label": "Map or plan" }
+  ],
+  "tests": [
+    { "no": 1, "type": "table", "images": [{ "src": "test-01.webp", "w": 537 }], "prompt": ["The table shows the results of a survey in 2004 which asked undergraduate and postgraduate students of a UK university whether they were satisfied with the facilities at the university. Summarise the information by selecting and reporting the main features and make comparisons where relevant."] },
+    { "no": 2, "type": "bar", "images": [{ "src": "test-02.webp", "w": 395 }], "prompt": ["The charts below show average age of men and women who retired from work in seven countries in 2004 and 2008. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 3, "type": "bar", "images": [{ "src": "test-03.webp", "w": 562 }], "prompt": ["The chart below shows the expenditure on three categories among different age groups of residents in the UK in 2004.", "Summarise the information by selecting and reporting the main features and make comparisons where relevant."] },
+    { "no": 4, "type": "pie", "images": [{ "src": "test-04.webp", "w": 546 }], "prompt": ["The charts below show the percentage of male and female workers in country A and country B. Summarize the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 5, "type": "map", "images": [{ "src": "test-05.webp", "w": 531 }], "prompt": ["The map below shows the changes that have taken place at a zoo in Australia between 1960 and now."] },
+    { "no": 6, "type": "bar", "images": [{ "src": "test-06-1.webp", "w": 379 }, { "src": "test-06-2.webp", "w": 376 }], "prompt": ["The chart gives information about the proportion of students choosing different science subjects in a university in 1992 and 2000."] },
+    { "no": 7, "type": "table", "images": [{ "src": "test-07.webp", "w": 538 }], "prompt": ["The table below gives information about population of over 60-year-olds in six regions in 2000, and the predicted numbers of population over 60 in 2050. It also shows the world population over 60 in 2000 and 2050. Summarize the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 8, "type": "bar", "images": [{ "src": "test-08.webp", "w": 530 }], "prompt": ["The chart gives information about the number and purposes of trips made by men and women in one year in a certain European country.", "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 9, "type": "pie", "images": [{ "src": "test-09.webp", "w": 515 }], "prompt": ["The pie charts show the results of a survey in which undergraduates and postgraduates were asked about the range of books and non-printed materials in their school library."] },
+    { "no": 10, "type": "table", "images": [{ "src": "test-10.webp", "w": 571 }], "prompt": ["The table below shows water use for different purposes in four countries.", "The use of water by four different countries (%)"] },
+    { "no": 11, "type": "table", "images": [{ "src": "test-11.webp", "w": 552 }], "prompt": ["The two tables below show the number of international students from different resource countries in Canada and the USA in two school years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 12, "type": "line", "images": [{ "src": "test-12.webp", "w": 414 }], "prompt": ["The two graphs below show the average hours of daily sunshine and temperature throughout the year in two cities in Australia. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."] },
+    { "no": 13, "type": "bar", "images": [{ "src": "test-13.webp", "w": 563 }], "prompt": ["The charts give information about the percentage of men and women who had driving licences in one European country in various years."] },
+    { "no": 14, "type": "map", "images": [{ "src": "test-14.webp", "w": 592 }], "prompt": ["The diagram below shows a fire exit plan in a college accommodation.", "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words."] },
+    { "no": 15, "type": "table", "images": [{ "src": "test-15.webp", "w": 550 }], "prompt": ["The table below shows the annual costs for students to study in masters programmes in three different countries in 2007. Summarize the information by selecting and reporting the main features, and make comparisons where relevant."] }
+  ]
+}

@@ -11,27 +11,40 @@ const PARTS = [
   { id: 'writing', label: 'Writing' },
 ];
 
-const TONES = { opinion: 'rose', discussion: 'sky', 'positive-negative': 'mint', advantages: 'lemon', 'two-part': 'lilac' };
+const TONES = {
+  opinion: 'rose',
+  discussion: 'sky',
+  'positive-negative': 'mint',
+  advantages: 'lemon',
+  'two-part': 'lilac',
+  table: 'sky',
+  bar: 'rose',
+  pie: 'lemon',
+  line: 'mint',
+  map: 'lilac',
+};
 
-/** Writing Task 2: one button per question type. Each opens the page laid out like the
- *  PDF, showing only that type; locked like the other predictions until the teacher opens them. */
-function WritingPrediction({ signedIn, unlocked }) {
+/** One Writing task: one button per type (chart type for Task 1, question type for Task 2).
+ *  Each opens the page laid out like the PDF, showing only that type; locked like the other
+ *  predictions until the teacher opens them. */
+function WritingTask({ w, signedIn, unlocked }) {
   const base = import.meta.env.BASE_URL;
-  const w = predictionWriting;
-  const items = [{ id: 'all', label: 'All questions', count: w.total }, ...w.types];
+  const name = `Writing Task ${w.task}`;
+  const items = [{ id: 'all', label: `All ${w.unit}`, count: w.total }, ...w.types];
   const ask = (what) => (signedIn ? askForAccess(what, 'prediction') : askToSignIn(what, 'practice'));
+  const what = w.task === 1 ? 'Pick a chart type to see only those tests.' : 'Pick a question type to see only those questions.';
   return (
-    <section className="wp" aria-labelledby="wp-title">
+    <section className="wp" aria-labelledby={`wp-title-${w.task}`}>
       <header className="wp__head card-white">
         <span className="wp__icon" aria-hidden="true">
           <EditIcon size={20} />
         </span>
         <div className="wp__intro">
-          <h2 id="wp-title" className="wp__title">
-            Writing Task 2
+          <h2 id={`wp-title-${w.task}`} className="wp__title">
+            {name}
           </h2>
           <p className="muted-sm">
-            {w.title}: {w.total} questions predicted for this week. Pick a question type to see only those questions.
+            {w.title}: {w.total} {w.unit} predicted for this week. {what}
           </p>
         </div>
         {unlocked && (
@@ -57,13 +70,24 @@ function WritingPrediction({ signedIn, unlocked }) {
               {inner}
             </a>
           ) : (
-            <button key={t.id} type="button" className={`${cls} is-locked`} onClick={() => ask(`Writing Task 2 · ${t.label}`)}>
+            <button key={t.id} type="button" className={`${cls} is-locked`} onClick={() => ask(`${name} · ${t.label}`)}>
               {inner}
             </button>
           );
         })}
       </div>
     </section>
+  );
+}
+
+/** Writing Prediction: Task 1 (charts, tables, maps) and Task 2 (essay questions). */
+function WritingPrediction({ signedIn, unlocked }) {
+  return (
+    <div className="wp-tasks">
+      {predictionWriting.tasks.map((w) => (
+        <WritingTask key={w.task} w={w} signedIn={signedIn} unlocked={unlocked} />
+      ))}
+    </div>
   );
 }
 

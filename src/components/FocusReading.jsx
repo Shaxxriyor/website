@@ -112,7 +112,7 @@ export function FocusCarousel({
       {/* One row that slides left forever: the list twice, so the end meets the start.
           The second copy is only for the loop, so screen readers and Tab skip it. */}
       <div className="focus__stage">
-        <div className="focus__track">
+        <div className="focus__track" style={{ "--n": n }}>
           {[0, 1].map((copy) => (
             <div
               key={copy}

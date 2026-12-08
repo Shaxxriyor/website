@@ -13,4 +13,13 @@ export const focusReading = [
   { id: 'p3-the-tuatara-past-and-future', passage: 3, title: 'The Tuatara – Past and Future', sub: 'New Zealand’s ancient reptile and its conservation', image: img('the-tuatara') },
   { id: 'p1-pluto-seen-up-close-for-the-first-time', passage: 1, title: 'Pluto Seen up Close for the First Time', sub: 'NASA’s New Horizons flyby photographs Pluto and its moons', image: img('pluto') },
   { id: 'p3-facial-expression', passage: 3, title: 'Facial Expressions', sub: 'The expressions that mean the same thing wherever you go', image: img('facial-expressions') },
+  { id: null, passage: 3, title: 'Expansion of the World’s Deserts', sub: 'How “desertification” south of the Sahara became a UN concern', image: img('expansion-of-deserts') },
+  { id: null, passage: 2, title: 'Bravery and Courage', sub: 'A psychologist argues that courage is a habit anyone can learn', image: img('bravery-and-courage') },
+  { id: null, passage: 2, title: 'Rocket Science', sub: 'Peter Beck builds rockets in New Zealand', image: img('rocket-science') },
+  { id: 'p3-mark-strizic-a-career-of-an-australian-photographer', passage: 3, title: 'Mark Strizic', sub: 'The career of an Australian photographer', image: img('mark-strizic') },
+  { id: null, passage: 1, title: 'James Hargreaves and the Spinning Jenny', sub: 'The carpenter who mechanised spinning', image: img('james-hargreaves') },
+  { id: 'p3-the-new-zealand-writer-margaret-mahy', passage: 3, title: 'Margaret Mahy', sub: 'Fifty years of New Zealand writing for children and teenagers', image: img('margaret-mahy') },
+  { id: 'p3-linguistic-diversity', passage: 3, title: 'Linguistic Diversity', sub: 'More than half of the world’s languages are at risk', image: img('linguistic-diversity') },
+  { id: 'p3-rights-for-apes', passage: 3, title: 'Rights for Apes', sub: 'The campaign to give great apes basic rights', image: img('rights-for-apes') },
+  { id: 'p2-nanotechnology-the-science-of-the-very-small', passage: 2, title: 'Nanotechnology', sub: 'The science of the very small', image: img('nanotechnology') },
 ];

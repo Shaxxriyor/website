@@ -2232,7 +2232,8 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   /* Moving by one copy's width (the set and its trailing gap) loops without a jump. */
   .focus__track {
-    animation: focus-slide 60s linear infinite;
+    /* About 6.7s a card, so the row keeps its speed however many passages there are. */
+    animation: focus-slide calc(var(--n, 9) * 6.667s) linear infinite;
   }
   .focus__stage:hover .focus__track,
   .focus__track:focus-within {

@@ -1,8 +1,11 @@
-import { LogoMark, HomeIcon, UsersIcon, LessonIcon, TrophyIcon, MockTestIcon, UserCircleIcon } from './Icons.jsx';
+import { LogoMark, HomeIcon, UsersIcon, LessonIcon, TrophyIcon, MockTestIcon, UserCircleIcon, ListeningIcon, ReadingIcon } from './Icons.jsx';
 import { Avatar } from './Avatar.jsx';
 
 const nav = [
   { id: 'home', label: 'Home', icon: HomeIcon, href: '#/' },
+  // Straight to the tests: Listening opens the WAVE tests (WAVE 1 first), Reading the passages.
+  { id: 'listening', label: 'Listening', icon: ListeningIcon, href: '#/wave-listening' },
+  { id: 'reading', label: 'Reading', icon: ReadingIcon, href: '#/reading-practice' },
   { id: 'rating', label: 'Rating', icon: TrophyIcon, href: '#/rating' },
   // Visitors and students: sign up / sign in, or their own progress.
   { id: 'profile', label: 'Profile', icon: UserCircleIcon, href: '#/profile', student: true },

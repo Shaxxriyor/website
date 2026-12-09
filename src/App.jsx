@@ -190,7 +190,7 @@ export default function App() {
       </div>
 
       <div className={`shell ${panel ? '' : 'shell--wide'} ${isAdminRoute ? '' : 'shell--public'}`}>
-        <Sidebar active={isAdminRoute ? route.name : route.name === 'rating' || route.name === 'u' ? 'rating' : route.name === 'profile' ? 'profile' : 'home'} userName={isAdminRoute ? admin || null : me?.student.full_name} userId={isAdminRoute ? null : me?.student.id} userAvatar={isAdminRoute ? null : me?.student.avatar_v} teacher={Boolean(admin) || isAdminRoute} />
+        <Sidebar active={isAdminRoute ? route.name : route.name === 'rating' || route.name === 'u' ? 'rating' : route.name === 'profile' ? 'profile' : route.name === 'wave-listening' || route.name === 'listening-practice' ? 'listening' : route.name === 'reading-practice' ? 'reading' : 'home'} userName={isAdminRoute ? admin || null : me?.student.full_name} userId={isAdminRoute ? null : me?.student.id} userAvatar={isAdminRoute ? null : me?.student.avatar_v} teacher={Boolean(admin) || isAdminRoute} />
         <main className="main" key={isAdminRoute || route.name === 'rating' || route.name === 'u' ? `${route.name}/${route.id ?? ''}` : 'home'}>
           {main}
         </main>

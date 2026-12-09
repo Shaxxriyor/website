@@ -12,7 +12,7 @@ const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
 const count = (list, n) => list.filter((p) => p.group === n).length;
 // WAVE Listening: WAVE 1, 2, … then the Real tests, each its own block.
 const WAVES = [...new Set(waveListening.map((t) => t.wave))];
-const waveName = (w) => (w === 'real' ? 'Real tests' : `WAVE ${w}`);
+const waveName = (w) => (w === 'real' ? 'Real tests' : w === 'practice' ? 'Listening Practice' : `WAVE ${w}`);
 
 // Reading: single passages grouped by passage number. Listening: full tests in blocks of 25.
 const LIBRARIES = {
@@ -48,16 +48,27 @@ const LIBRARIES = {
     summary: false,
     grouped: true,
     trialName: 'Listening Practice Test 1',
-    items: waveListening.map((t) => ({
-      ...t,
-      group: t.wave,
-      tone: tones[WAVES.indexOf(t.wave) % 5],
-      badge: String(t.no),
-      meta: '4 parts · audio included',
-    })),
-    filters: WAVES.map((w) => ({ id: w, label: waveName(w) })),
+    // The WAVE sets first (WAVE 1 at the top), then the Listening Practice tests.
+    items: [
+      ...waveListening.map((t) => ({
+        ...t,
+        group: t.wave,
+        tone: tones[WAVES.indexOf(t.wave) % 5],
+        badge: String(t.no),
+        meta: '4 parts · audio included',
+      })),
+      ...listeningPractice.map((t) => ({
+        ...t,
+        group: 'practice',
+        tone: 'lilac',
+        path: 'practice/listening',
+        badge: String(t.no),
+        meta: '4 parts · audio included',
+      })),
+    ],
+    filters: [...WAVES, 'practice'].map((w) => ({ id: w, label: waveName(w) })),
     subtitle: (items) =>
-      `${items.length} full IELTS Listening tests in ${WAVES.length} sets · ${WAVES.map((w) => `${waveName(w)} (${count(items, w)})`).join(', ')}`,
+      `${count(items, 'practice') ? `${items.length} full IELTS Listening tests · ` : ''}${WAVES.map((w) => `${waveName(w)} (${count(items, w)})`).join(', ')}, then Listening Practice (${count(items, 'practice')})`,
     search: 'Find a test by number, e.g. 7',
   },
   'prediction-listening': {
@@ -101,7 +112,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
   const lib = LIBRARIES[skill];
   const all = lib.items;
   const Icon = lib.icon;
-  const href = (id) => `${import.meta.env.BASE_URL}${lib.path ?? `practice/${skill}`}/${id}.html`;
+  const href = (p) => `${import.meta.env.BASE_URL}${p.path ?? lib.path ?? `practice/${skill}`}/${p.id}.html`;
   const FILTERS = [{ id: 0, label: 'All' }, ...lib.filters];
   const [passage, setPassage] = useState(0);
   const [q, setQ] = useState('');
@@ -136,7 +147,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
           <li key={p.id} className={lib.pdf && !locked && lib.pdf(p) ? 'plib__row--pdf' : undefined}>
             <Item
               className={`plib__item tone-${p.tone ?? tones[p.group]} ${r ? 'is-done' : ''} ${locked ? 'is-locked' : ''}`}
-              {...(locked ? { type: 'button', onClick: () => askForPractice(p.title) } : { href: href(p.id) })}
+              {...(locked ? { type: 'button', onClick: () => askForPractice(p.title) } : { href: href(p) })}
             >
               <span className="plib__no">{p.badge}</span>
               <span className="plib__text">

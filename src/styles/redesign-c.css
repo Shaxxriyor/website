@@ -164,10 +164,18 @@
   letter-spacing: -0.01em;
 }
 .rdc-gn__brand {
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--c-ink);
+}
+.rdc-gn__word {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.rdc-gn__word span {
+  color: #d6282f;
 }
 .rdc-gn__list {
   display: flex;
@@ -298,13 +306,17 @@
   z-index: 40;
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   background: rgba(232, 232, 237, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: opacity 320ms var(--c-ease);
+  transition: opacity 320ms var(--c-ease), visibility 0s linear 320ms;
 }
 .rdc-scrim.is-on {
   opacity: 1;
+  visibility: visible;
+  transition: opacity 320ms var(--c-ease), visibility 0s;
+  /* The page blur exists only while a menu is open: a full-screen backdrop blur is expensive. */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 /* Mobile menu */
@@ -520,6 +532,10 @@
   transform-origin: center;
   animation: rdc-wave 1.6s ease-in-out infinite alternate;
   animation-delay: calc(var(--i) * -73ms);
+  animation-play-state: paused;
+}
+.rdc-player.is-live .rdc-wave i {
+  animation-play-state: running;
 }
 .rdc-wave i:nth-child(n + 18) {
   background: var(--c-hair);
@@ -717,7 +733,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--c-shadow);
-  transition: transform 400ms var(--c-out), box-shadow 400ms var(--c-out);
+  transition: transform 400ms var(--c-out);
 }
 .rdc-card:active {
   transform: scale(0.98);
@@ -961,7 +977,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: var(--c-shadow);
-  transition: transform 400ms var(--c-out), box-shadow 400ms var(--c-out);
+  transition: transform 400ms var(--c-out);
 }
 .rdc-tcard:active {
   transform: scale(0.98);
@@ -1166,5 +1182,20 @@
   .rdc-mm li {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Phones and tablets: solid bars instead of a live blur, which repaints on every scroll frame. */
+@media (hover: none), (max-width: 833px) {
+  .rdc-gn,
+  .rdc-ln {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .rdc-gn {
+    background: rgba(250, 250, 252, 0.97);
+  }
+  .rdc-ln {
+    background: rgba(255, 255, 255, 0.97);
   }
 }

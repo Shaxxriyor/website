@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { askForAccess, askToSignIn, isTrialPractice } from '../../lib/access.js';
 import { SECTIONS, LISTENING_GROUPS, ALL_LISTENING, resultsById, nextListening, scoreText, bandText } from './data.js';
+import { LogoMark } from '../Icons.jsx';
 import '../../styles/redesign-fonts.css';
 import '../../styles/redesign-c.css';
 
@@ -128,8 +129,11 @@ export function SiteNav({ active = null, teacher = false }) {
     <div className="rdc rdc--part">
       <header className={`rdc-gn ${menu ? 'has-flyout' : ''} ${mobile ? 'is-mobile-open' : ''}`} onPointerLeave={leave}>
         <nav className="rdc-gn__bar" aria-label="Global">
-          <a className="rdc-gn__brand" href="#/" onPointerEnter={() => enter(null)}>
-            READING_CDI
+          <a className="rdc-gn__brand" href="#/" aria-label="READING_CDI home" onPointerEnter={() => enter(null)}>
+            <LogoMark size={30} />
+            <span className="rdc-gn__word" aria-hidden="true">
+              READING<span>_</span>CDI
+            </span>
           </a>
           <ul className="rdc-gn__list">
             {menus.map((m) => (
@@ -216,8 +220,17 @@ export function SiteNav({ active = null, teacher = false }) {
 /* ---------- product "shots": honest drawings of the test screens ---------- */
 
 function PlayerShot() {
+  // The waveform moves only while it is on screen, so it costs nothing elsewhere on the page.
+  const ref = useRef(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    if (reduced() || !ref.current) return undefined;
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting));
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="rdc-shot rdc-player" aria-hidden="true">
+    <div ref={ref} className={`rdc-shot rdc-player ${live ? 'is-live' : ''}`} aria-hidden="true">
       <div className="rdc-player__top">
         <span>Part 1 · Questions 1–10</span>
         <b>29:41</b>

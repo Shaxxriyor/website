@@ -496,3 +496,11 @@ input[type='tel'] {
     margin: 0 auto;
   }
 }
+
+/* Labels that sit on a light fill: the white --forest text was unreadable there. */
+.focus-card__soon,
+.focus-card__done,
+.focus-card__go--read,
+.live__result {
+  color: var(--accent);
+}

@@ -199,9 +199,22 @@
     color: var(--c-black);
   }
 }
-.rdc-gn__icon svg {
+.rdc-gn__icon svg,
+.rdc-gn__night svg {
   width: 16px;
   height: 16px;
+}
+.rdc .rdc-gn__night {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: rgba(0, 0, 0, 0.8);
+  transition: color 240ms ease, transform 160ms var(--c-out);
+}
+.rdc .rdc-gn__night:active {
+  transform: scale(0.94);
 }
 .rdc-gn__burger {
   display: none;
@@ -1197,5 +1210,12 @@
   }
   .rdc-ln {
     background: rgba(255, 255, 255, 0.97);
+  }
+}
+
+/* Phones: the night button sits beside the menu button, not mid-bar. */
+@media (max-width: 833px) {
+  .rdc .rdc-gn__night {
+    margin-left: auto;
   }
 }

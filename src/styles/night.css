@@ -1,0 +1,380 @@
+/* =====================================================================
+   Night mode: <html data-theme="dark">, set by src/lib/theme.js.
+   Loaded last. Most of it is the same tokens with night values; the rest
+   covers the places that use a fixed colour. Screen only, so printing
+   from night mode still gives black on white.
+   Surfaces: #000 page, #1d1d1f card, #2c2c2e raised (inputs, chips).
+   ===================================================================== */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --bg-mint: #000000;
+    --bg-mint-2: #000000;
+    --shell: #000000;
+    --panel: #1d1d1f;
+    --panel-solid: #2c2c2e;
+    --white: #2c2c2e;
+    --white-glass: #2c2c2e;
+
+    --ink: #f5f5f7;
+    --ink-2: #c7c7cc;
+    --muted: #98989d;
+    --line: rgba(255, 255, 255, 0.12);
+
+    --lime-pale: #12304f;
+    --accent: #2997ff;
+    --accent-ink: #64b5ff;
+    --danger: #ff6961;
+    --success: #30d158;
+
+    --rose: #2c2c2e;
+    --peach: #2c2c2e;
+    --lilac: #2c2c2e;
+    --mint: #2c2c2e;
+    --sky: #2c2c2e;
+    --lemon: #2c2c2e;
+    --lilac-deep: #2997ff;
+    --sky-deep: #2997ff;
+    --mint-deep: #ff453a;
+    --chart-reading: #ff453a;
+    --chart-listening: #2997ff;
+    --chart-other: #48484a;
+    --sand: #2c2c2e;
+    --sand-deep: #48484a;
+
+    --shadow-sm: none;
+    --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-theme='dark'] .rdc {
+    --c-blue-link: #2997ff;
+    --c-ink: #f5f5f7;
+    --c-ink-2: #98989d;
+    --c-ink-3: #86868b;
+    --c-parch: #161617;
+    --c-white: #000000;
+    --c-hair: #424245;
+    --c-shadow: none;
+    --c-shot: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
+
+  [data-theme='dark'] body,
+  [data-theme='dark'] .ap-stage {
+    background: #000;
+  }
+  [data-theme='dark'] ::selection {
+    background: #0a4a8a;
+  }
+
+  /* ---------- Top bar, menus ---------- */
+  [data-theme='dark'] .rdc-gn {
+    background: rgba(22, 22, 23, 0.8);
+  }
+  [data-theme='dark'] .rdc-gn.has-flyout,
+  [data-theme='dark'] .rdc-gn.is-mobile-open,
+  [data-theme='dark'] .rdc-fly,
+  [data-theme='dark'] .rdc-mm {
+    background: #161617;
+  }
+  [data-theme='dark'] .rdc-gn__list a,
+  [data-theme='dark'] .rdc-gn__icon,
+  [data-theme='dark'] .rdc .rdc-gn__night,
+  [data-theme='dark'] .rdc-ln__in a:not(.rdc-btn) {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-theme='dark'] .rdc-gn__list a:hover,
+    [data-theme='dark'] .rdc-gn__icon:hover,
+    [data-theme='dark'] .rdc .rdc-gn__night:hover,
+    [data-theme='dark'] .rdc-gn__brand:hover {
+      color: #fff;
+    }
+  }
+  [data-theme='dark'] .rdc-scrim {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  [data-theme='dark'] .rdc-ln {
+    background: rgba(0, 0, 0, 0.72);
+  }
+  [data-theme='dark'] .rdc-ln.is-stuck {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+  }
+  @media (hover: none), (max-width: 833px) {
+    [data-theme='dark'] .rdc-gn {
+      background: rgba(22, 22, 23, 0.97);
+    }
+    [data-theme='dark'] .rdc-ln {
+      background: rgba(0, 0, 0, 0.97);
+    }
+  }
+
+  /* ---------- Home ---------- */
+  [data-theme='dark'] .rdc-btn--ghost {
+    color: #2997ff !important;
+    border-color: #2997ff;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-theme='dark'] .rdc-btn--ghost:hover {
+      color: #fff !important;
+      border-color: #0071e3;
+    }
+  }
+  [data-theme='dark'] .rdc-tile--dark {
+    background: #161617;
+  }
+  [data-theme='dark'] .rdc-gt--dark {
+    background: #242426;
+  }
+  [data-theme='dark'] .rdc-gt__num {
+    background-image: linear-gradient(180deg, #f5f5f7 30%, #6e6e73);
+  }
+  [data-theme='dark'] .rdc-shot,
+  [data-theme='dark'] .rdc-card,
+  [data-theme='dark'] .rdc-tcard,
+  [data-theme='dark'] .rdc-seg button {
+    background: #1d1d1f;
+  }
+  [data-theme='dark'] .rdc-card,
+  [data-theme='dark'] .rdc-tcard {
+    background: #242426;
+  }
+  [data-theme='dark'] .rdc-player__bar,
+  [data-theme='dark'] .rdc-player__qs span,
+  [data-theme='dark'] .rdc-chart__lines span,
+  [data-theme='dark'] .rdc-player__qs em {
+    background: #3a3a3c;
+  }
+  [data-theme='dark'] .rdc-chart__plot {
+    background: repeating-linear-gradient(0deg, transparent 0 37px, #2c2c2e 37px 38px);
+  }
+  [data-theme='dark'] .rdc-card--listening .rdc-card__count {
+    color: #2997ff;
+  }
+  [data-theme='dark'] .rdc-card--reading .rdc-card__count {
+    color: #ff6b4f;
+  }
+  [data-theme='dark'] .rdc-card--writing .rdc-card__count {
+    color: #5ac8b8;
+  }
+  [data-theme='dark'] .rdc-card--more .rdc-card__count,
+  [data-theme='dark'] .rdc-tcard__badge {
+    color: #ff9f5a;
+  }
+  [data-theme='dark'] .rdc-paddles button,
+  [data-theme='dark'] .rdc-paddles button:not(:disabled):hover {
+    background: #3a3a3c;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* ---------- Section pages (apple.css) ---------- */
+  [data-theme='dark'] .ap-stage > .shell > .panel,
+  [data-theme='dark'] .marathon__head.card-white {
+    background: #161617;
+  }
+  [data-theme='dark'] .tab,
+  [data-theme='dark'] .tab.is-active,
+  [data-theme='dark'] .chip,
+  [data-theme='dark'] .search {
+    background: #1d1d1f !important;
+  }
+  [data-theme='dark'] .tab:not(.is-active),
+  [data-theme='dark'] .chip:not(.is-active),
+  [data-theme='dark'] .search {
+    border-color: #424245 !important;
+  }
+  [data-theme='dark'] .btn--glass,
+  [data-theme='dark'] .btn--ghost,
+  [data-theme='dark'] .btn--light {
+    color: #2997ff !important;
+    box-shadow: inset 0 0 0 1px #2997ff !important;
+  }
+  [data-theme='dark'] .plib__item,
+  [data-theme='dark'] .day-card,
+  [data-theme='dark'] .vunit,
+  [data-theme='dark'] .vbook,
+  [data-theme='dark'] .course-card,
+  [data-theme='dark'] .featured {
+    background: #1d1d1f !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-theme='dark'] .btn--glass:hover,
+    [data-theme='dark'] .btn--ghost:hover,
+    [data-theme='dark'] .btn--light:hover {
+      color: #fff !important;
+    }
+    [data-theme='dark'] .plib__item:hover,
+    [data-theme='dark'] .course-card:hover,
+    [data-theme='dark'] .day-card:hover,
+    [data-theme='dark'] .vbook:hover,
+    [data-theme='dark'] .vunit:hover,
+    [data-theme='dark'] .featured:hover,
+    [data-theme='dark'] .mock-card:hover,
+    [data-theme='dark'] .pred-card:hover,
+    [data-theme='dark'] .focus-card:hover {
+      background: #2c2c2e !important;
+    }
+  }
+
+  /* Surfaces that were a fixed white */
+  [data-theme='dark'] .focus-card,
+  [data-theme='dark'] .signin-sheet__card,
+  [data-theme='dark'] .sheet,
+  [data-theme='dark'] .fc,
+  [data-theme='dark'] .student-row,
+  [data-theme='dark'] .rday__task,
+  [data-theme='dark'] .featured__cell,
+  [data-theme='dark'] .els-book__page {
+    background: #1d1d1f;
+  }
+  [data-theme='dark'] .fc-face,
+  [data-theme='dark'] .fc-face--back,
+  [data-theme='dark'] .stat,
+  [data-theme='dark'] .profile-hero,
+  [data-theme='dark'] .skill-chip,
+  [data-theme='dark'] .picker,
+  [data-theme='dark'] .els-steps,
+  [data-theme='dark'] .code-sheet__preview {
+    background: #2c2c2e;
+  }
+  [data-theme='dark'] .input,
+  [data-theme='dark'] .input:focus {
+    background-color: #2c2c2e;
+    color: var(--ink);
+  }
+  [data-theme='dark'] .input::placeholder {
+    color: #8e8e93;
+  }
+  [data-theme='dark'] .segmented {
+    background: #2c2c2e;
+  }
+  [data-theme='dark'] .segmented__thumb {
+    background: #636366;
+  }
+  [data-theme='dark'] .sheet-backdrop,
+  [data-theme='dark'] .fc-backdrop {
+    background: rgba(0, 0, 0, 0.65);
+  }
+  [data-theme='dark'] .skeleton {
+    background: linear-gradient(90deg, #1d1d1f 0%, #2c2c2e 50%, #1d1d1f 100%);
+    background-size: 200% 100%;
+  }
+
+  /* Small translucent-white details on cards */
+  [data-theme='dark'] .pill--glass,
+  [data-theme='dark'] .chip-cat__icon,
+  [data-theme='dark'] .course-card .course-card__go,
+  [data-theme='dark'] .day-card__go,
+  [data-theme='dark'] .day-card__pdf,
+  [data-theme='dark'] .day-card .day-card__status,
+  [data-theme='dark'] .vunit .day-card__status,
+  [data-theme='dark'] .vunit__foot .meter,
+  [data-theme='dark'] .vbook__progress .meter,
+  [data-theme='dark'] .more-card__links a,
+  [data-theme='dark'] .wp__go,
+  [data-theme='dark'] .fc-say,
+  [data-theme='dark'] .fc-face__ru b {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  [data-theme='dark'] .focus-card__badge {
+    background: rgba(29, 29, 31, 0.88);
+  }
+  [data-theme='dark'] .picker__item:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Fills made of --ink (now light) that carry white text */
+  [data-theme='dark'] .day-card:hover .day-card__go,
+  [data-theme='dark'] .course-card:hover .course-card__go,
+  [data-theme='dark'] .wp__type:hover .wp__go,
+  [data-theme='dark'] .more-card__links a:hover,
+  [data-theme='dark'] .mgrid__day.is-done,
+  [data-theme='dark'] .chart__col.is-selected .chart__month,
+  [data-theme='dark'] .picker__item.is-checked .picker__check,
+  [data-theme='dark'] .rating__you,
+  [data-theme='dark'] .avatar-edit__btn,
+  [data-theme='dark'] .fc-btn--know,
+  [data-theme='dark'] .btn--line:hover:not(:disabled),
+  [data-theme='dark'] .meter span,
+  [data-theme='dark'] .vbook__progress .meter span,
+  [data-theme='dark'] .vunit__foot .meter span {
+    background: #0071e3;
+    color: #fff;
+  }
+  [data-theme='dark'] .chart__col.is-selected .chart__bar {
+    background: #3a3a3c;
+  }
+  [data-theme='dark'] .pill--dark,
+  [data-theme='dark'] .chart__tip,
+  [data-theme='dark'] .toast {
+    background: #48484a;
+    color: #fff;
+  }
+  [data-theme='dark'] .avatar {
+    color: #f5f5f7;
+  }
+  [data-theme='dark'] .wp__type--all {
+    background: #0a3d73;
+  }
+
+  /* Good / fair / low results */
+  [data-theme='dark'] .status--active,
+  [data-theme='dark'] .auto-tag,
+  [data-theme='dark'] .plib__score,
+  [data-theme='dark'] .attempts__diff.is-up,
+  [data-theme='dark'] .rday__status.is-done,
+  [data-theme='dark'] .rday__score {
+    color: #5fe08a;
+  }
+  [data-theme='dark'] .status--active,
+  [data-theme='dark'] .auto-tag,
+  [data-theme='dark'] .band--good,
+  [data-theme='dark'] .attempts__diff.is-up,
+  [data-theme='dark'] .rday__status.is-done {
+    background: rgba(48, 209, 88, 0.2);
+  }
+  [data-theme='dark'] .band,
+  [data-theme='dark'] .psum__p,
+  [data-theme='dark'] .rday__status:not(.is-done) {
+    background: rgba(255, 159, 10, 0.22);
+  }
+  [data-theme='dark'] .band--good {
+    background: rgba(48, 209, 88, 0.2);
+  }
+  [data-theme='dark'] .band--low,
+  [data-theme='dark'] .attempts__diff.is-down {
+    background: rgba(255, 69, 58, 0.24);
+  }
+  [data-theme='dark'] .fc-btn--learn {
+    background: #4a3315;
+    color: #ffc98a;
+  }
+
+  [data-theme='dark'] .segmented:not(.has-thumb) .segmented__opt.is-active {
+    background: #636366;
+  }
+  [data-theme='dark'] .focus-card__img {
+    background: #2c2c2e;
+  }
+  [data-theme='dark'] .btn--danger {
+    background: #d70015;
+    color: #fff;
+  }
+  [data-theme='dark'] .fc-face__ielts span {
+    background: #0071e3;
+  }
+
+  /* The mock results table is a printed sheet (it is saved as PDF and picture): it stays white,
+     with the day colours inside. */
+  [data-theme='dark'] .mt-sheet {
+    color-scheme: light;
+    --ink: #1d1d1f;
+    --ink-2: #424245;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, 0.08);
+    --panel: #ffffff;
+    --panel-solid: #f5f5f7;
+  }
+}

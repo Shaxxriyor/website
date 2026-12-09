@@ -8,6 +8,7 @@ import './styles/dashboard.css';
 import './styles/redesign-fonts.css';
 import './styles/redesign-c.css';
 import './styles/apple.css';
+import './styles/night.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

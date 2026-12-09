@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { askForAccess, askToSignIn, isTrialPractice } from '../../lib/access.js';
 import { SECTIONS, LISTENING_GROUPS, ALL_LISTENING, resultsById, nextListening, scoreText, bandText } from './data.js';
 import { LogoMark } from '../Icons.jsx';
+import { useNightMode } from '../../lib/theme.js';
 import '../../styles/redesign-fonts.css';
 import '../../styles/redesign-c.css';
 
@@ -98,6 +99,34 @@ const Chevron = () => (
   </svg>
 );
 
+/* ---------- night mode switch: a moon by day, a sun by night ---------- */
+
+function NightButton({ onPointerEnter }) {
+  const [dark, toggle] = useNightMode();
+  return (
+    <button
+      className="rdc-gn__night"
+      type="button"
+      aria-label="Night mode"
+      aria-pressed={dark}
+      title={dark ? 'Switch to day mode' : 'Switch to night mode'}
+      onClick={toggle}
+      onPointerEnter={onPointerEnter}
+    >
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {dark ? (
+          <>
+            <circle cx="10" cy="10" r="3.4" />
+            <path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1" />
+          </>
+        ) : (
+          <path d="M16.8 12.1A7.2 7.2 0 0 1 7.9 3.2a7.2 7.2 0 1 0 8.9 8.9Z" />
+        )}
+      </svg>
+    </button>
+  );
+}
+
 /* ---------- global nav with flyout menus ---------- */
 
 export function SiteNav({ active = null, teacher = false }) {
@@ -149,6 +178,7 @@ export function SiteNav({ active = null, teacher = false }) {
               </li>
             ))}
           </ul>
+          <NightButton onPointerEnter={() => enter(null)} />
           <a className="rdc-gn__icon" href="#/profile" aria-label="Profile" aria-current={active === 'profile' ? 'page' : undefined} onPointerEnter={() => enter(null)}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="10" cy="7" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.3" />

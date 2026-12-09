@@ -1,0 +1,504 @@
+/* Option A: exam-day departure board. Graphite board, ivory lettering, amber for what is
+   next, green for done. One authored moment: the next test's letters flip in on load;
+   the board rows rerank in place when a skill is picked. */
+.rda {
+  --a-ground: #0e1116;
+  --a-panel: #151921;
+  --a-row: #1a1f28;
+  --a-row-hover: #212733;
+  --a-rule: rgba(242, 238, 227, 0.09);
+  --a-ink: #f2eee3;
+  --a-dim: #a3a7af;
+  --a-amber: #ffb42e;
+  --a-amber-ink: #1c1405;
+  --a-green: #4fd585;
+  --a-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --a-board: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --a-body: 'Barlow', system-ui, sans-serif;
+
+  min-height: 100dvh;
+  background: var(--a-ground);
+  color: var(--a-ink);
+  font-family: var(--a-body);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+.rda ::selection {
+  background: var(--a-amber);
+  color: var(--a-amber-ink);
+}
+:where(.rda) a {
+  color: inherit;
+  text-decoration: none;
+}
+.rda h1,
+.rda h2,
+.rda p,
+.rda dl,
+.rda dd {
+  margin: 0;
+}
+.rda :focus-visible {
+  outline: 2px solid var(--a-amber);
+  outline-offset: 2px;
+}
+
+/* Top bar */
+.rda-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: rgba(14, 17, 22, 0.92);
+  border-bottom: 1px solid var(--a-rule);
+}
+.rda-brand {
+  font-family: var(--a-board);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+.rda-brand span {
+  color: var(--a-amber);
+}
+.rda-nav {
+  display: flex;
+  gap: 4px;
+}
+.rda-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: var(--a-board);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--a-dim);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.rda-nav a[aria-current='page'] {
+  color: var(--a-ink);
+  background: var(--a-row);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rda-nav a:hover {
+    color: var(--a-ink);
+  }
+}
+
+.rda-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 4vw, 48px) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+}
+
+/* The "Next test" plate */
+.rda-next {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 14px;
+  background: var(--a-panel);
+  border: 1px solid var(--a-rule);
+}
+.rda-next__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rda-next__head h1 {
+  font-family: var(--a-board);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a-amber);
+}
+.rda-lamp {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--a-amber);
+  box-shadow: 0 0 0 4px rgba(255, 180, 46, 0.18);
+}
+.rda-next__count {
+  margin-left: auto;
+  color: var(--a-dim);
+  font-size: 14px;
+}
+.rda-next__title {
+  margin: 18px 0 22px;
+  font-family: var(--a-board);
+  font-weight: 800;
+  font-size: clamp(40px, 8vw, 96px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.rda-flap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.06em;
+  perspective: 600px;
+}
+.rda-flap__cell {
+  display: inline-block;
+  min-width: 0.62em;
+  padding: 0.06em 0.05em;
+  text-align: center;
+  border-radius: 0.08em;
+  background: linear-gradient(to bottom, #1f2530 49.5%, #0b0e13 49.5%, #0b0e13 50.5%, #1c212b 50.5%);
+  transform-origin: 50% 50%;
+  animation: rda-flip 520ms var(--a-ease) both;
+  animation-delay: calc(var(--i) * 32ms + 120ms);
+}
+@keyframes rda-flip {
+  from {
+    transform: rotateX(-88deg);
+    opacity: 0.2;
+  }
+}
+.rda-next__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.rda-facts {
+  display: flex;
+  gap: clamp(18px, 4vw, 40px);
+}
+.rda-facts dt {
+  font-size: 13px;
+  color: var(--a-dim);
+}
+.rda-facts dd {
+  font-family: var(--a-board);
+  font-size: 26px;
+  font-weight: 700;
+}
+.rda-next__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.rda-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-family: var(--a-board);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: transform 160ms var(--a-ease), background-color 0.15s ease;
+}
+.rda-btn:active {
+  transform: scale(0.97);
+}
+.rda-btn--amber {
+  background: var(--a-amber);
+  color: var(--a-amber-ink);
+}
+.rda-btn--ghost {
+  border: 1px solid var(--a-rule);
+  color: var(--a-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rda-btn--amber:hover {
+    background: #ffc456;
+  }
+  .rda-btn--ghost:hover {
+    background: var(--a-row);
+  }
+}
+
+/* The board */
+.rda-board__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.rda-board__bar h2,
+.rda-page-head h1 {
+  font-family: var(--a-board);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.rda-board__bar--sub {
+  margin-top: 24px;
+}
+.rda-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rda-tabs--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 48px));
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+.rda-tabs--scroll::-webkit-scrollbar {
+  display: none;
+}
+.rda-tab {
+  flex: none;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--a-rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--a-dim);
+  font: 700 16px/1 var(--a-board);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 160ms var(--a-ease), color 0.15s ease, background-color 0.15s ease;
+}
+.rda-tab small {
+  margin-left: 4px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+.rda-tab:active {
+  transform: scale(0.97);
+}
+.rda-tab[aria-pressed='true'] {
+  background: var(--a-ink);
+  border-color: var(--a-ink);
+  color: var(--a-ground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rda-tab[aria-pressed='false']:hover {
+    color: var(--a-ink);
+  }
+}
+
+.rda-table {
+  border-top: 1px solid var(--a-rule);
+}
+.rda-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 140px 110px 96px;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--a-rule);
+  transition: background-color 0.15s ease, opacity 0.3s ease;
+}
+.rda-row--test {
+  grid-template-columns: 56px minmax(0, 1fr) 100px 170px 96px;
+}
+.rda-row--head {
+  min-height: 40px;
+  font-family: var(--a-board);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--a-dim);
+}
+a.rda-row:active {
+  background: var(--a-row-hover);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.rda-row:hover {
+    background: var(--a-row);
+  }
+  a.rda-row:hover .rda-go {
+    color: var(--a-amber);
+  }
+  a.rda-row:hover .rda-go span {
+    transform: translateX(3px);
+  }
+}
+.rda-row.is-dim {
+  opacity: 0.38;
+}
+.rda-code {
+  font-family: var(--a-board);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--a-amber);
+  letter-spacing: 0.04em;
+}
+.rda-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rda-name b {
+  font-family: var(--a-board);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rda-name small,
+.rda-num small,
+.rda-score small {
+  color: var(--a-dim);
+  font-size: 14px;
+  font-weight: 500;
+}
+.rda-num,
+.rda-time,
+.rda-score {
+  font-size: 17px;
+  font-weight: 600;
+}
+.rda-go {
+  justify-self: end;
+  font-family: var(--a-board);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--a-dim);
+  transition: color 0.15s ease;
+}
+.rda-go span {
+  display: inline-block;
+  transition: transform 0.2s var(--a-ease);
+}
+
+/* Test rows: done is green, the next one is lit amber */
+.rda-row.is-done .rda-code,
+.rda-row.is-done .rda-score {
+  color: var(--a-green);
+}
+.rda-row.is-next {
+  background: rgba(255, 180, 46, 0.08);
+}
+.rda-row.is-next .rda-go {
+  color: var(--a-amber);
+}
+.rda-status {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--a-amber);
+  color: var(--a-amber-ink) !important;
+  font-family: var(--a-board);
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rda-row--test:not(.rda-row--head) {
+  animation: rda-row-in 300ms var(--a-ease) both;
+  animation-delay: calc(min(var(--i), 12) * 22ms);
+}
+@keyframes rda-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.rda-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.rda-page-head p {
+  color: var(--a-dim);
+  max-width: 60ch;
+}
+.rda-back {
+  align-self: flex-start;
+  font-family: var(--a-board);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--a-dim);
+}
+
+/* Phones: the board drops its columns by priority and each row becomes two lines */
+@media (max-width: 720px) {
+  .rda-nav a {
+    padding: 8px 8px;
+    font-size: 15px;
+  }
+  .rda-row,
+  .rda-row--test {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 6px;
+  }
+  .rda-row--head {
+    display: none;
+  }
+  .rda-time {
+    display: none;
+  }
+  .rda-num {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 14px;
+    color: var(--a-dim);
+  }
+  .rda-row--test .rda-num {
+    display: none;
+  }
+  .rda-row--test .rda-score {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .rda-go {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .rda-name b {
+    font-size: 20px;
+  }
+  .rda-next__count {
+    margin-left: 0;
+    width: 100%;
+  }
+  .rda-next__actions,
+  .rda-next__actions .rda-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .rda-nav a:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rda-flap__cell,
+  .rda-row--test:not(.rda-row--head) {
+    animation: none;
+  }
+}

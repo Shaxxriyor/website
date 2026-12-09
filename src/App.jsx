@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Sidebar } from './components/Sidebar.jsx';
 import { HomeView } from './components/HomeView.jsx';
+import { DashboardOptions } from './components/DashboardOptions.jsx';
+import { RedesignA } from './components/redesign/RedesignA.jsx';
+import { RedesignB } from './components/redesign/RedesignB.jsx';
+import { RedesignC, SiteNav, SiteHome, SiteFooter } from './components/redesign/RedesignC.jsx';
 import { StudentHomePanel } from './components/StudentHomePanel.jsx';
 import { RatingView } from './components/RatingView.jsx';
 import { PublicProfile } from './components/PublicProfile.jsx';
@@ -24,6 +27,25 @@ const PHONE = '(max-width: 720px)';
 const isPhone = () => window.matchMedia(PHONE).matches;
 
 const ADMIN_ROUTES = ['students', 'practice', 'mock-results'];
+
+// Which top-nav item a page belongs to.
+const NAV_OF = {
+  'wave-listening': 'listening',
+  'listening-practice': 'listening',
+  'listening-marathon': 'listening',
+  'reading-practice': 'reading',
+  'focus-reading': 'reading',
+  'reading-marathon': 'reading',
+  mock: 'mock',
+  vocabulary: 'vocab',
+  rating: 'rating',
+  u: 'rating',
+  profile: 'profile',
+  students: 'students',
+  practice: 'practice',
+  'mock-results': 'mock-results',
+};
+const navOf = (route) => (route.name === 'prediction' ? route.sub || 'listening' : NAV_OF[route.name] ?? null);
 
 export default function App() {
   const route = useRoute();
@@ -112,6 +134,11 @@ export default function App() {
     notify('Signed out');
   }
 
+  // Two full redesign previews, outside the current shell: #/redesign-a and #/redesign-b.
+  if (route.name === 'redesign-a') return <RedesignA sub={route.sub} practice={me?.practice} />;
+  if (route.name === 'redesign-b') return <RedesignB sub={route.sub} practice={me?.practice} />;
+  if (route.name === 'redesign-c') return <RedesignC sub={route.sub} practice={me?.practice} />;
+
   let main;
   let panel;
   const studentPanel = (
@@ -156,9 +183,26 @@ export default function App() {
   } else if (route.name === 'u' && route.id) {
     main = <PublicProfile id={route.id} myId={me?.student.id} />;
     panel = !me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel;
+  } else if (route.name === 'dashboard') {
+    // Preview of four home layouts (#/dashboard/1..4), to choose one.
+    main = <DashboardOptions option={route.id} />;
+    panel = null;
   } else if (route.name === 'rating') {
     main = <RatingView signedIn={Boolean(me) || Boolean(admin)} version={version} />;
     panel = !me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel;
+  } else if (!isAdminRoute && !categories.some((c) => c.id === route.name && c.id !== 'all')) {
+    // Home: the Apple-style page, edge to edge, with no account panel beside it.
+    const access = {
+      open: Boolean(admin) || me === undefined || Boolean(me?.student?.access?.includes('listening-practice')),
+      signedIn: Boolean(me),
+    };
+    main = (
+      <div className="home-fit ap-home">
+        <h1 className="sr-only">READING_CDI: IELTS Listening, Reading and Writing practice in the CDI format</h1>
+        <SiteHome practice={me?.practice} access={access} />
+      </div>
+    );
+    panel = null;
   } else if (!isAdminRoute) {
     main = <HomeView tab={route.name} sub={route.sub} results={me?.marathon} practice={me?.practice} signedIn={Boolean(me)} checking={me === undefined} me={me} admin={admin} onChanged={loadMe} />;
     // The home page is only what fits one screen: no account panel beside it.
@@ -182,20 +226,21 @@ export default function App() {
   }
 
   return (
-    <div className="stage">
-      <div className="backdrop" aria-hidden="true">
-        <span className="orb orb--1" />
-        <span className="orb orb--2" />
-        <span className="orb orb--3" />
-      </div>
+    <div className="stage ap-stage">
+      <SiteNav active={navOf(route)} teacher={Boolean(admin) || isAdminRoute} />
 
-      <div className={`shell ${panel ? '' : 'shell--wide'} ${isAdminRoute ? '' : 'shell--public'}`}>
-        <Sidebar active={isAdminRoute ? route.name : route.name === 'rating' || route.name === 'u' ? 'rating' : route.name === 'profile' ? 'profile' : route.name === 'wave-listening' || route.name === 'listening-practice' ? 'listening' : route.name === 'reading-practice' ? 'reading' : 'home'} userName={isAdminRoute ? admin || null : me?.student.full_name} userId={isAdminRoute ? null : me?.student.id} userAvatar={isAdminRoute ? null : me?.student.avatar_v} teacher={Boolean(admin) || isAdminRoute} />
-        <main className="main" key={isAdminRoute || route.name === 'rating' || route.name === 'u' ? `${route.name}/${route.id ?? ''}` : 'home'}>
-          {main}
-        </main>
-        {panel}
-      </div>
+      {main?.props?.className?.includes('ap-home') ? (
+        <main className="ap-full">{main}</main>
+      ) : (
+        <div className={`shell ${panel ? '' : 'shell--wide'} ${isAdminRoute ? '' : 'shell--public'}`}>
+          <main className="main" key={isAdminRoute || route.name === 'rating' || route.name === 'u' ? `${route.name}/${route.id ?? ''}` : 'home'}>
+            {main}
+          </main>
+          {panel}
+        </div>
+      )}
+
+      <SiteFooter />
 
       {signinAsk &&
         !me &&

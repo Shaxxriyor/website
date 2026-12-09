@@ -13,6 +13,7 @@ export function useRoute() {
     const onChange = () => {
       setRoute(parse());
       document.querySelector('.main')?.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0 });
     };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);

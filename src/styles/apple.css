@@ -1,0 +1,457 @@
+/* =====================================================================
+   Apple theme for the whole site, loaded after app.css and streak.css.
+   The top nav, home page and footer come from components/redesign/RedesignC.jsx
+   (redesign-c.css); this file restyles every other page to match:
+   SF Pro / Inter, #1d1d1f ink on white and #f5f5f7, one Action Blue,
+   pill buttons, 18px cards with Apple's soft shadow, no glass or glow.
+   ===================================================================== */
+
+:root {
+  --bg-mint: #f5f5f7;
+  --bg-mint-2: #f5f5f7;
+  --shell: #f5f5f7;
+  --panel: #ffffff;
+  --panel-solid: #f5f5f7;
+  --white: #ffffff;
+  --white-glass: #ffffff;
+
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+
+  /* The brand colour becomes Apple's Action Blue, always with white text on it. */
+  --lime: #0071e3;
+  --lime-hover: #0077ed;
+  --lime-pale: #e8f2fd;
+  --accent: #0066cc;
+  --accent-ink: #0058b0;
+  --brand-red: #0071e3;
+  --forest: #ffffff; /* text on the blue brand colour */
+  --sage: #d2d2d7;
+
+  /* Section fills: Apple's light-grey tiles; the deep tones stay as accents for bars and rings. */
+  --rose: #f5f5f7;
+  --peach: #f5f5f7;
+  --lilac: #f5f5f7;
+  --mint: #f5f5f7;
+  --sky: #f5f5f7;
+  --lemon: #f5f5f7;
+  --rose-deep: #ff9f0a;
+  --peach-deep: #ff9f0a;
+  --lilac-deep: #0071e3;
+  --mint-deep: #e30000;
+  --sky-deep: #0071e3;
+  --lemon-deep: #ffcc00;
+  --chart-reading: #e30000;
+  --chart-listening: #0071e3;
+  --chart-vocabulary: #ff9f0a;
+  --chart-mock: #ffcc00;
+  --chart-other: #e8e8ed;
+
+  --r-xl: 18px;
+  --r-lg: 18px;
+  --r-md: 18px;
+  --r-sm: 10px;
+  --r-ctl: 12px;
+
+  --shadow-sm: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 2px 4px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 2px 4px 24px rgba(0, 0, 0, 0.12);
+  --highlight: 0 0 0 0 transparent;
+
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  background: #fff;
+}
+::selection {
+  background: #b3d7ff;
+}
+:focus-visible {
+  outline: 2px solid #0071e3;
+}
+
+/* Headings: Apple's semibold display face, never heavy. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Page frame: top nav, one centred column, footer ---------- */
+.ap-stage {
+  display: block;
+  padding: 0;
+  min-height: 100dvh;
+  background: #fff;
+}
+.ap-stage > .shell {
+  max-width: 1200px;
+  height: auto;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 40px 22px 96px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  align-items: start;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+.ap-stage > .shell--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ap-stage .main {
+  overflow: visible;
+  padding: 0;
+  gap: 32px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ap-stage > .shell > .panel {
+  position: sticky;
+  top: 64px;
+  height: auto;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #f5f5f7;
+  box-shadow: none;
+}
+.ap-full {
+  display: block;
+}
+.ap-full .ap-home {
+  display: block;
+  height: auto;
+}
+
+@media (max-width: 1080px) {
+  .ap-stage > .shell {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+  }
+}
+@media (max-width: 720px) {
+  .ap-stage > .shell {
+    display: block;
+    padding: 24px 16px 64px;
+    background: transparent;
+  }
+  .ap-stage > .shell > .panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* ---------- Section pages: an Apple product-page heading ---------- */
+.ap-phero {
+  text-align: center;
+  padding: 24px 0 8px;
+}
+.ap-phero h1 {
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.ap-phero p {
+  margin: 10px auto 0;
+  max-width: 640px;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.17;
+  letter-spacing: 0.009em;
+  color: var(--ink);
+}
+@media (max-width: 720px) {
+  .ap-phero {
+    padding-top: 8px;
+  }
+}
+
+/* Category tabs: Apple's pill chips, no icons. */
+.tabs-wrap {
+  margin: 0;
+}
+.tabs {
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.tab {
+  min-height: 40px;
+  padding: 0 18px !important;
+  border-radius: 980px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid #d2d2d7;
+  box-shadow: none !important;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 160ms var(--out);
+}
+.tab__icon {
+  display: none !important;
+}
+.tab.is-active {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 1px #0071e3 !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+}
+.tab:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tab:not(.is-active):hover {
+    border-color: #86868b;
+  }
+}
+@media (max-width: 720px) {
+  .tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .tab {
+    flex: none;
+  }
+}
+
+/* ---------- Buttons: Apple pills ---------- */
+.btn {
+  border-radius: 980px;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--dark,
+.btn--lime,
+.btn--primary {
+  color: #fff !important;
+  background: #0071e3 !important;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--dark:hover,
+  .btn--lime:hover,
+  .btn--primary:hover {
+    background: #0077ed !important;
+  }
+}
+.btn--glass,
+.btn--ghost,
+.btn--light {
+  color: #0066cc !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px #0071e3 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--glass:hover,
+  .btn--ghost:hover,
+  .btn--light:hover {
+    color: #fff !important;
+    background: #0071e3 !important;
+  }
+}
+
+/* ---------- Cards: white on #f5f5f7, 18px corners, soft Apple shadow ---------- */
+.card-white,
+.plib__item,
+.course-card,
+.day-card,
+.vbook,
+.vunit,
+.featured,
+.stat,
+.mock-card,
+.pred-card,
+.focus-card {
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 400ms var(--out), box-shadow 400ms var(--out), background-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .plib__item:hover,
+  .course-card:hover,
+  .day-card:hover,
+  .vbook:hover,
+  .vunit:hover,
+  .featured:hover,
+  .mock-card:hover,
+  .pred-card:hover,
+  .focus-card:hover {
+    transform: scale(1.015) !important;
+    box-shadow: var(--shadow-md) !important;
+    background: #fff;
+  }
+}
+.plib__item:active,
+.course-card:active,
+.day-card:active,
+.vunit:active {
+  transform: scale(0.98) !important;
+}
+
+/* Pills and chips */
+.pill {
+  border-radius: 980px;
+  font-weight: 500;
+}
+.search,
+input[type='search'],
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='tel'] {
+  border-radius: 12px;
+}
+
+/* Profile tab */
+.profile-page__title {
+  font-size: clamp(40px, 6vw, 56px);
+  letter-spacing: -0.015em;
+}
+
+/* Toast: Apple's dark capsule */
+.toast {
+  border-radius: 980px;
+  background: rgba(29, 29, 31, 0.92);
+  color: #fff;
+}
+
+/* Sheets */
+.sheet,
+.signin-sheet__card {
+  border-radius: 18px;
+}
+@media (max-width: 720px) {
+  .signin-sheet__card {
+    border-radius: 18px 18px 0 0;
+  }
+}
+
+/* ---------- Filters, toolbars, section headers ---------- */
+.seg-tabs {
+  gap: 8px;
+}
+.chip {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 980px !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1px solid #d2d2d7 !important;
+  box-shadow: none !important;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 160ms var(--out);
+}
+.chip.is-active {
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 0 1px #0071e3 !important;
+  color: var(--ink) !important;
+}
+.chip:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.search {
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none !important;
+  border: 1px solid #d2d2d7;
+}
+.marathon__head.card-white {
+  background: #f5f5f7;
+  box-shadow: none !important;
+}
+.marathon__icon {
+  border-radius: 12px !important;
+  background: #0071e3 !important;
+  color: #fff !important;
+}
+.plib-group__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+
+/* Category tabs: one scrolling row, centred when it fits. */
+.tabs {
+  flex-wrap: nowrap !important;
+  justify-content: safe center !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 2px;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex: none;
+}
+
+/* Below 1080px the account panel moves under the page instead of squeezing beside it. */
+@media (max-width: 1080px) {
+  .ap-stage > .shell {
+    display: block;
+  }
+  .ap-stage > .shell > .panel {
+    position: static;
+    max-height: none;
+    margin-top: 48px;
+  }
+}
+
+/* The few dark surfaces that used the old deep-green token keep Apple's near-black. */
+.streak,
+.ticker__item::after,
+.live__dot,
+.lv--listen,
+.lv-tag i {
+  background: #1d1d1f;
+}
+.ap-stage > .shell > .panel {
+  width: 100%;
+}
+@media (max-width: 1080px) {
+  .ap-stage > .shell > .panel {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Rating on phones: a later desktop rule in app.css cancelled the phone layout. */
+@media (max-width: 720px) {
+  .rating__row {
+    grid-template-columns: 26px 34px minmax(0, 1fr) 20px;
+    column-gap: 10px;
+  }
+  .rating__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

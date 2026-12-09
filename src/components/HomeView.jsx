@@ -9,10 +9,26 @@ import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
-import { ReadingMarathonIcon, ListeningMarathonIcon, LogoMark, Wordmark, SparkleIcon } from './Icons.jsx';
+import { ReadingMarathonIcon, ListeningMarathonIcon, SparkleIcon } from './Icons.jsx';
 import { categories, listeningMarathon, readingMarathon } from '../data/mock.js';
+import { readingPractice } from '../data/readingPractice.js';
+import { listeningPractice } from '../data/listeningPractice.js';
+import { waveListening } from '../data/waveListening.js';
 
 const SOON = {};
+
+// Each section page's heading and one-line description (counts from the real data).
+const HEADINGS = {
+  'focus-reading': ['Focus Reading', 'Passages that may come up this month, every answer explained.'],
+  'reading-practice': ['Reading', `${readingPractice.length} real passages in the CDI format.`],
+  'listening-practice': ['Listening Practice', `${listeningPractice.length} full tests with audio and transcripts.`],
+  'wave-listening': ['Listening', `${waveListening.length} WAVE tests, then ${listeningPractice.length} more with transcripts.`],
+  'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
+  'listening-marathon': ['Listening Marathon', 'Four parts a day for 20 days.'],
+  vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
+  prediction: ['December Prediction', 'The Listening, Reading and Writing predicted for this month.'],
+  mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
+};
 
 /** The public student-facing dashboard (marathons and courses). */
 // The open tab lives in the address (#/reading-practice), so the test pages'
@@ -44,22 +60,11 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
 
   return (
     <>
-      <a className="brand" href="https://t.me/READING_CDI" target="_blank" rel="noopener">
-        <span className="brand__mark">
-          <LogoMark size={30} />
-        </span>
-        <Wordmark />
-        <span className="brand__tag">IELTS Reading & Listening</span>
-      </a>
-
-      <div className="hero">
-        <h1 className="hero-title">
-          Prepare with{' '}
-          <br />
-          the best
-        </h1>
-        <p className="hero-sub">IELTS Reading and Listening in CDI format: daily marathons, real exam tests and vocabulary, with every score saved for your teacher</p>
-      </div>
+      {/* Apple-style product heading: the section's name, then one line on what it is. */}
+      <header className="ap-phero">
+        <h1>{HEADINGS[tab]?.[0] ?? 'Practice'}.</h1>
+        <p>{HEADINGS[tab]?.[1]}</p>
+      </header>
 
       <CategoryTabs items={categories} active={tab} onChange={setTab} />
 

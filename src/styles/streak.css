@@ -2966,3 +2966,24 @@ h3 {
   flex-direction: column;
   gap: 28px;
 }
+
+/* WAVE Listening: each wave is its own block of tests */
+.plib-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.plib-group__title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px 4px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.plib-group__title small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}

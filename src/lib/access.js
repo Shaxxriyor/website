@@ -30,6 +30,8 @@ export function sectionOf(path) {
   if (path.startsWith('marathon/listening/')) return 'listening-marathon';
   if (path.startsWith('practice/reading/')) return 'reading-practice';
   if (path.startsWith('practice/listening/')) return 'listening-practice';
+  // WAVE Listening tests are part of Listening Practice.
+  if (path.startsWith('practice/wave/')) return 'listening-practice';
   if (path.startsWith('vocab/')) return 'vocabulary';
   if (path.startsWith('mock/')) return 'mock';
   if (path.startsWith('prediction/')) return 'prediction';

@@ -73,6 +73,8 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
         ) : tab === 'listening-practice' ? (
           <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
+        ) : tab === 'wave-listening' ? (
+          <PracticeLibrary key="wave" skill="wave" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
         ) : tab === 'listening-marathon' ? (
           <MarathonView marathon={listeningMarathon} icon={ListeningMarathonIcon} skill="listening" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-marathon')} />
         ) : tab === 'reading-marathon' ? (

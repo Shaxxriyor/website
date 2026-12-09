@@ -3,12 +3,16 @@ import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
+import { waveListening } from '../data/waveListening.js';
 import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx';
 import { askToSignIn, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
 
 const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
 const count = (list, n) => list.filter((p) => p.group === n).length;
+// WAVE Listening: WAVE 1, 2, … then the Real tests, each its own block.
+const WAVES = [...new Set(waveListening.map((t) => t.wave))];
+const waveName = (w) => (w === 'real' ? 'Real tests' : `WAVE ${w}`);
 
 // Reading: single passages grouped by passage number. Listening: full tests in blocks of 25.
 const LIBRARIES = {
@@ -35,6 +39,26 @@ const LIBRARIES = {
     filters: [1, 2, 3, 4].map((n) => ({ id: n, label: n < 4 ? `${(n - 1) * 25 + 1}–${n * 25}` : '76+' })),
     subtitle: (items) => `${items.length} full IELTS Listening tests · 4 parts, 40 questions each, with audio and transcripts`,
     search: 'Find a test by number, e.g. 25',
+  },
+  wave: {
+    title: 'WAVE Listening',
+    icon: ListeningIcon,
+    unit: 'tests',
+    path: 'practice/wave',
+    summary: false,
+    grouped: true,
+    trialName: 'Listening Practice Test 1',
+    items: waveListening.map((t) => ({
+      ...t,
+      group: t.wave,
+      tone: tones[WAVES.indexOf(t.wave) % 5],
+      badge: String(t.no),
+      meta: '4 parts · audio included',
+    })),
+    filters: WAVES.map((w) => ({ id: w, label: waveName(w) })),
+    subtitle: (items) =>
+      `${items.length} full IELTS Listening tests in ${WAVES.length} sets · ${WAVES.map((w) => `${waveName(w)} (${count(items, w)})`).join(', ')}`,
+    search: 'Find a test by number, e.g. 7',
   },
   'prediction-listening': {
     title: 'December Prediction · Listening',
@@ -99,6 +123,60 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
     (p) =>
       (!passage || p.group === passage) &&
       (!needle || p.title.toLowerCase().includes(needle) || (p.meta || '').toLowerCase().includes(needle) || (p.no != null && String(p.no) === needle)),
+  );
+
+  const renderList = (list) => (
+    <ul className="plib">
+      {list.map((p) => {
+        const r = best.get(p.id);
+        const trial = !unlocked && signedIn && isTrialPractice(p.id);
+        const locked = !unlocked && !trial;
+        const Item = locked ? 'button' : 'a';
+        return (
+          <li key={p.id} className={lib.pdf && !locked && lib.pdf(p) ? 'plib__row--pdf' : undefined}>
+            <Item
+              className={`plib__item tone-${p.tone ?? tones[p.group]} ${r ? 'is-done' : ''} ${locked ? 'is-locked' : ''}`}
+              {...(locked ? { type: 'button', onClick: () => askForPractice(p.title) } : { href: href(p.id) })}
+            >
+              <span className="plib__no">{p.badge}</span>
+              <span className="plib__text">
+                <strong>{p.title}</strong>
+                <span className="muted-sm">
+                  {p.meta}
+                  {p.questions ? ` · ${p.questions} questions` : ''}
+                </span>
+              </span>
+              {locked ? (
+                <span className="plib__go" aria-label="Not open for your account">
+                  <LockIcon size={15} />
+                </span>
+              ) : trial && !r ? (
+                <span className="pill pill--glass plib__score">Free trial</span>
+              ) : r ? (
+                <span className="pill pill--glass plib__score">
+                  <Tick size={12} /> {r.correct != null ? `${r.correct}/${r.total} · Band ${Number(r.band).toFixed(1)}` : 'Done'}
+                </span>
+              ) : (
+                <span className="plib__go" aria-hidden="true">
+                  →
+                </span>
+              )}
+            </Item>
+            {lib.pdf && !locked && lib.pdf(p) && (
+              <a
+                className="plib__pdf"
+                href={`${import.meta.env.BASE_URL}${lib.pdf(p)}`}
+                target="_blank"
+                rel="noopener"
+                title={`${p.title} as a PDF, to print`}
+              >
+                PDF
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 
   return (
@@ -176,57 +254,23 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
           <h3 className="empty__title">No {lib.unit} match “{q}”</h3>
         </div>
       ) : (
-        <ul className="plib">
-          {visible.map((p) => {
-            const r = best.get(p.id);
-            const trial = !unlocked && signedIn && isTrialPractice(p.id);
-            const locked = !unlocked && !trial;
-            const Item = locked ? 'button' : 'a';
-            return (
-              <li key={p.id} className={lib.pdf && !locked && lib.pdf(p) ? 'plib__row--pdf' : undefined}>
-                <Item
-                  className={`plib__item tone-${tones[p.group]} ${r ? 'is-done' : ''} ${locked ? 'is-locked' : ''}`}
-                  {...(locked ? { type: 'button', onClick: () => askForPractice(p.title) } : { href: href(p.id) })}
-                >
-                  <span className="plib__no">{p.badge}</span>
-                  <span className="plib__text">
-                    <strong>{p.title}</strong>
-                    <span className="muted-sm">
-                      {p.meta}
-                      {p.questions ? ` · ${p.questions} questions` : ''}
-                    </span>
-                  </span>
-                  {locked ? (
-                    <span className="plib__go" aria-label="Not open for your account">
-                      <LockIcon size={15} />
-                    </span>
-                  ) : trial && !r ? (
-                    <span className="pill pill--glass plib__score">Free trial</span>
-                  ) : r ? (
-                    <span className="pill pill--glass plib__score">
-                      <Tick size={12} /> {r.correct != null ? `${r.correct}/${r.total} · Band ${Number(r.band).toFixed(1)}` : 'Done'}
-                    </span>
-                  ) : (
-                    <span className="plib__go" aria-hidden="true">
-                      →
-                    </span>
-                  )}
-                </Item>
-                {lib.pdf && !locked && lib.pdf(p) && (
-                  <a
-                    className="plib__pdf"
-                    href={`${import.meta.env.BASE_URL}${lib.pdf(p)}`}
-                    target="_blank"
-                    rel="noopener"
-                    title={`${p.title} as a PDF, to print`}
-                  >
-                    PDF
-                  </a>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        lib.grouped ? (
+          <div className="plib-groups">
+            {[...new Set(visible.map((p) => p.group))].map((g) => {
+              const list = visible.filter((p) => p.group === g);
+              return (
+                <section key={g} className="plib-group" aria-label={waveName(g)}>
+                  <h3 className="plib-group__title">
+                    {waveName(g)} <small>{list.length} {list.length === 1 ? 'test' : 'tests'}</small>
+                  </h3>
+                  {renderList(list)}
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          renderList(visible)
+        )
       )}
       {!signedIn && (
         <p className="muted-sm plib__hint">Create a free account to try one test. Your teacher then opens all {lib.unit} for you.</p>

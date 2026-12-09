@@ -8,6 +8,8 @@
   var m = location.pathname.match(/marathon\/(reading|listening)\/day-(\d+)\.html$/);
   var pm = location.pathname.match(/practice\/reading\/(p([1-3])-[a-z0-9-]+)\.html$/);
   var lm = location.pathname.match(/practice\/listening\/(test-(\d{1,3}))\.html$/) ||
+    // WAVE Listening: full tests grouped by wave, the same exam engine.
+    location.pathname.match(/practice\/wave\/(wave-(\d{1,2}|real)-test-\d{1,2})\.html$/) ||
     // December Prediction, Listening: one part per test, the same exam engine.
     location.pathname.match(/prediction\/listening\/(pred-l-p([1-4])-[a-z0-9-]+)\.html$/);
   var predicted = /\/prediction\//.test(location.pathname);
@@ -22,7 +24,7 @@
   var base = new URL('../../', location.href).href;
 
   // ---- "back to the site" button, for everyone ----
-  var backTab = predicted ? 'prediction' : lm ? 'listening-practice' : item ? 'reading-practice' : skill === 'reading' ? 'reading-marathon' : 'listening-marathon';
+  var backTab = predicted ? 'prediction' : /\/practice\/wave\//.test(location.pathname) ? 'wave-listening' : lm ? 'listening-practice' : item ? 'reading-practice' : skill === 'reading' ? 'reading-marathon' : 'listening-marathon';
   function addBackButton() {
     if (document.getElementById('rcdi-back')) return;
     var a = document.createElement('a');

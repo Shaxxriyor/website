@@ -25,6 +25,12 @@ const RULES = [
     replace: '/* READING_CDI: no time limit */',
   },
   {
+    name: 'WAVE listening: no automatic finish when the time runs out',
+    dirs: ['content/practice/wave'],
+    find: 'if(state.timers[section]<=0){pauseTimer();(onExpire||finishExam)();}',
+    replace: '/* READING_CDI: no time limit */',
+  },
+  {
     name: 'listening marathon: no countdown after the audio ends',
     dirs: ['content/marathon/listening'],
     find: 'if(checkLeft <= 0){ clearInterval(checkTimer); finish(); }',

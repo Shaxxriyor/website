@@ -24,7 +24,7 @@ const TYPES = {
 };
 
 /** The Listening Practice exam engine, shared by every test page (no test content in it). */
-export const isEngine = (path) => /^(practice\/(listening|reading)|prediction\/listening)\/_shared\/[a-f0-9]{12}\.(js|css)$/.test(path);
+export const isEngine = (path) => /^(practice\/(listening|reading|wave)|prediction\/listening)\/_shared\/[a-f0-9]{12}\.(js|css)$/.test(path);
 
 /** Clean a requested path; null when it tries to leave /content or isn't a known file type. */
 export function cleanPath(raw) {

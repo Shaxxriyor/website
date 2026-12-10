@@ -67,32 +67,39 @@
   else document.addEventListener('DOMContentLoaded', addBackButton);
 
   // ---- copy protection (deterrents: anything on screen can still be photographed) ----
-  // Students may still select text (the reading tests use it for highlighting) and
-  // copy what they typed themselves; copying the material, right-click, dragging,
-  // saving, printing and view-source shortcuts are blocked.
+  // Same for every test, Reading and Listening. Students may still select text with a mouse
+  // (the tests use it for highlighting and notes) and copy what they typed themselves; copying
+  // the material, right-click, dragging, select-all, saving, printing, view-source and the
+  // developer-tools shortcuts are blocked.
   function inField(t) {
     return t && t.closest && t.closest('input, textarea, [contenteditable="true"]');
   }
-  // Reading pages (marathon + practice passages): text can be selected and copied.
-  var allowCopy = skill === 'reading';
+  function block(e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
   ['copy', 'cut'].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
-      if (!allowCopy && !inField(e.target)) e.preventDefault();
+      if (inField(e.target)) return;
+      block(e);
+      toast('Copying is turned off');
     }, true);
   });
-  document.addEventListener('contextmenu', function (e) {
-    if (!allowCopy && !inField(e.target)) e.preventDefault();
-  }, true);
-  document.addEventListener('dragstart', function (e) {
-    if (!inField(e.target)) e.preventDefault();
-  }, true);
+  ['contextmenu', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!inField(e.target)) block(e);
+    }, true);
+  });
   document.addEventListener('keydown', function (e) {
-    var k = (e.key || '').toLowerCase();
+    // e.code too: on a Russian or Uzbek keyboard layout Ctrl+C arrives as "с", not "c".
+    var k = /^Key[A-Z]$/.test(e.code || '') ? e.code.slice(3).toLowerCase() : (e.key || '').toLowerCase();
     var mod = e.ctrlKey || e.metaKey;
-    if ((mod && (k === 's' || k === 'p' || k === 'u')) || (!allowCopy && mod && !inField(e.target) && (k === 'c' || k === 'x'))) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
+    var devTools = e.key === 'F12' || (mod && (e.shiftKey || e.altKey) && (k === 'i' || k === 'j' || k === 'c'));
+    var page = mod && !e.altKey && (k === 's' || k === 'p' || k === 'u');
+    var text = mod && !e.altKey && !inField(e.target) && (k === 'c' || k === 'x' || k === 'a');
+    if (!devTools && !page && !text) return;
+    block(e);
+    if (text && k !== 'a') toast('Copying is turned off');
   }, true);
   var guard = document.createElement('style');
   guard.textContent =
@@ -105,6 +112,13 @@
     // Reading Practice keeps its timer; the marathon and listening tests have no time limit
     // (scripts/remove-timers.mjs stops those countdowns), so their clocks are hidden.
     (pm || rp ? '' : '#timer-reading,') + '#hdr-clock,#h-time{display:none!important}';
+  if (skill === 'reading') {
+    // Phones and tablets: the highlighter needs a mouse, so a long press there only opened the
+    // system menu (Copy, Share, Translate). The text can't be selected; answer boxes still can.
+    guard.textContent +=
+      '@media (hover:none) and (pointer:coarse){body,body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}' +
+      'input,textarea,[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important}}';
+  }
   if (lm) {
     // Listening tests: header clear of the back button, plus the phone layout and helpers.
     guard.textContent += '#hdr-left{padding-left:46px}';

@@ -1,4 +1,4 @@
-import { readingPractice } from '../data/readingPractice.js';
+import { readingLibrary } from '../data/readingLibrary.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { averageBand, formatBand } from '../lib/band.js';
 import { formatDate } from '../lib/format.js';
@@ -8,8 +8,8 @@ const SKILLS = {
   reading: {
     title: 'Reading Practice',
     head: 'Passage',
-    all: readingPractice,
-    groups: [1, 2, 3].map((n) => ({ label: `Passage ${n}`, items: readingPractice.filter((p) => p.passage === n) })),
+    all: readingLibrary,
+    groups: [1, 2, 3].map((n) => ({ label: `Passage ${n}`, items: readingLibrary.filter((p) => p.passage === n) })),
     name: (p) => (
       <>
         <span className="psum__p">P{p.passage}</span> {p.title}

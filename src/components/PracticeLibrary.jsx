@@ -3,9 +3,10 @@ import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
+import { waveReading } from '../data/waveReading.js';
 import { waveListening } from '../data/waveListening.js';
 import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx';
-import { askToSignIn, isTrialPractice } from '../lib/access.js';
+import { askToSignIn, isFreeNow, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
 
 const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
@@ -14,16 +15,25 @@ const count = (list, n) => list.filter((p) => p.group === n).length;
 const WAVES = [...new Set(waveListening.map((t) => t.wave))];
 const waveName = (w) => (w === 'real' ? 'Real tests' : w === 'practice' ? 'Listening Practice' : `WAVE ${w}`);
 
-// Reading: single passages grouped by passage number. Listening: full tests in blocks of 25.
+// Reading: the WAVE folders first, then single passages grouped by passage number.
+const READING_WAVES = [...new Set(waveReading.map((p) => p.wave))];
+const groupName = (g) => (typeof g === 'string' && g.startsWith('wave-') ? `WAVE ${g.slice(5)}` : `Passage ${g}`);
+
+// Listening: full tests in blocks of 25.
 const LIBRARIES = {
   reading: {
     title: 'Reading Practice',
     icon: BookIcon,
     unit: 'passages',
-    items: readingPractice.map((p) => ({ ...p, group: p.passage, badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
-    filters: [1, 2, 3].map((n) => ({ id: n, label: `Passage ${n}` })),
+    grouped: true,
+    groupName,
+    items: [
+      ...waveReading.map((p) => ({ ...p, group: `wave-${p.wave}`, tone: 'peach', badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
+      ...readingPractice.map((p) => ({ ...p, group: p.passage, badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
+    ],
+    filters: [...READING_WAVES.map((w) => `wave-${w}`), 1, 2, 3].map((g) => ({ id: g, label: groupName(g) })),
     subtitle: (items) =>
-      `${items.length} real passages in CDI format · Passage 1 (${count(items, 1)}), Passage 2 (${count(items, 2)}), Passage 3 (${count(items, 3)})`,
+      `${items.length} real passages in CDI format · ${READING_WAVES.map((w) => `WAVE ${w} (${count(items, `wave-${w}`)})`).join(', ')}, Passage 1 (${count(items, 1)}), Passage 2 (${count(items, 2)}), Passage 3 (${count(items, 3)})`,
     search: 'Search passages, e.g. coral, history, sleep',
   },
   listening: {
@@ -141,7 +151,8 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
       {list.map((p) => {
         const r = best.get(p.id);
         const trial = !unlocked && signedIn && isTrialPractice(p.id);
-        const locked = !unlocked && !trial;
+        const free = isFreeNow(p.id); // open to everyone for now, no account needed
+        const locked = !unlocked && !trial && !free;
         const Item = locked ? 'button' : 'a';
         return (
           <li key={p.id} className={lib.pdf && !locked && lib.pdf(p) ? 'plib__row--pdf' : undefined}>
@@ -161,6 +172,8 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
                 <span className="plib__go" aria-label="Not open for your account">
                   <LockIcon size={15} />
                 </span>
+              ) : free && !r ? (
+                <span className="pill pill--glass plib__score">Free today</span>
               ) : trial && !r ? (
                 <span className="pill pill--glass plib__score">Free trial</span>
               ) : r ? (
@@ -270,9 +283,9 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
             {[...new Set(visible.map((p) => p.group))].map((g) => {
               const list = visible.filter((p) => p.group === g);
               return (
-                <section key={g} className="plib-group" aria-label={waveName(g)}>
+                <section key={g} className="plib-group" aria-label={(lib.groupName ?? waveName)(g)}>
                   <h3 className="plib-group__title">
-                    {waveName(g)} <small>{list.length} {list.length === 1 ? 'test' : 'tests'}</small>
+                    {(lib.groupName ?? waveName)(g)} <small>{list.length} {list.length === 1 ? lib.unit.slice(0, -1) : lib.unit}</small>
                   </h3>
                   {renderList(list)}
                 </section>

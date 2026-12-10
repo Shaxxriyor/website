@@ -10,8 +10,9 @@ import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
 import { ReadingMarathonIcon, ListeningMarathonIcon, SparkleIcon } from './Icons.jsx';
-import { categories, listeningMarathon, readingMarathon } from '../data/mock.js';
-import { readingPractice } from '../data/readingPractice.js';
+import { categories, listeningMarathon, readingMarathon, readingTabs } from '../data/mock.js';
+import { readingLibrary } from '../data/readingLibrary.js';
+import { predictionReading } from '../data/predictionReading.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { waveListening } from '../data/waveListening.js';
 
@@ -20,13 +21,14 @@ const SOON = {};
 // Each section page's heading and one-line description (counts from the real data).
 const HEADINGS = {
   'focus-reading': ['Focus Reading', 'Passages that may come up this month, every answer explained.'],
-  'reading-practice': ['Reading', `${readingPractice.length} real passages in the CDI format.`],
+  'reading-practice': ['Reading', `${readingLibrary.length} real passages in the CDI format.`],
   'listening-practice': ['Listening Practice', `${listeningPractice.length} full tests with audio and transcripts.`],
   'wave-listening': ['Listening', `${waveListening.length} WAVE tests, then ${listeningPractice.length} more with transcripts.`],
   'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
   'listening-marathon': ['Listening Marathon', 'Four parts a day for 20 days.'],
   vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
   prediction: ['December Prediction', 'The Listening, Reading and Writing predicted for this month.'],
+  'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for this month.`],
   mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
 };
 
@@ -58,18 +60,23 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
     );
   }
 
+  // The Reading pages show only the Reading sections in their tabs.
+  const page = tab === 'prediction' && sub === 'reading' ? 'prediction/reading' : tab;
+  const inReading = readingTabs.some((t) => t.id === page);
+  const heading = HEADINGS[page] ?? ['Practice'];
+
   return (
     <>
       {/* Apple-style product heading: the section's name, then one line on what it is. */}
       <header className="ap-phero">
-        <h1>{HEADINGS[tab]?.[0] ?? 'Practice'}.</h1>
-        <p>{HEADINGS[tab]?.[1]}</p>
+        <h1>{heading[0]}.</h1>
+        <p>{heading[1]}</p>
       </header>
 
-      <CategoryTabs items={categories} active={tab} onChange={setTab} />
+      <CategoryTabs items={inReading ? readingTabs : categories} active={page} onChange={setTab} />
 
       {/* Keyed by tab, so switching tabs plays the slide-in animation. */}
-      <div className="tab-pane" key={tab}>
+      <div className="tab-pane" key={page}>
         {tab === 'focus-reading' ? (
           <FocusView signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
         ) : tab === 'reading-practice' ? (
@@ -85,7 +92,7 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
         ) : tab === 'reading-marathon' ? (
           <MarathonView marathon={readingMarathon} icon={ReadingMarathonIcon} skill="reading" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-marathon')} />
         ) : tab === 'prediction' ? (
-          <PredictionView initial={sub} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
+          <PredictionView key={sub} initial={sub} only={inReading} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
         ) : tab === 'mock' ? (
           <MockView unlocked={has('mock')} isStudent={Boolean(me)} teacher={Boolean(admin)} />
         ) : SOON[tab] ? (

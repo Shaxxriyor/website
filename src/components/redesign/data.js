@@ -2,7 +2,7 @@
 // Counts come from the same data files the live site uses; nothing here is invented.
 import { waveListening } from '../../data/waveListening.js';
 import { listeningPractice } from '../../data/listeningPractice.js';
-import { readingPractice } from '../../data/readingPractice.js';
+import { readingLibrary } from '../../data/readingLibrary.js';
 import { predictionWriting } from '../../data/predictionWriting.js';
 import { predictionListening } from '../../data/predictionListening.js';
 import { predictionReading } from '../../data/predictionReading.js';
@@ -24,7 +24,7 @@ export const SECTIONS = [
   { id: 'lprac', code: 'L02', skill: 'listening', name: 'Listening Practice', count: listeningPractice.length, unit: 'tests', time: '30 min', note: 'Full tests with transcripts', own: true, href: '#/listening-practice' },
   { id: 'lpred', code: 'L03', skill: 'listening', name: 'Listening Prediction', count: predictionListening.length, unit: 'parts', time: '8 min', note: 'This month, part by part', href: '#/prediction/listening' },
   { id: 'lmar', code: 'L04', skill: 'listening', name: 'Listening Marathon', count: 20, unit: 'days', time: '30 min', note: 'Four parts a day', href: '#/listening-marathon' },
-  { id: 'rpas', code: 'R01', skill: 'reading', name: 'Reading Passages', count: readingPractice.length, unit: 'passages', time: '20 min', note: 'Passages 1, 2 and 3', href: '#/reading-practice' },
+  { id: 'rpas', code: 'R01', skill: 'reading', name: 'Reading Passages', count: readingLibrary.length, unit: 'passages', time: '20 min', note: 'Passages 1, 2 and 3', href: '#/reading-practice' },
   { id: 'rfoc', code: 'R02', skill: 'reading', name: 'Focus Reading', count: focusReading.length, unit: 'passages', time: '20 min', note: 'Every answer explained', href: '#/focus-reading' },
   { id: 'rpred', code: 'R03', skill: 'reading', name: 'Reading Prediction', count: predictionReading.length, unit: 'tests', time: '60 min', note: 'This month’s tests', href: '#/prediction/reading' },
   { id: 'rmar', code: 'R04', skill: 'reading', name: 'Reading Marathon', count: 20, unit: 'days', time: '20 min', note: 'With Uzbek translation', href: '#/reading-marathon' },

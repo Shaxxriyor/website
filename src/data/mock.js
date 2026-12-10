@@ -44,6 +44,14 @@ export const categories = [
   { id: 'mock', label: 'Mock Tests', icon: MockTestIcon },
 ];
 
+// The tabs on the Reading pages: Reading sections only. An id is the page's address.
+export const readingTabs = [
+  { id: 'reading-practice', label: 'Reading Practice', icon: ReadingIcon },
+  { id: 'focus-reading', label: 'Focus Reading', icon: SparkleIcon },
+  { id: 'prediction/reading', label: 'Reading Prediction', icon: SparkleIcon },
+  { id: 'reading-marathon', label: 'Reading Marathon', icon: ReadingMarathonIcon },
+];
+
 // Home page cards. `tab` opens that tab; cards without one are announced as coming soon.
 export const popularCourses = [
   {

@@ -92,10 +92,12 @@ function WritingPrediction({ signedIn, unlocked }) {
 }
 
 /** December Prediction: the tests predicted for this month's exams, Listening, Reading and Writing. */
-export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, initial = 'listening' }) {
+export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, initial = 'listening', only = false }) {
   const [part, setPart] = useState(PARTS.some((p) => p.id === initial) ? initial : 'listening');
   return (
     <>
+      {/* Opened from the Reading section: Reading only, no switch to the other skills. */}
+      {!only && (
       <div className="seg-tabs pred-switch" role="tablist" aria-label="Skill">
         {PARTS.map((p) => (
           <button key={p.id} role="tab" aria-selected={part === p.id} className={`chip ${part === p.id ? 'is-active' : ''}`} onClick={() => setPart(p.id)}>
@@ -103,6 +105,7 @@ export function PredictionView({ results = [], attempts = [], signedIn = false, 
           </button>
         ))}
       </div>
+      )}
       {part === 'writing' ? (
         <WritingPrediction signedIn={signedIn} unlocked={unlocked} />
       ) : part === 'listening' ? (

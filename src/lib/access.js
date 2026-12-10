@@ -57,6 +57,15 @@ const TRIAL = new Set([
   `prediction/reading/${TRIAL_PREDICTION_READING_ID}.html`,
 ]);
 
+// Passages anyone may open without an account until a set moment (Tashkent time, UTC+5).
+// After it they are locked like the rest of Reading Practice. The server checks its own clock.
+export const FREE_READING = {
+  until: '2026-12-11T00:00:00+05:00',
+  ids: ['p1-the-history-of-londons-coffeehouses', 'p3-the-controversy-about-the-origins-of-money'],
+};
+export const isFreeNow = (id, now = Date.now()) => FREE_READING.ids.includes(id) && now < Date.parse(FREE_READING.until);
+export const isFreePath = (path, now) => isFreeNow(path.match(/^practice\/reading\/([a-z0-9-]+)\.html$/)?.[1], now);
+
 export const isTrialPath = (path) => TRIAL.has(path);
 export const isTrialPractice = (id) => id === TRIAL_PRACTICE_ID || id === TRIAL_LISTENING_ID || id === TRIAL_PREDICTION_ID || id === TRIAL_PREDICTION_READING_ID;
 

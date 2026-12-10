@@ -1,7 +1,7 @@
 import { json, route, searchParams } from '../server/http.js';
 import { currentAdmin, currentStudent } from '../server/auth.js';
 import { cleanPath, isEngine, lockedPage, readContent } from '../server/content.js';
-import { isTrialPath, sectionOf } from '../src/lib/access.js';
+import { isFreePath, isTrialPath, sectionOf } from '../src/lib/access.js';
 
 // Serves /marathon/*, /practice/*, /vocab/* and /mock/* (rewritten here by vercel.json).
 export const GET = route(async (request) => {
@@ -9,7 +9,7 @@ export const GET = route(async (request) => {
   if (!path) return json({ error: 'Not found.' }, 404);
 
   const engine = isEngine(path);
-  const open = engine || Boolean(currentAdmin(request));
+  const open = engine || isFreePath(path) || Boolean(currentAdmin(request));
   if (!open) {
     // Visitors: nothing (they are asked to create an account). Students: the sections the
     // teacher opened for them, plus the one trial item of every other section.

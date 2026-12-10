@@ -12,6 +12,7 @@
     "import-practice": "node scripts/import-practice.mjs",
     "import-listening": "node scripts/import-listening.mjs",
     "import-wave": "node scripts/import-wave.mjs",
+    "import-wave-reading": "node scripts/import-wave-reading.mjs",
     "remove-timers": "node scripts/remove-timers.mjs",
     "build:seo": "node scripts/build-seo.mjs",
     "merge-practice": "node scripts/merge-practice.mjs",

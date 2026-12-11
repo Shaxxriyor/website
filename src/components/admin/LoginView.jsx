@@ -24,7 +24,7 @@ export function LoginView({ onSignedIn, studentName }) {
     <div className="login-wrap">
       <form className="login card-white" onSubmit={submit}>
         <span className="login__mark">
-          <LogoMark size={44} />
+          <LogoMark size={96} />
         </span>
         <Wordmark />
         <h1 className="login__title">Teacher sign in</h1>

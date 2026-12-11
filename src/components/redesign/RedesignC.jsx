@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { askForAccess, askToSignIn, isTrialPractice } from '../../lib/access.js';
 import { SECTIONS, LISTENING_GROUPS, ALL_LISTENING, resultsById, nextListening, scoreText, bandText } from './data.js';
-import { LogoMark } from '../Icons.jsx';
+import { LogoMark, Wordmark } from '../Icons.jsx';
 import { useNightMode } from '../../lib/theme.js';
 import '../../styles/redesign-fonts.css';
 import '../../styles/redesign-c.css';
@@ -159,10 +159,8 @@ export function SiteNav({ active = null, teacher = false }) {
       <header className={`rdc-gn ${menu ? 'has-flyout' : ''} ${mobile ? 'is-mobile-open' : ''}`} onPointerLeave={leave}>
         <nav className="rdc-gn__bar" aria-label="Global">
           <a className="rdc-gn__brand" href="#/" aria-label="READING_CDI home" onPointerEnter={() => enter(null)}>
-            <LogoMark size={30} />
-            <span className="rdc-gn__word" aria-hidden="true">
-              READING<span>_</span>CDI
-            </span>
+            <LogoMark size={40} />
+            <Wordmark height={14} />
           </a>
           <ul className="rdc-gn__list">
             {menus.map((m) => (

@@ -58,16 +58,6 @@ body {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.brand__mark {
-  background: var(--lime);
-  color: var(--forest);
-  box-shadow: none;
-}
-.wordmark {
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
 /* Headings: Urbanist reads thin below 700, so every heading steps up */
 h1,
 h2,
@@ -369,11 +359,6 @@ h3 {
   font-weight: 900;
   letter-spacing: -0.035em;
 }
-.login__mark {
-  background: var(--lime);
-  color: var(--forest);
-}
-
 /* ---------- 2. Home ---------- */
 
 /* Hero */

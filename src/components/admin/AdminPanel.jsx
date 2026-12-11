@@ -125,8 +125,8 @@ export function SignedOutPanel() {
   return (
     <aside className="panel glass panel--quiet" aria-label="About">
       <div className="panel__brand">
-        <span className="brand__mark brand__mark--lg">
-          <LogoMark size={44} />
+        <span className="brand__mark">
+          <LogoMark size={96} />
         </span>
         <p className="muted-sm">Your students, lessons and study hours, all in one place.</p>
       </div>

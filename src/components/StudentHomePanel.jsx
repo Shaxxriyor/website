@@ -177,8 +177,8 @@ function SignInPanel({ onSignedIn, onAdminSignedIn, initialWanted = null }) {
   return (
     <aside className="panel glass panel--signin" aria-label="Sign up or sign in">
       <form ref={formRef} className="student-signin" onSubmit={submit} noValidate>
-        <span className="brand__mark brand__mark--lg">
-          <LogoMark size={44} />
+        <span className="brand__mark">
+          <LogoMark size={96} />
         </span>
         <h2 className="profile__name">{m.title}</h2>
         {wanted && (

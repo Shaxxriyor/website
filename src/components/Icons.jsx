@@ -20,29 +20,21 @@ const make = (paths) =>
     );
   };
 
-// READING_CDI mark: laptop outline with an "R" and a checklist (one red tick).
-export const LogoMark = ({ size = 36 }) => (
-  <svg width={size} height={size * 0.75} viewBox="0 0 64 48" aria-hidden="true">
-    <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
-      <path d="M8.5 33V5.5h45a3 3 0 0 1 3 3V33" />
-      <path d="M15.5 37V9.5H24a7 7 0 0 1 0 14h-8.5" />
-      <path d="m22 23.5 9.5 13.5" strokeLinecap="square" />
-    </g>
-    <path d="M2 36h60c0 2.4-1.9 4-4.2 4H6.2C3.9 40 2 38.4 2 36Z" fill="currentColor" />
-    <g fill="none" stroke="#b9b6b3" strokeWidth="1.6">
-      <rect x="35" y="10" width="4.5" height="4.5" rx="0.8" />
-      <rect x="35" y="25" width="4.5" height="4.5" rx="0.8" />
-      <path d="M42.5 12.25h7.5M42.5 19.75h7.5M42.5 27.25h7.5" strokeLinecap="round" />
-    </g>
-    <rect x="34.6" y="17.1" width="5.3" height="5.3" rx="1" fill="var(--brand-red, #d6282f)" />
-    <path d="m35.9 19.8 1.2 1.2 1.9-2.2" fill="none" stroke="#fff" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+// The READING_CDI logo: cut from the original artwork, not redrawn. The -night files are the same
+// pixels with white ink; night.css picks which one shows.
+const LogoImage = ({ name, alt = '', width, height }) => (
+  <span className="logo-img">
+    <img src={`/logo/${name}.png`} width={width} height={height} alt={alt} draggable="false" />
+    <img className="logo-img__night" src={`/logo/${name}-night.png`} width={width} height={height} alt={alt} draggable="false" />
+  </span>
 );
 
-export const Wordmark = () => (
-  <span className="wordmark">
-    READING<span className="wordmark__us">_</span>CDI
-  </span>
+/** Laptop, R and checklist. `size` is the width. */
+export const LogoMark = ({ size = 36 }) => <LogoImage name="mark" width={size} height={Math.round((size * 150) / 256)} />;
+
+/** The name in the logo's own letters. */
+export const Wordmark = ({ height = 14 }) => (
+  <LogoImage name="word" alt="READING_CDI" width={Math.round((height * 391) / 44)} height={height} />
 );
 
 export const HomeIcon = make(

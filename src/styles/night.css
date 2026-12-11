@@ -378,3 +378,32 @@
     --panel-solid: #f5f5f7;
   }
 }
+
+/* The logo is an image: black ink by day, the same image with white ink at night. */
+.logo-img {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+}
+.logo-img img {
+  display: block;
+  max-width: none;
+}
+.logo-img .logo-img__night {
+  display: none;
+}
+@media screen {
+  :root[data-theme='dark'] .logo-img img {
+    display: none;
+  }
+  :root[data-theme='dark'] .logo-img .logo-img__night {
+    display: block;
+  }
+  /* The results sheet stays white, so it keeps the black logo. */
+  :root[data-theme='dark'] .mt-sheet .logo-img img {
+    display: block;
+  }
+  :root[data-theme='dark'] .mt-sheet .logo-img .logo-img__night {
+    display: none;
+  }
+}

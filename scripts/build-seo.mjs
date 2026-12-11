@@ -84,8 +84,7 @@ const CSS = `
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.06em}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--lime);color:var(--forest);font-weight:900;letter-spacing:0}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}.logo img{display:block}
 .crumbs{font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:700;color:var(--ink)}
 h1{margin:40px 0 12px;font-size:clamp(40px,7vw,76px);font-weight:900;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
@@ -123,7 +122,7 @@ const head = ({ title, description, path, jsonLd }) => `<!doctype html>
 <meta property="og:url" content="${SITE}${path}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f5f7fb">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>${CSS}</style>
@@ -131,7 +130,7 @@ const head = ({ title, description, path, jsonLd }) => `<!doctype html>
 </head>`;
 
 const top = (crumb) => `<header class="top">
-  <a class="logo" href="/"><b>R</b>READING_CDI</a>
+  <a class="logo" href="/" aria-label="READING_CDI home"><img src="/logo/mark.png" width="52" height="30" alt=""><img src="/logo/word.png" width="160" height="18" alt=""></a>
   <span class="crumbs"><a href="/">Home</a> · <a href="/passages/">Reading passages</a>${crumb ? ` · ${esc(crumb)}` : ''}</span>
 </header>`;
 

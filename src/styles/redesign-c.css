@@ -169,14 +169,6 @@
   gap: 8px;
   color: var(--c-ink);
 }
-.rdc-gn__word {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-.rdc-gn__word span {
-  color: #d6282f;
-}
 .rdc-gn__list {
   display: flex;
   flex: 1;

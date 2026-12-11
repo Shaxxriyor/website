@@ -27,7 +27,8 @@ for (const p of pages) {
     count.set(h, (count.get(h) || 0) + 1);
   }
 }
-const shared = new Set([...count].filter(([, n]) => n >= MIN_PAGES).map(([h]) => h));
+// A block that is already in _shared is linked however few new pages repeat it.
+const shared = new Set([...count].filter(([h, n]) => n >= MIN_PAGES || ['js', 'css'].some((x) => existsSync(join(sharedDir, `${h}.${x}`)))).map(([h]) => h));
 
 let saved = 0;
 let changed = 0;

@@ -2,6 +2,62 @@
 // Reading passages grouped by wave, shown first in Reading Practice.
 export const waveReading = [
   {
+    "id": "p1-ahead-of-its-time",
+    "wave": 1,
+    "passage": 1,
+    "title": "Ahead of Its Time",
+    "questions": 13
+  },
+  {
+    "id": "p1-an-early-cultural-tourist",
+    "wave": 1,
+    "passage": 1,
+    "title": "An Early Cultural Tourist",
+    "questions": 13
+  },
+  {
+    "id": "p1-development-of-libraries-in-australia",
+    "wave": 1,
+    "passage": 1,
+    "title": "Development of Libraries in Australia",
+    "questions": 13
+  },
+  {
+    "id": "p1-mystery-drawing",
+    "wave": 1,
+    "passage": 1,
+    "title": "Mystery Drawing",
+    "questions": 13
+  },
+  {
+    "id": "p1-pluto-seen-up-close-for-the-first-time",
+    "wave": 1,
+    "passage": 1,
+    "title": "Pluto Seen Up Close for the First Time",
+    "questions": 13
+  },
+  {
+    "id": "p1-shadow-puppet-theatre-in-southeast-asia",
+    "wave": 1,
+    "passage": 1,
+    "title": "Shadow Puppet Theatre in Southeast Asia",
+    "questions": 13
+  },
+  {
+    "id": "p1-shipwreck-in-the-forbidden-zone",
+    "wave": 1,
+    "passage": 1,
+    "title": "Shipwreck in the Forbidden Zone",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-baobabs-of-madagascar",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Baobabs of Madagascar",
+    "questions": 13
+  },
+  {
     "id": "p1-the-history-of-londons-coffeehouses",
     "wave": 1,
     "passage": 1,
@@ -9,10 +65,220 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p1-the-life-of-louis-braille",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Life of Louis Braille",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-olmec-and-their-great-stone-heads",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Olmec and Their Great Stone Heads",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-origins-of-cinema",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Origins of Cinema",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-sunlight-soap-story",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Sunlight Soap Story",
+    "questions": 13
+  },
+  {
+    "id": "p2-antarctic-architecture-halley-vi",
+    "wave": 1,
+    "passage": 2,
+    "title": "Antarctic Architecture - Halley VI",
+    "questions": 13
+  },
+  {
+    "id": "p2-biophilic-design",
+    "wave": 1,
+    "passage": 2,
+    "title": "Biophilic Design",
+    "questions": 13
+  },
+  {
+    "id": "p2-brains-trust-learning-about-ourselves",
+    "wave": 1,
+    "passage": 2,
+    "title": "Brains Trust - Learning About Ourselves",
+    "questions": 13
+  },
+  {
+    "id": "p2-bravery-and-courage",
+    "wave": 1,
+    "passage": 2,
+    "title": "Bravery and Courage",
+    "questions": 13
+  },
+  {
+    "id": "p2-buying-time",
+    "wave": 1,
+    "passage": 2,
+    "title": "Buying Time",
+    "questions": 13
+  },
+  {
+    "id": "p2-corporate-social-responsibility",
+    "wave": 1,
+    "passage": 2,
+    "title": "Corporate Social Responsibility",
+    "questions": 13
+  },
+  {
+    "id": "p2-ecotherapy-nature-as-a-path-to-healing",
+    "wave": 1,
+    "passage": 2,
+    "title": "Ecotherapy: Nature as a Path to Healing",
+    "questions": 13
+  },
+  {
+    "id": "p2-herbal-medicines",
+    "wave": 1,
+    "passage": 2,
+    "title": "Herbal Medicines",
+    "questions": 13
+  },
+  {
+    "id": "p2-king-croc",
+    "wave": 1,
+    "passage": 2,
+    "title": "King Croc",
+    "questions": 13
+  },
+  {
+    "id": "p2-libraries",
+    "wave": 1,
+    "passage": 2,
+    "title": "Libraries",
+    "questions": 13
+  },
+  {
+    "id": "p2-multi-tasking-and-the-brain",
+    "wave": 1,
+    "passage": 2,
+    "title": "Multi-Tasking and the Brain",
+    "questions": 13
+  },
+  {
+    "id": "p2-seeing-in-the-sea",
+    "wave": 1,
+    "passage": 2,
+    "title": "Seeing in the Sea",
+    "questions": 13
+  },
+  {
+    "id": "p2-the-clustering-of-it-companies",
+    "wave": 1,
+    "passage": 2,
+    "title": "The Clustering of IT Companies",
+    "questions": 13
+  },
+  {
+    "id": "p2-war-of-the-plants",
+    "wave": 1,
+    "passage": 2,
+    "title": "War of the Plants",
+    "questions": 13
+  },
+  {
+    "id": "p3-art-based-training-for-engineers",
+    "wave": 1,
+    "passage": 3,
+    "title": "Art-Based Training for Engineers",
+    "questions": 14
+  },
+  {
+    "id": "p3-how-to-clean-a-beach",
+    "wave": 1,
+    "passage": 3,
+    "title": "How to Clean a Beach",
+    "questions": 14
+  },
+  {
+    "id": "p3-marine-diversity",
+    "wave": 1,
+    "passage": 3,
+    "title": "Marine Diversity",
+    "questions": 14
+  },
+  {
+    "id": "p3-mobile-technology-and-language",
+    "wave": 1,
+    "passage": 3,
+    "title": "Mobile Technology and Language",
+    "questions": 14
+  },
+  {
+    "id": "p3-moving-and-singing-sand-dunes",
+    "wave": 1,
+    "passage": 3,
+    "title": "Moving and Singing Sand Dunes",
+    "questions": 14
+  },
+  {
+    "id": "p3-multitasking",
+    "wave": 1,
+    "passage": 3,
+    "title": "Multitasking",
+    "questions": 14
+  },
+  {
+    "id": "p3-rebranding-art-museums",
+    "wave": 1,
+    "passage": 3,
+    "title": "Rebranding Art Museums",
+    "questions": 14
+  },
+  {
+    "id": "p3-rights-for-apes",
+    "wave": 1,
+    "passage": 3,
+    "title": "Rights for Apes",
+    "questions": 14
+  },
+  {
+    "id": "p3-seeing-the-colour-of-sounds-hearing-the-colour-of-numbers",
+    "wave": 1,
+    "passage": 3,
+    "title": "Seeing the Colour of Sounds, Hearing the Colour of Numbers",
+    "questions": 14
+  },
+  {
     "id": "p3-the-controversy-about-the-origins-of-money",
     "wave": 1,
     "passage": 3,
     "title": "The Controversy about the Origins of Money",
+    "questions": 14
+  },
+  {
+    "id": "p3-the-fortunes-of-human-societies",
+    "wave": 1,
+    "passage": 3,
+    "title": "The Fortunes of Human Societies",
+    "questions": 14
+  },
+  {
+    "id": "p3-the-science-of-shopping",
+    "wave": 1,
+    "passage": 3,
+    "title": "The Science of Shopping",
+    "questions": 14
+  },
+  {
+    "id": "p3-what-is-social-history",
+    "wave": 1,
+    "passage": 3,
+    "title": "What Is Social History",
     "questions": 14
   }
 ];

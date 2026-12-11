@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { readingPractice } from '../data/readingPractice.js';
+import { mainReading } from '../data/readingLibrary.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
@@ -29,7 +29,7 @@ const LIBRARIES = {
     groupName,
     items: [
       ...waveReading.map((p) => ({ ...p, group: `wave-${p.wave}`, tone: 'peach', badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
-      ...readingPractice.map((p) => ({ ...p, group: p.passage, badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
+      ...mainReading.map((p) => ({ ...p, group: p.passage, badge: `P${p.passage}`, meta: `Passage ${p.passage}` })),
     ],
     filters: [...READING_WAVES.map((w) => `wave-${w}`), 1, 2, 3].map((g) => ({ id: g, label: groupName(g) })),
     subtitle: (items) =>

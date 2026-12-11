@@ -1,9 +1,11 @@
 // Add Reading passages to a WAVE folder of Reading Practice.
 // Run: npm run import-wave-reading -- <wave number> "<... Passage N.html>" ["<more files>"]
-//      (then npm run add-tracker)
+//      (then npm run share-engine and npm run add-tracker)
 // The passage number comes from the file name, the title from the page itself. Pages go to
 // content/practice/reading/ with the same ids as the other passages (p1-…), so locking, scores
-// and the teacher's lists work the same way. Importing a passage again replaces it.
+// and the teacher's lists work the same way. Importing a passage again replaces it. One that is
+// already in the main library gets the newer page but keeps its id and title, so saved scores
+// stay attached; the site then lists it in its WAVE folder instead of under its passage number.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { readingPractice } from '../src/data/readingPractice.js';
@@ -18,16 +20,27 @@ if (!Number.isInteger(wave) || wave < 1 || !files.length || !files.every(existsS
 const slugify = (t) =>
   t.normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 
+// Page titles in sentence case; the library shows title case.
+const TITLES = { 'Art-based training for engineers': 'Art-Based Training for Engineers' };
+
+// The template's start screen says "Questions 27–40" whatever the passage; give each its own range.
+const RANGE = { 1: '1&ndash;13', 2: '14&ndash;26', 3: '27&ndash;40' };
+
 const items = [...waveReading];
 for (const file of files) {
   const passage = Number(basename(file).match(/Passage[ _](\d)\.html$/i)?.[1]);
   const html = readFileSync(file, 'utf8');
-  const title = html.match(/<title>(?:IELTS Academic Reading\s*[—–-]\s*|Passage \d:\s*)?([^<]+)<\/title>/)?.[1].trim();
-  if (![1, 2, 3].includes(passage) || !title) throw new Error(`No passage number or title in ${file}`);
-  const id = `p${passage}-${slugify(title)}`;
-  if (readingPractice.some((p) => p.id === id)) throw new Error(`${id} is already in Reading Practice`);
+  const pageTitle = html.match(/<title>(?:IELTS Academic Reading\s*[—–-]\s*|Passage \d:\s*)?([^<]+)<\/title>/)?.[1].trim();
+  if (![1, 2, 3].includes(passage) || !pageTitle) throw new Error(`No passage number or title in ${file}`);
+  const id = `p${passage}-${slugify(pageTitle)}`;
+  const title = readingPractice.find((p) => p.id === id)?.title ?? TITLES[pageTitle] ?? pageTitle;
   const questions = (html.match(/"answer"\s*:/g) || []).length || null;
-  writeFileSync(join('content', 'practice', 'reading', `${id}.html`), html.replace(/<title>[^<]*<\/title>/, `<title>Passage ${passage}: ${title}</title>`));
+  writeFileSync(
+    join('content', 'practice', 'reading', `${id}.html`),
+    html
+      .replace(/<title>[^<]*<\/title>/, () => `<title>Passage ${passage}: ${title}</title>`)
+      .replace(/(<b>20 minutes<\/b> for Questions )27&ndash;40/, (_, before) => before + RANGE[passage]),
+  );
   const at = items.findIndex((p) => p.id === id);
   if (at >= 0) items.splice(at, 1);
   items.push({ id, wave, passage, title, questions });

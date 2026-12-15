@@ -177,11 +177,11 @@ function Listening({ results, done }) {
         </a>
         <h1 id="rda-l-title">Listening</h1>
         <p>
-          {ALL_LISTENING.length} full tests, 40 questions each. Pick a wave, then start any test.
+          {ALL_LISTENING.length} full tests, 40 questions each. Pick a block, then start any test.
         </p>
       </div>
 
-      <div className="rda-tabs rda-tabs--scroll" role="group" aria-label="Waves">
+      <div className="rda-tabs rda-tabs--scroll" role="group" aria-label="Tests">
         {LISTENING_GROUPS.map((x) => (
           <button key={x.id} type="button" aria-pressed={group === x.id} className="rda-tab" onClick={() => setGroup(x.id)}>
             {x.name} <small>{x.tests.length}</small>

@@ -10,7 +10,6 @@ const DIRS = [
   join('content', 'marathon', 'listening'),
   join('content', 'practice', 'reading'),
   join('content', 'practice', 'listening'),
-  join('content', 'practice', 'wave'),
   join('content', 'prediction', 'listening'),
   join('content', 'prediction', 'reading'),
 ];

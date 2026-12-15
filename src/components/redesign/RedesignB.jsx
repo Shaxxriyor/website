@@ -9,7 +9,6 @@ const BASE = '#/redesign-b';
 // Each book's cloth colour; light cloths take dark lettering.
 const CLOTH = {
   wave: ['#2346d8', 'light'],
-  lprac: ['#16267a', 'light'],
   lpred: ['#a9bdff', 'dark'],
   lmar: ['#5876ee', 'light'],
   rpas: ['#d93a1c', 'light'],
@@ -103,7 +102,7 @@ function Listening({ results, done }) {
       </div>
 
       <div className="rdb-spread">
-        <nav className="rdb-contents" aria-label="Waves">
+        <nav className="rdb-contents" aria-label="Tests">
           <h2>Contents</h2>
           <ul>
             {LISTENING_GROUPS.map((x) => {

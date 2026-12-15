@@ -8,8 +8,6 @@
   var m = location.pathname.match(/marathon\/(reading|listening)\/day-(\d+)\.html$/);
   var pm = location.pathname.match(/practice\/reading\/(p([1-3])-[a-z0-9-]+)\.html$/);
   var lm = location.pathname.match(/practice\/listening\/(test-(\d{1,3}))\.html$/) ||
-    // WAVE Listening: full tests grouped by wave, the same exam engine.
-    location.pathname.match(/practice\/wave\/(wave-(\d{1,2}|real)-test-\d{1,2})\.html$/) ||
     // December Prediction, Listening: one part per test, the same exam engine.
     location.pathname.match(/prediction\/listening\/(pred-l-p([1-4])-[a-z0-9-]+)\.html$/);
   var predicted = /\/prediction\//.test(location.pathname);
@@ -24,7 +22,7 @@
   var base = new URL('../../', location.href).href;
 
   // ---- "back to the site" button, for everyone ----
-  var backTab = predicted ? 'prediction' : /\/practice\/wave\//.test(location.pathname) ? 'wave-listening' : lm ? 'listening-practice' : item ? 'reading-practice' : skill === 'reading' ? 'reading-marathon' : 'listening-marathon';
+  var backTab = predicted ? 'prediction/' + skill : lm ? 'listening-practice' : item ? 'reading-practice' : skill === 'reading' ? 'reading-marathon' : 'listening-marathon';
   function addBackButton() {
     if (document.getElementById('rcdi-back')) return;
     var a = document.createElement('a');
@@ -109,9 +107,11 @@
     'img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}' +
     // No logo watermark behind the text (the marathon pages draw one on the page background).
     'body,#stage-article{background-image:none!important}' +
-    // Reading Practice keeps its timer; the marathon and listening tests have no time limit
+    // Reading Practice and the full listening tests (the recording, then 2 minutes to check) keep
+    // their timer; the marathon and the predicted listening parts have no time limit
     // (scripts/remove-timers.mjs stops those countdowns), so their clocks are hidden.
-    (pm || rp ? '' : '#timer-reading,') + '#hdr-clock,#h-time{display:none!important}';
+    (pm || rp || (lm && !predicted) ? '' : '#hdr-clock,#h-time{display:none!important}') +
+    (pm || rp ? '' : '#timer-reading{display:none!important}');
   if (skill === 'reading') {
     // Phones and tablets: the highlighter needs a mouse, so a long press there only opened the
     // system menu (Copy, Share, Translate). The text can't be selected; answer boxes still can.
@@ -123,7 +123,7 @@
     // Listening tests: header clear of the back button, plus the phone layout and helpers.
     guard.textContent += '#hdr-left{padding-left:46px}';
     var phone = document.createElement('script');
-    phone.src = base + 'listening-phone.js?v=6';
+    phone.src = base + 'listening-phone.js?v=7';
     (document.head || document.documentElement).appendChild(phone);
   }
   (document.head || document.documentElement).appendChild(guard);

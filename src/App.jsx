@@ -30,7 +30,6 @@ const ADMIN_ROUTES = ['students', 'practice', 'mock-results'];
 
 // Which top-nav item a page belongs to.
 const NAV_OF = {
-  'wave-listening': 'listening',
   'listening-practice': 'listening',
   'listening-marathon': 'listening',
   'reading-practice': 'reading',

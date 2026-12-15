@@ -13,7 +13,7 @@ const sec = (id) => SECTIONS.find((s) => s.id === id);
 const hrefOf = (s) => s.href;
 
 const MENUS = [
-  { id: 'listening', label: 'Listening', explore: '#/wave-listening', items: ['wave', 'lprac', 'lpred', 'lmar'] },
+  { id: 'listening', label: 'Listening', explore: '#/listening-practice', items: ['wave', 'lpred', 'lmar'] },
   { id: 'reading', label: 'Reading', explore: '#/reading-practice', items: ['rpas', 'rfoc', 'rpred', 'rmar'] },
   { id: 'writing', label: 'Writing', explore: '#/prediction/writing', items: ['wpred'] },
   { id: 'mock', label: 'Mock', href: '#/mock' },
@@ -424,7 +424,7 @@ function Home({ done, access = { open: true } }) {
         else askToSignIn(next.title, 'practice');
       };
   const ref = useReveal('home');
-  const grid = ['lprac', 'lpred', 'rfoc', 'rpred', 'mock', 'vocab'].map(sec);
+  const grid = ['wave', 'lpred', 'rfoc', 'rpred', 'mock', 'vocab'].map(sec);
   return (
     <div ref={ref}>
       <Tile
@@ -432,7 +432,7 @@ function Home({ done, access = { open: true } }) {
         title={next.title}
         lead="Your next listening test. 40 questions, 30 minutes."
         primary={{ label: 'Start test', href: next.href, onClick: onStart }}
-        secondary={{ label: 'All listening tests', href: '#/wave-listening' }}
+        secondary={{ label: 'All listening tests', href: '#/listening-practice' }}
       >
         <PlayerShot />
       </Tile>
@@ -554,7 +554,6 @@ function Listening({ results, done }) {
   const next = nextListening(done);
   const nextInGroup = g.tests.find((t) => !done.has(t.id));
   const doneCount = ALL_LISTENING.filter((t) => done.has(t.id)).length;
-  const waves = LISTENING_GROUPS.filter((x) => /^\d+$/.test(x.id)).length;
   const ref = useReveal(group);
   const bands = ALL_LISTENING.map((t) => results.get(t.id)?.band).filter((b) => b != null);
   const best = bands.length ? Math.max(...bands.map(Number)).toFixed(1) : '–';
@@ -583,7 +582,7 @@ function Listening({ results, done }) {
 
       <section className="rdc-statement-wrap">
         <Statement
-          words={`${sec('wave').count} tests across ${waves} waves. ${sec('lprac').count} more with transcripts. Every test runs on the clock, like exam day.`}
+          words={`${sec('wave').count} full tests with audio. Every test runs on the clock, like exam day.`}
         />
       </section>
 
@@ -591,7 +590,7 @@ function Listening({ results, done }) {
         <h2 id="rdc-tests-h" data-reveal>
           Which test is next?
         </h2>
-        <div className="rdc-seg" role="group" aria-label="Wave" data-reveal>
+        <div className="rdc-seg" role="group" aria-label="Tests" data-reveal>
           {LISTENING_GROUPS.map((x) => (
             <button key={x.id} type="button" aria-pressed={group === x.id} onClick={() => setGroup(x.id)}>
               {x.name}
@@ -659,7 +658,7 @@ function Listening({ results, done }) {
 
 export function SiteFooter() {
   const cols = [
-    { h: 'Listening', ids: ['wave', 'lprac', 'lpred', 'lmar'] },
+    { h: 'Listening', ids: ['wave', 'lpred', 'lmar'] },
     { h: 'Reading', ids: ['rpas', 'rfoc', 'rpred', 'rmar'] },
     { h: 'Writing and more', ids: ['wpred', 'mock', 'vocab'] },
   ];

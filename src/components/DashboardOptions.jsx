@@ -1,7 +1,6 @@
 // Four layouts for a "Test packs / Part practice" home, shown side by side at #/dashboard/1..4
 // so one can be picked. Every card opens the real section.
 import { ListeningIcon, ReadingIcon, EditIcon, MockTestIcon, SparkleIcon, VocabularyIcon, ReadingMarathonIcon, ListeningMarathonIcon, ClockIcon, ChevronRight, ArrowRight } from './Icons.jsx';
-import { waveListening } from '../data/waveListening.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { readingPractice } from '../data/readingPractice.js';
 import { predictionWriting } from '../data/predictionWriting.js';
@@ -11,7 +10,7 @@ import { focusReading } from '../data/focusReading.js';
 import { MOCKS } from '../lib/mocks.js';
 
 const packs = [
-  { id: 'listening', title: 'Listening', text: 'Full listening tests with audio, WAVE 1 first.', time: '30 min', count: waveListening.length + listeningPractice.length, unit: 'tests', tone: 'lilac', icon: ListeningIcon, href: '#/wave-listening' },
+  { id: 'listening', title: 'Listening', text: 'Full listening tests with audio.', time: '30 min', count: listeningPractice.length, unit: 'tests', tone: 'lilac', icon: ListeningIcon, href: '#/listening-practice' },
   { id: 'reading', title: 'Reading', text: 'Real exam passages with questions and answers.', time: '60 min', count: readingPractice.length, unit: 'passages', tone: 'rose', icon: ReadingIcon, href: '#/reading-practice' },
   { id: 'writing', title: 'Writing', text: 'Task 1 charts and Task 2 questions from the prediction.', time: '60 min', count: predictionWriting.total, unit: 'tasks', tone: 'sky', icon: EditIcon, href: '#/prediction/writing' },
   { id: 'mock', title: 'Mock Tests', text: 'Listening, Reading and Writing in one sitting.', time: '2 h 30 min', count: MOCKS.length, unit: MOCKS.length === 1 ? 'mock' : 'mocks', tone: 'lemon', icon: MockTestIcon, href: '#/mock' },
@@ -162,7 +161,7 @@ function Bento() {
             <h3>{lead.title}</h3>
             <p>{lead.text}</p>
             <span className="d4-lead__btn">
-              Start with WAVE 1 <ArrowRight size={18} />
+              Start Listening <ArrowRight size={18} />
             </span>
           </a>
           {rest.map(({ id, title, text, time, count, unit, tone, icon: Icon, href }) => (

@@ -1,7 +1,6 @@
 // Shared, real content for the two redesign previews (#/redesign-a and #/redesign-b).
 // Counts come from the same data files the live site uses; nothing here is invented.
-import { waveListening } from '../../data/waveListening.js';
-import { listeningPractice } from '../../data/listeningPractice.js';
+import { listeningBlocks, listeningPractice } from '../../data/listeningPractice.js';
 import { readingLibrary } from '../../data/readingLibrary.js';
 import { predictionWriting } from '../../data/predictionWriting.js';
 import { predictionListening } from '../../data/predictionListening.js';
@@ -20,10 +19,9 @@ export const SKILLS = [
 
 // `own: true` opens the redesign's own test list instead of the live section page.
 export const SECTIONS = [
-  { id: 'wave', code: 'L01', skill: 'listening', name: 'WAVE Listening', count: waveListening.length, unit: 'tests', time: '30 min', note: 'Full tests by wave', own: true, href: '#/wave-listening' },
-  { id: 'lprac', code: 'L02', skill: 'listening', name: 'Listening Practice', count: listeningPractice.length, unit: 'tests', time: '30 min', note: 'Full tests with transcripts', own: true, href: '#/listening-practice' },
-  { id: 'lpred', code: 'L03', skill: 'listening', name: 'Listening Prediction', count: predictionListening.length, unit: 'parts', time: '8 min', note: 'This month, part by part', href: '#/prediction/listening' },
-  { id: 'lmar', code: 'L04', skill: 'listening', name: 'Listening Marathon', count: 20, unit: 'days', time: '30 min', note: 'Four parts a day', href: '#/listening-marathon' },
+  { id: 'wave', code: 'L01', skill: 'listening', name: 'WAVE Listening', count: listeningPractice.length, unit: 'tests', time: '30 min', note: 'Full tests with audio', own: true, href: '#/listening-practice' },
+  { id: 'lpred', code: 'L02', skill: 'listening', name: 'Listening Prediction', count: predictionListening.length, unit: 'parts', time: '8 min', note: 'This month, part by part', href: '#/prediction/listening' },
+  { id: 'lmar', code: 'L03', skill: 'listening', name: 'Listening Marathon', count: 20, unit: 'days', time: '30 min', note: 'Four parts a day', href: '#/listening-marathon' },
   { id: 'rpas', code: 'R01', skill: 'reading', name: 'Reading Passages', count: readingLibrary.length, unit: 'passages', time: '20 min', note: 'Passages 1, 2 and 3', href: '#/reading-practice' },
   { id: 'rfoc', code: 'R02', skill: 'reading', name: 'Focus Reading', count: focusReading.length, unit: 'passages', time: '20 min', note: 'Every answer explained', href: '#/focus-reading' },
   { id: 'rpred', code: 'R03', skill: 'reading', name: 'Reading Prediction', count: predictionReading.length, unit: 'tests', time: '60 min', note: 'This month’s tests', href: '#/prediction/reading' },
@@ -33,23 +31,12 @@ export const SECTIONS = [
   { id: 'vocab', code: 'V01', skill: 'more', name: 'Vocabulary', count: '2,952', unit: 'cards', time: '10 min', note: 'With Uzbek translations', href: '#/vocabulary' },
 ];
 
-const waveName = (w) => (w === 'real' ? 'Real tests' : `WAVE ${w}`);
-
-// Every full listening test, grouped: each WAVE in order, then the Real tests, then Listening Practice.
-export const LISTENING_GROUPS = (() => {
-  const groups = [];
-  for (const t of waveListening) {
-    let g = groups.find((x) => x.id === String(t.wave));
-    if (!g) groups.push((g = { id: String(t.wave), name: waveName(t.wave), tests: [] }));
-    g.tests.push({ id: t.id, no: t.no, title: t.title, questions: t.questions, href: `${BASE}practice/wave/${t.id}.html` });
-  }
-  groups.push({
-    id: 'practice',
-    name: 'Listening Practice',
-    tests: listeningPractice.map((t) => ({ id: t.id, no: t.no, title: t.title, questions: t.questions, href: `${BASE}practice/listening/${t.id}.html` })),
-  });
-  return groups;
-})();
+// Every full listening test, in blocks of 25.
+export const LISTENING_GROUPS = listeningBlocks.map((b) => ({
+  id: String(b.id),
+  name: b.label,
+  tests: b.tests.map((t) => ({ id: t.id, no: t.no, title: t.title, questions: t.questions, href: `${BASE}practice/listening/${t.id}.html` })),
+}));
 
 export const ALL_LISTENING = LISTENING_GROUPS.flatMap((g) => g.tests.map((t) => ({ ...t, group: g.name })));
 

@@ -10,11 +10,11 @@ import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
 import { ReadingMarathonIcon, ListeningMarathonIcon, SparkleIcon } from './Icons.jsx';
-import { categories, listeningMarathon, readingMarathon, readingTabs } from '../data/mock.js';
+import { categories, listeningMarathon, listeningTabs, readingMarathon, readingTabs } from '../data/mock.js';
 import { readingLibrary } from '../data/readingLibrary.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { listeningPractice } from '../data/listeningPractice.js';
-import { waveListening } from '../data/waveListening.js';
+import { predictionListening } from '../data/predictionListening.js';
 
 const SOON = {};
 
@@ -22,13 +22,13 @@ const SOON = {};
 const HEADINGS = {
   'focus-reading': ['Focus Reading', 'Passages that may come up this month, every answer explained.'],
   'reading-practice': ['Reading', `${readingLibrary.length} real passages in the CDI format.`],
-  'listening-practice': ['Listening Practice', `${listeningPractice.length} full tests with audio and transcripts.`],
-  'wave-listening': ['Listening', `${waveListening.length} WAVE tests, then ${listeningPractice.length} more with transcripts.`],
+  'listening-practice': ['Listening', `${listeningPractice.length} full tests with audio.`],
   'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
   'listening-marathon': ['Listening Marathon', 'Four parts a day for 20 days.'],
   vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
   prediction: ['December Prediction', 'The Listening, Reading and Writing predicted for this month.'],
   'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for this month.`],
+  'prediction/listening': ['Listening Prediction', `${predictionListening.length} parts predicted for this month.`],
   mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
 };
 
@@ -60,9 +60,9 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
     );
   }
 
-  // The Reading pages show only the Reading sections in their tabs.
-  const page = tab === 'prediction' && sub === 'reading' ? 'prediction/reading' : tab;
-  const inReading = readingTabs.some((t) => t.id === page);
+  // The Reading pages show only the Reading sections in their tabs, the Listening pages only Listening.
+  const page = tab === 'prediction' && (sub === 'reading' || sub === 'listening') ? `prediction/${sub}` : tab;
+  const skillTabs = [readingTabs, listeningTabs].find((tabs) => tabs.some((t) => t.id === page));
   const heading = HEADINGS[page] ?? ['Practice'];
 
   return (
@@ -73,7 +73,7 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
         <p>{heading[1]}</p>
       </header>
 
-      <CategoryTabs items={inReading ? readingTabs : categories} active={page} onChange={setTab} />
+      <CategoryTabs items={skillTabs ?? categories} active={page} onChange={setTab} />
 
       {/* Keyed by tab, so switching tabs plays the slide-in animation. */}
       <div className="tab-pane" key={page}>
@@ -85,14 +85,12 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
         ) : tab === 'listening-practice' ? (
           <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
-        ) : tab === 'wave-listening' ? (
-          <PracticeLibrary key="wave" skill="wave" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
         ) : tab === 'listening-marathon' ? (
           <MarathonView marathon={listeningMarathon} icon={ListeningMarathonIcon} skill="listening" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-marathon')} />
         ) : tab === 'reading-marathon' ? (
           <MarathonView marathon={readingMarathon} icon={ReadingMarathonIcon} skill="reading" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-marathon')} />
         ) : tab === 'prediction' ? (
-          <PredictionView key={sub} initial={sub} only={inReading} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
+          <PredictionView key={sub} initial={sub} only={Boolean(skillTabs)} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
         ) : tab === 'mock' ? (
           <MockView unlocked={has('mock')} isStudent={Boolean(me)} teacher={Boolean(admin)} />
         ) : SOON[tab] ? (

@@ -1,5 +1,5 @@
 import { readingLibrary } from '../data/readingLibrary.js';
-import { listeningPractice } from '../data/listeningPractice.js';
+import { listeningBlocks, listeningPractice } from '../data/listeningPractice.js';
 import { averageBand, formatBand } from '../lib/band.js';
 import { formatDate } from '../lib/format.js';
 
@@ -17,13 +17,10 @@ const SKILLS = {
     ),
   },
   listening: {
-    title: 'Listening Practice',
+    title: 'WAVE Listening',
     head: 'Test',
     all: listeningPractice,
-    groups: [1, 2, 3, 4].map((n) => ({
-      label: n < 4 ? `Tests ${(n - 1) * 25 + 1}–${n * 25}` : 'Tests 76+',
-      items: listeningPractice.filter((t) => Math.min(4, Math.ceil(t.no / 25)) === n),
-    })),
+    groups: listeningBlocks.map((b) => ({ label: `Tests ${b.label}`, items: b.tests })),
     name: (t) => t.title,
   },
 };

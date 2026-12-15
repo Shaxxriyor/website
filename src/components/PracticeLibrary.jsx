@@ -1,25 +1,19 @@
 import { useMemo, useState } from 'react';
 import { mainReading } from '../data/readingLibrary.js';
-import { listeningPractice } from '../data/listeningPractice.js';
+import { listeningBlocks } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { waveReading } from '../data/waveReading.js';
-import { waveListening } from '../data/waveListening.js';
 import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx';
 import { askToSignIn, isFreeNow, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
 
 const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
 const count = (list, n) => list.filter((p) => p.group === n).length;
-// WAVE Listening: WAVE 1, 2, … then the Real tests, each its own block.
-const WAVES = [...new Set(waveListening.map((t) => t.wave))];
-const waveName = (w) => (w === 'real' ? 'Real tests' : w === 'practice' ? 'Listening Practice' : `WAVE ${w}`);
-
 // Reading: the WAVE folders first, then single passages grouped by passage number.
 const READING_WAVES = [...new Set(waveReading.map((p) => p.wave))];
 const groupName = (g) => (typeof g === 'string' && g.startsWith('wave-') ? `WAVE ${g.slice(5)}` : `Passage ${g}`);
 
-// Listening: full tests in blocks of 25.
 const LIBRARIES = {
   reading: {
     title: 'Reading Practice',
@@ -37,49 +31,17 @@ const LIBRARIES = {
     search: 'Search passages, e.g. coral, history, sleep',
   },
   listening: {
-    title: 'Listening Practice',
-    icon: ListeningIcon,
-    unit: 'tests',
-    items: listeningPractice.map((t) => ({
-      ...t,
-      group: Math.min(4, Math.ceil(t.no / 25)),
-      badge: String(t.no),
-      meta: '4 parts · audio included',
-    })),
-    filters: [1, 2, 3, 4].map((n) => ({ id: n, label: n < 4 ? `${(n - 1) * 25 + 1}–${n * 25}` : '76+' })),
-    subtitle: (items) => `${items.length} full IELTS Listening tests · 4 parts, 40 questions each, with audio and transcripts`,
-    search: 'Find a test by number, e.g. 25',
-  },
-  wave: {
     title: 'WAVE Listening',
     icon: ListeningIcon,
     unit: 'tests',
-    path: 'practice/wave',
-    summary: false,
     grouped: true,
-    trialName: 'Listening Practice Test 1',
-    // The WAVE sets first (WAVE 1 at the top), then the Listening Practice tests.
-    items: [
-      ...waveListening.map((t) => ({
-        ...t,
-        group: t.wave,
-        tone: tones[WAVES.indexOf(t.wave) % 5],
-        badge: String(t.no),
-        meta: '4 parts · audio included',
-      })),
-      ...listeningPractice.map((t) => ({
-        ...t,
-        group: 'practice',
-        tone: 'lilac',
-        path: 'practice/listening',
-        badge: String(t.no),
-        meta: '4 parts · audio included',
-      })),
-    ],
-    filters: [...WAVES, 'practice'].map((w) => ({ id: w, label: waveName(w) })),
-    subtitle: (items) =>
-      `${count(items, 'practice') ? `${items.length} full IELTS Listening tests · ` : ''}${WAVES.map((w) => `${waveName(w)} (${count(items, w)})`).join(', ')}, then Listening Practice (${count(items, 'practice')})`,
-    search: 'Find a test by number, e.g. 7',
+    groupName: (g) => `Tests ${listeningBlocks[g - 1].label}`,
+    items: listeningBlocks.flatMap((b) =>
+      b.tests.map((t) => ({ ...t, group: b.id, tone: tones[b.id % 5], badge: String(t.no), meta: '4 parts · audio included' })),
+    ),
+    filters: listeningBlocks.map((b) => ({ id: b.id, label: b.label })),
+    subtitle: (items) => `${items.length} full IELTS Listening tests · 4 parts, 40 questions each, with audio`,
+    search: 'Find a test by number, e.g. 25',
   },
   'prediction-listening': {
     title: 'December Prediction · Listening',
@@ -283,9 +245,9 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
             {[...new Set(visible.map((p) => p.group))].map((g) => {
               const list = visible.filter((p) => p.group === g);
               return (
-                <section key={g} className="plib-group" aria-label={(lib.groupName ?? waveName)(g)}>
+                <section key={g} className="plib-group" aria-label={lib.groupName(g)}>
                   <h3 className="plib-group__title">
-                    {(lib.groupName ?? waveName)(g)} <small>{list.length} {list.length === 1 ? lib.unit.slice(0, -1) : lib.unit}</small>
+                    {lib.groupName(g)} <small>{list.length} {list.length === 1 ? lib.unit.slice(0, -1) : lib.unit}</small>
                   </h3>
                   {renderList(list)}
                 </section>

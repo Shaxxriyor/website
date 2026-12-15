@@ -96,7 +96,7 @@ export function PredictionView({ results = [], attempts = [], signedIn = false, 
   const [part, setPart] = useState(PARTS.some((p) => p.id === initial) ? initial : 'listening');
   return (
     <>
-      {/* Opened from the Reading section: Reading only, no switch to the other skills. */}
+      {/* Opened from the Reading or Listening section: that skill only, no switch to the others. */}
       {!only && (
       <div className="seg-tabs pred-switch" role="tablist" aria-label="Skill">
         {PARTS.map((p) => (

@@ -27,6 +27,30 @@
   #hdr-right {
     flex: 0 0 auto;
   }
+  /* The time left is shown instead of the candidate's name, with Pause beside it (icon only).
+     The desktop player's bottom bar (logo, clock, volume, Exit) has no room here. */
+  body.stage-listening:not(.review-mode) #hdr-left .test-taker-block:not(#hdr-clock),
+  #pause-btn,
+  #ins-bar {
+    display: none !important;
+  }
+  #exam-pause {
+    position: static !important;
+    flex: 0 0 auto;
+    transform: none !important;
+    margin-right: 6px;
+  }
+  #exam-pause-btn {
+    height: 40px !important;
+    padding: 0 15px !important;
+  }
+  #exam-pause-btn .ep-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 
   /* Questions: tables and gap-fills fit the screen; wide tables scroll sideways. */
   #listening-render .section-block {

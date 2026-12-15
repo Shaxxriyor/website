@@ -2,6 +2,13 @@
 // Reading passages grouped by wave, shown first in Reading Practice.
 export const waveReading = [
   {
+    "id": "p1-a-brome-lives-on",
+    "wave": 1,
+    "passage": 1,
+    "title": "A Brome Lives On",
+    "questions": 13
+  },
+  {
     "id": "p1-ahead-of-its-time",
     "wave": 1,
     "passage": 1,
@@ -16,10 +23,31 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p1-brassicas",
+    "wave": 1,
+    "passage": 1,
+    "title": "Brassicas",
+    "questions": 13
+  },
+  {
     "id": "p1-development-of-libraries-in-australia",
     "wave": 1,
     "passage": 1,
     "title": "Development of Libraries in Australia",
+    "questions": 13
+  },
+  {
+    "id": "p1-fishbourne-roman-palace",
+    "wave": 1,
+    "passage": 1,
+    "title": "Fishbourne Roman Palace",
+    "questions": 13
+  },
+  {
+    "id": "p1-food-flavor",
+    "wave": 1,
+    "passage": 1,
+    "title": "Food Flavor",
     "questions": 13
   },
   {
@@ -58,6 +86,20 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p1-the-concept-of-childhood-in-western-countries",
+    "wave": 1,
+    "passage": 1,
+    "title": "The Concept of Childhood in Western Countries",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-history-of-cakes-at-weddings",
+    "wave": 1,
+    "passage": 1,
+    "title": "The History of Cakes at Weddings",
+    "questions": 13
+  },
+  {
     "id": "p1-the-history-of-londons-coffeehouses",
     "wave": 1,
     "passage": 1,
@@ -93,10 +135,31 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p1-vulcan-the-planet-that-wasnt-there",
+    "wave": 1,
+    "passage": 1,
+    "title": "Vulcan, the Planet that Wasn’t There",
+    "questions": 13
+  },
+  {
+    "id": "p2-an-early-study-of-inappropriate-behaviour-in-the-classroom",
+    "wave": 1,
+    "passage": 2,
+    "title": "An Early Study of Inappropriate Behaviour in the Classroom",
+    "questions": 13
+  },
+  {
     "id": "p2-antarctic-architecture-halley-vi",
     "wave": 1,
     "passage": 2,
     "title": "Antarctic Architecture - Halley VI",
+    "questions": 13
+  },
+  {
+    "id": "p2-australias-camouflaged-creatures",
+    "wave": 1,
+    "passage": 2,
+    "title": "Australia’s Camouflaged Creatures",
     "questions": 13
   },
   {
@@ -170,6 +233,20 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p2-natures-positive-effects-on-well-being",
+    "wave": 1,
+    "passage": 2,
+    "title": "Nature’s Positive Effects on Well-being",
+    "questions": 13
+  },
+  {
+    "id": "p2-new-technology-in-new-zealands-health-service",
+    "wave": 1,
+    "passage": 2,
+    "title": "New Technology in New Zealand’s Health Service",
+    "questions": 13
+  },
+  {
     "id": "p2-seeing-in-the-sea",
     "wave": 1,
     "passage": 2,
@@ -177,10 +254,38 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p2-the-19th-century-american-circus",
+    "wave": 1,
+    "passage": 2,
+    "title": "The 19th-century American Circus",
+    "questions": 13
+  },
+  {
     "id": "p2-the-clustering-of-it-companies",
     "wave": 1,
     "passage": 2,
     "title": "The Clustering of IT Companies",
+    "questions": 13
+  },
+  {
+    "id": "p2-the-placebo-effect",
+    "wave": 1,
+    "passage": 2,
+    "title": "The Placebo Effect",
+    "questions": 13
+  },
+  {
+    "id": "p2-the-story-of-the-ocean",
+    "wave": 1,
+    "passage": 2,
+    "title": "The Story of the Ocean",
+    "questions": 13
+  },
+  {
+    "id": "p2-two-of-a-kind",
+    "wave": 1,
+    "passage": 2,
+    "title": "Two of a Kind",
     "questions": 13
   },
   {
@@ -198,10 +303,38 @@ export const waveReading = [
     "questions": 14
   },
   {
+    "id": "p3-facial-expressions",
+    "wave": 1,
+    "passage": 3,
+    "title": "Facial Expressions",
+    "questions": 14
+  },
+  {
+    "id": "p3-fear-of-the-unknown",
+    "wave": 1,
+    "passage": 3,
+    "title": "Fear of the Unknown",
+    "questions": 14
+  },
+  {
     "id": "p3-how-to-clean-a-beach",
     "wave": 1,
     "passage": 3,
     "title": "How to Clean a Beach",
+    "questions": 14
+  },
+  {
+    "id": "p3-images-and-places",
+    "wave": 1,
+    "passage": 3,
+    "title": "Images and Places",
+    "questions": 14
+  },
+  {
+    "id": "p3-leo-burnett-1891-1971",
+    "wave": 1,
+    "passage": 3,
+    "title": "Leo Burnett (1891–1971)",
     "questions": 14
   },
   {

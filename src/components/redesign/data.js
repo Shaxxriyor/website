@@ -31,7 +31,7 @@ export const SECTIONS = [
   { id: 'vocab', code: 'V01', skill: 'more', name: 'Vocabulary', count: '2,952', unit: 'cards', time: '10 min', note: 'With Uzbek translations', href: '#/vocabulary' },
 ];
 
-// Every full listening test, in blocks of 25.
+// Every full listening test, by wave.
 export const LISTENING_GROUPS = listeningBlocks.map((b) => ({
   id: String(b.id),
   name: b.label,

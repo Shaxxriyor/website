@@ -3,7 +3,7 @@ import { listeningBlocks, listeningPractice } from '../data/listeningPractice.js
 import { averageBand, formatBand } from '../lib/band.js';
 import { formatDate } from '../lib/format.js';
 
-// Reading passages are grouped by passage number; listening tests in blocks of 25.
+// Reading passages are grouped by passage number; listening tests by wave.
 const SKILLS = {
   reading: {
     title: 'Reading Practice',
@@ -20,7 +20,7 @@ const SKILLS = {
     title: 'WAVE Listening',
     head: 'Test',
     all: listeningPractice,
-    groups: listeningBlocks.map((b) => ({ label: `Tests ${b.label}`, items: b.tests })),
+    groups: listeningBlocks.map((b) => ({ label: b.label, items: b.tests })),
     name: (t) => t.title,
   },
 };

@@ -35,13 +35,13 @@ const LIBRARIES = {
     icon: ListeningIcon,
     unit: 'tests',
     grouped: true,
-    groupName: (g) => `Tests ${listeningBlocks[g - 1].label}`,
+    groupName: (g) => listeningBlocks[g - 1].label,
     items: listeningBlocks.flatMap((b) =>
       b.tests.map((t) => ({ ...t, group: b.id, tone: tones[b.id % 5], badge: String(t.no), meta: '4 parts · audio included' })),
     ),
     filters: listeningBlocks.map((b) => ({ id: b.id, label: b.label })),
     subtitle: (items) => `${items.length} full IELTS Listening tests · 4 parts, 40 questions each, with audio`,
-    search: 'Find a test by number, e.g. 25',
+    search: 'Find a test, e.g. WAVE 3',
   },
   'prediction-listening': {
     title: 'December Prediction · Listening',
@@ -194,7 +194,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
         <div className="practice-gate" key={gate} role="status">
           <p>
             <LockIcon size={16} /> <b>{lib.title} is not open for your account yet.</b> You can try{' '}
-            {lib.trialName ?? (skill === 'reading' ? 'one passage' : 'Test 1')} for free; your teacher opens all {all.length} {lib.unit} for you.
+            {lib.trialName ?? (skill === 'reading' ? 'one passage' : 'WAVE 1 Test 1')} for free; your teacher opens all {all.length} {lib.unit} for you.
           </p>
           <a className="btn btn--dark btn--sm" href="https://t.me/READING_CDI" target="_blank" rel="noopener">
             Ask on Telegram

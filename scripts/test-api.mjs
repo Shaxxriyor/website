@@ -374,7 +374,7 @@ for (const [path, status] of [
   ['marathon/listening/day-03.html', 403],
   ['practice/reading/p1-a-brief-history-of-ballet.html', 200],
   ['practice/reading/p2-coral-reefs.html', 403],
-  ['practice/listening/test-5.html', 200],
+  ['practice/listening/test-1.html', 200],
   ['practice/listening/test-2.html', 403],
   ['vocab/essential-words-5/unit-01.json', 200],
   ['vocab/essential-words-5/unit-02.json', 403],

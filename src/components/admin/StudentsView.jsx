@@ -19,7 +19,7 @@ const SHORT = {
   'reading-marathon': 'R. Marathon',
   'listening-marathon': 'L. Marathon',
   'reading-practice': 'R. Practice',
-  'listening-practice': 'WAVE Listening',
+  'listening-practice': 'Listening Practice',
   vocabulary: 'Vocab',
   mock: 'Mock',
   prediction: 'Prediction',

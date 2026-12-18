@@ -13,7 +13,7 @@ export const SECTIONS = [
   { key: 'reading-marathon', label: 'Reading Marathon', trial: 'Day 1' },
   { key: 'listening-marathon', label: 'Listening Marathon', trial: 'Day 1' },
   { key: 'reading-practice', label: 'Reading Practice', trial: 'one passage' },
-  { key: 'listening-practice', label: 'WAVE Listening', trial: 'WAVE 1 Test 1' },
+  { key: 'listening-practice', label: 'Listening Practice', trial: 'Test 1' },
   { key: 'vocabulary', label: 'Vocabulary', trial: 'Unit 1' },
   { key: 'mock', label: 'Mock Tests', trial: null },
   { key: 'prediction', label: 'December Prediction', trial: 'one test' },
@@ -38,7 +38,7 @@ export function sectionOf(path) {
 
 // The one item of each section a signed-up student may try before it is opened.
 export const TRIAL_PRACTICE_ID = readingPractice.find((p) => p.passage === 1)?.id;
-export const TRIAL_LISTENING_ID = 'test-5' /* WAVE 1 · Test 1 */;
+export const TRIAL_LISTENING_ID = 'test-1';
 export const TRIAL_DAY = 1;
 export const TRIAL_UNIT = 1;
 export const TRIAL_PREDICTION_ID = predictionListening[0]?.id;

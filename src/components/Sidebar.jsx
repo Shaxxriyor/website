@@ -3,7 +3,7 @@ import { Avatar } from './Avatar.jsx';
 
 const nav = [
   { id: 'home', label: 'Home', icon: HomeIcon, href: '#/' },
-  // Straight to the tests: Listening opens the WAVE tests, Reading the passages.
+  // Straight to the tests: Listening opens the Listening tests, Reading the passages.
   { id: 'listening', label: 'Listening', icon: ListeningIcon, href: '#/listening-practice' },
   { id: 'reading', label: 'Reading', icon: ReadingIcon, href: '#/reading-practice' },
   { id: 'rating', label: 'Rating', icon: TrophyIcon, href: '#/rating' },

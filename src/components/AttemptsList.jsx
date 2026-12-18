@@ -8,7 +8,7 @@ import { readingMarathon } from '../data/mock.js';
 
 const practiceTitle = new Map([
   ...readingLibrary.map((p) => [p.id, `Passage ${p.passage} · ${p.title}`]),
-  ...listeningPractice.map((t) => [t.id, `Listening · ${t.title}`]),
+  ...listeningPractice.map((t) => [t.id, `Listening Practice · Test ${t.no}`]),
   ...predictionListening.map((t) => [t.id, `Prediction · Part ${t.part} · ${t.title}`]),
   ...predictionReading.map((t) => [t.id, `Prediction · ${t.title}`]),
 ]);

@@ -19,7 +19,7 @@ export const SKILLS = [
 
 // `own: true` opens the redesign's own test list instead of the live section page.
 export const SECTIONS = [
-  { id: 'wave', code: 'L01', skill: 'listening', name: 'WAVE Listening', count: listeningPractice.length, unit: 'tests', time: '30 min', note: 'Full tests with audio', own: true, href: '#/listening-practice' },
+  { id: 'wave', code: 'L01', skill: 'listening', name: 'Listening Practice', count: listeningPractice.length, unit: 'tests', time: '30 min', note: 'Full tests with audio', own: true, href: '#/listening-practice' },
   { id: 'lpred', code: 'L02', skill: 'listening', name: 'Listening Prediction', count: predictionListening.length, unit: 'parts', time: '8 min', note: 'This month, part by part', href: '#/prediction/listening' },
   { id: 'lmar', code: 'L03', skill: 'listening', name: 'Listening Marathon', count: 20, unit: 'days', time: '30 min', note: 'Four parts a day', href: '#/listening-marathon' },
   { id: 'rpas', code: 'R01', skill: 'reading', name: 'Reading Passages', count: readingLibrary.length, unit: 'passages', time: '20 min', note: 'Passages 1, 2 and 3', href: '#/reading-practice' },
@@ -31,7 +31,7 @@ export const SECTIONS = [
   { id: 'vocab', code: 'V01', skill: 'more', name: 'Vocabulary', count: '2,952', unit: 'cards', time: '10 min', note: 'With Uzbek translations', href: '#/vocabulary' },
 ];
 
-// Every full listening test, by wave.
+// Every full listening test, in blocks of 25.
 export const LISTENING_GROUPS = listeningBlocks.map((b) => ({
   id: String(b.id),
   name: b.label,

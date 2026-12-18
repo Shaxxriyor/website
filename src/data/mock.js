@@ -34,7 +34,7 @@ export const categories = [
   { id: 'all', label: 'All' },
   { id: 'focus-reading', label: 'Focus Reading', icon: SparkleIcon },
   { id: 'reading-practice', label: 'Reading Practice', icon: ReadingIcon },
-  { id: 'listening-practice', label: 'WAVE Listening', icon: ListeningIcon },
+  { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'reading-marathon', label: 'Reading Marathon', icon: ReadingMarathonIcon },
   { id: 'listening-marathon', label: 'Listening Marathon', icon: ListeningMarathonIcon },
   { id: 'vocabulary', label: 'Vocabulary', icon: VocabularyIcon },
@@ -52,7 +52,7 @@ export const readingTabs = [
 
 // The tabs on the Listening pages: Listening sections only.
 export const listeningTabs = [
-  { id: 'listening-practice', label: 'WAVE Listening', icon: ListeningIcon },
+  { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'prediction/listening', label: 'Listening Prediction', icon: SparkleIcon },
   { id: 'listening-marathon', label: 'Listening Marathon', icon: ListeningMarathonIcon },
 ];
@@ -110,12 +110,12 @@ export const popularCourses = [
   {
     id: 'listening-practice',
     tone: 'lilac',
-    category: 'WAVE Listening',
+    category: 'Listening Practice',
     skill: 'listening',
     icon: ListeningIcon,
     figure: String(listeningPractice.length),
     unit: 'tests',
-    title: 'WAVE Listening',
+    title: 'Listening Practice',
     meta: 'Full IELTS Listening tests with audio',
     tab: 'listening-practice',
   },

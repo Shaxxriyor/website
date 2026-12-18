@@ -1,4 +1,4 @@
-// Takes the time limit out of the marathon and predicted listening tests (Reading Practice and WAVE Listening keep their timer): no countdown runs out, nothing is
+// Takes the time limit out of the marathon and predicted listening tests (Reading Practice and Listening Practice keep their timer): no countdown runs out, nothing is
 // submitted automatically, and no pace warnings appear. The clocks themselves are
 // hidden by public/track.js. Safe to run again (already-changed pages are skipped).
 // Run after adding new tests: npm run remove-timers

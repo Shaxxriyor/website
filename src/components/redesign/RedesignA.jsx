@@ -177,7 +177,7 @@ function Listening({ results, done }) {
         </a>
         <h1 id="rda-l-title">Listening</h1>
         <p>
-          {ALL_LISTENING.length} full tests, 40 questions each. Pick a wave, then start any test.
+          {ALL_LISTENING.length} full tests, 40 questions each. Pick a block, then start any test.
         </p>
       </div>
 

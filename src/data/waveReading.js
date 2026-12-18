@@ -198,6 +198,13 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p2-creator-of-managers",
+    "wave": 1,
+    "passage": 2,
+    "title": "Creator of Managers",
+    "questions": 13
+  },
+  {
     "id": "p2-ecotherapy-nature-as-a-path-to-healing",
     "wave": 1,
     "passage": 2,
@@ -342,6 +349,13 @@ export const waveReading = [
     "wave": 1,
     "passage": 3,
     "title": "Marine Diversity",
+    "questions": 14
+  },
+  {
+    "id": "p3-mark-strizic-the-career-of-an-australian-photographer",
+    "wave": 1,
+    "passage": 3,
+    "title": "Mark Strizic: The Career of an Australian Photographer",
     "questions": 14
   },
   {

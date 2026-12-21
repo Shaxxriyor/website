@@ -9,8 +9,8 @@ import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
-import { ReadingMarathonIcon, ListeningMarathonIcon, SparkleIcon } from './Icons.jsx';
-import { categories, listeningMarathon, listeningTabs, readingMarathon, readingTabs } from '../data/mock.js';
+import { ReadingMarathonIcon, SparkleIcon } from './Icons.jsx';
+import { categories, listeningTabs, readingMarathon, readingTabs } from '../data/mock.js';
 import { readingLibrary } from '../data/readingLibrary.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { listeningPractice } from '../data/listeningPractice.js';
@@ -24,11 +24,10 @@ const HEADINGS = {
   'reading-practice': ['Reading', `${readingLibrary.length} real passages in the CDI format.`],
   'listening-practice': ['Listening', `${listeningPractice.length} full tests with audio.`],
   'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
-  'listening-marathon': ['Listening Marathon', 'Four parts a day for 20 days.'],
   vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
   prediction: ['December Prediction', 'The Listening, Reading and Writing predicted for this month.'],
   'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for this month.`],
-  'prediction/listening': ['Listening Prediction', `${predictionListening.length} parts predicted for this month.`],
+  'prediction/listening': ['Listening Prediction', `${predictionListening.length} full tests predicted for December–January.`],
   mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
 };
 
@@ -85,8 +84,6 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
         ) : tab === 'listening-practice' ? (
           <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
-        ) : tab === 'listening-marathon' ? (
-          <MarathonView marathon={listeningMarathon} icon={ListeningMarathonIcon} skill="listening" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-marathon')} />
         ) : tab === 'reading-marathon' ? (
           <MarathonView marathon={readingMarathon} icon={ReadingMarathonIcon} skill="reading" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-marathon')} />
         ) : tab === 'prediction' ? (

@@ -3,7 +3,6 @@ import { CheckIcon, LockIcon } from '../Icons.jsx';
 
 const TONES = {
   'reading-marathon': 'mint',
-  'listening-marathon': 'peach',
   'reading-practice': 'rose',
   'listening-practice': 'lilac',
   vocabulary: 'sky',

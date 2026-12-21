@@ -10,7 +10,6 @@ const BASE = '#/redesign-b';
 const CLOTH = {
   wave: ['#2346d8', 'light'],
   lpred: ['#a9bdff', 'dark'],
-  lmar: ['#5876ee', 'light'],
   rpas: ['#d93a1c', 'light'],
   rfoc: ['#ff9a7d', 'dark'],
   rpred: ['#8f2412', 'light'],

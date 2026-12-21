@@ -13,7 +13,7 @@ const sec = (id) => SECTIONS.find((s) => s.id === id);
 const hrefOf = (s) => s.href;
 
 const MENUS = [
-  { id: 'listening', label: 'Listening', explore: '#/listening-practice', items: ['wave', 'lpred', 'lmar'] },
+  { id: 'listening', label: 'Listening', explore: '#/listening-practice', items: ['wave', 'lpred'] },
   { id: 'reading', label: 'Reading', explore: '#/reading-practice', items: ['rpas', 'rfoc', 'rpred', 'rmar'] },
   { id: 'writing', label: 'Writing', explore: '#/prediction/writing', items: ['wpred'] },
   { id: 'mock', label: 'Mock', href: '#/mock' },
@@ -658,7 +658,7 @@ function Listening({ results, done }) {
 
 export function SiteFooter() {
   const cols = [
-    { h: 'Listening', ids: ['wave', 'lpred', 'lmar'] },
+    { h: 'Listening', ids: ['wave', 'lpred'] },
     { h: 'Reading', ids: ['rpas', 'rfoc', 'rpred', 'rmar'] },
     { h: 'Writing and more', ids: ['wpred', 'mock', 'vocab'] },
   ];

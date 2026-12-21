@@ -8,8 +8,8 @@
   var m = location.pathname.match(/marathon\/(reading|listening)\/day-(\d+)\.html$/);
   var pm = location.pathname.match(/practice\/reading\/(p([1-3])-[a-z0-9-]+)\.html$/);
   var lm = location.pathname.match(/practice\/listening\/(test-(\d{1,3}))\.html$/) ||
-    // December Prediction, Listening: one part per test, the same exam engine.
-    location.pathname.match(/prediction\/listening\/(pred-l-p([1-4])-[a-z0-9-]+)\.html$/);
+    // December–January Prediction, Listening: full tests, the same exam engine.
+    location.pathname.match(/prediction\/listening\/(pred-l-(\d{1,2})-[a-z0-9-]+)\.html$/);
   var predicted = /\/prediction\//.test(location.pathname);
   // December Prediction, Reading: full tests (3 passages), the Reading Practice engine with its timer.
   var rp = location.pathname.match(/prediction\/reading\/(pred-r-test-(\d{1,2}))\.html$/);
@@ -108,9 +108,9 @@
     // No logo watermark behind the text (the marathon pages draw one on the page background).
     'body,#stage-article{background-image:none!important}' +
     // Reading Practice and the full listening tests (the recording, then 2 minutes to check) keep
-    // their timer; the marathon and the predicted listening parts have no time limit
-    // (scripts/remove-timers.mjs stops those countdowns), so their clocks are hidden.
-    (pm || rp || (lm && !predicted) ? '' : '#hdr-clock,#h-time{display:none!important}') +
+    // their timer; the marathon has no time limit (scripts/remove-timers.mjs stops those
+    // countdowns), so its clocks are hidden.
+    (pm || rp || lm ? '' : '#hdr-clock,#h-time{display:none!important}') +
     (pm || rp ? '' : '#timer-reading{display:none!important}');
   if (skill === 'reading') {
     // Phones and tablets: the highlighter needs a mouse, so a long press there only opened the
@@ -147,10 +147,10 @@
 
   function topic() {
     if (predicted && lm) {
-      // "IELTS Prediction test - Part 1 · Lawson Primary School · @READING_CDI" → "Prediction · Part 1 · Lawson Primary School"
+      // "IELTS Prediction Test 8 · Children’s Activity Centre · @READING_CDI" → "Prediction · Test 8 · Children’s Activity Centre"
       var tt = (document.title || '').replace(/&middot;|·/g, '|').split('|');
-      var name = (tt[1] || tt[0] || '').trim();
-      return 'Prediction · Part ' + lm[2] + (name ? ' · ' + name : '');
+      var name = (tt[1] || '').trim();
+      return 'Prediction · Test ' + lm[2] + (name ? ' · ' + name : '');
     }
     if (lm) return 'Listening Test ' + lm[2];
     if (rp) return 'Reading Prediction ' + rp[2];

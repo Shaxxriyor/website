@@ -11,7 +11,6 @@ import { predictionReading } from '../data/predictionReading.js';
 
 export const SECTIONS = [
   { key: 'reading-marathon', label: 'Reading Marathon', trial: 'Day 1' },
-  { key: 'listening-marathon', label: 'Listening Marathon', trial: 'Day 1' },
   { key: 'reading-practice', label: 'Reading Practice', trial: 'one passage' },
   { key: 'listening-practice', label: 'Listening Practice', trial: 'Test 1' },
   { key: 'vocabulary', label: 'Vocabulary', trial: 'Unit 1' },
@@ -27,7 +26,6 @@ export const cleanAccess = (list) => SECTION_KEYS.filter((k) => Array.isArray(li
 /** The section a content path belongs to (null for anything else). */
 export function sectionOf(path) {
   if (path.startsWith('marathon/reading/')) return 'reading-marathon';
-  if (path.startsWith('marathon/listening/')) return 'listening-marathon';
   if (path.startsWith('practice/reading/')) return 'reading-practice';
   if (path.startsWith('practice/listening/')) return 'listening-practice';
   if (path.startsWith('vocab/')) return 'vocabulary';
@@ -46,7 +44,6 @@ export const TRIAL_PREDICTION_READING_ID = predictionReading[0]?.id;
 
 const TRIAL = new Set([
   'marathon/reading/day-01.html',
-  'marathon/listening/day-01.html',
   `practice/reading/${TRIAL_PRACTICE_ID}.html`,
   `practice/listening/${TRIAL_LISTENING_ID}.html`,
   'vocab/essential-words-5/unit-01.json',

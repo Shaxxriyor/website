@@ -17,7 +17,6 @@ const STATUS_TABS = [
 
 const SHORT = {
   'reading-marathon': 'R. Marathon',
-  'listening-marathon': 'L. Marathon',
   'reading-practice': 'R. Practice',
   'listening-practice': 'Listening Practice',
   vocabulary: 'Vocab',

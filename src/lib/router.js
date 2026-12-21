@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 function parse() {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   // `sub` keeps the second part as text (#/prediction/reading); `id` is it as a number.
-  // The old WAVE page's address still opens the Listening page.
-  const name = parts[0] === 'wave-listening' ? 'listening-practice' : parts[0] || 'home';
+  // Old addresses (the WAVE page, the Listening Marathon) open the Listening page.
+  const name = parts[0] === 'wave-listening' || parts[0] === 'listening-marathon' ? 'listening-practice' : parts[0] || 'home';
   return { name, id: parts[1] ? Number(parts[1]) : null, sub: parts[1] || null };
 }
 

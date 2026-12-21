@@ -44,17 +44,16 @@ const LIBRARIES = {
     search: 'Find a test by number, e.g. 25',
   },
   'prediction-listening': {
-    title: 'December Prediction · Listening',
+    title: 'December–January Prediction · Listening',
     icon: ListeningIcon,
     unit: 'tests',
     path: 'prediction/listening',
     section: 'prediction',
     summary: false,
     trialName: 'one test',
-    items: predictionListening.map((t) => ({ ...t, group: t.part, badge: `P${t.part}`, meta: `Part ${t.part} · audio included` })),
-    filters: [1, 2, 3, 4].map((n) => ({ id: n, label: `Part ${n}` })),
-    subtitle: (items) =>
-      `${items.length} predicted Listening parts for December · Part 1 (${count(items, 1)}), Part 2 (${count(items, 2)}), Part 3 (${count(items, 3)}), Part 4 (${count(items, 4)})`,
+    items: predictionListening.map((t) => ({ ...t, group: 1, badge: String(t.no), meta: '4 parts · audio included' })),
+    filters: [],
+    subtitle: (items) => `${items.length} full IELTS Listening tests predicted for December–January · 4 parts, 40 questions each, with audio`,
     search: 'Search tests, e.g. museum, school, history',
   },
   'prediction-reading': {

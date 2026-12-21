@@ -1,4 +1,4 @@
-// Takes the time limit out of the marathon and predicted listening tests (Reading Practice and Listening Practice keep their timer): no countdown runs out, nothing is
+// Takes the time limit out of the marathon tests (Reading Practice and Listening Practice keep their timer): no countdown runs out, nothing is
 // submitted automatically, and no pace warnings appear. The clocks themselves are
 // hidden by public/track.js. Safe to run again (already-changed pages are skipped).
 // Run after adding new tests: npm run remove-timers
@@ -17,18 +17,6 @@ const RULES = [
     dirs: ['content/marathon/reading'],
     find: "if (section === 'reading') { checkPace(state.timers[section]); checkPassagePace(); }",
     replace: '/* READING_CDI: no pace warnings */',
-  },
-  {
-    name: 'listening prediction: no "Time is up" submit',
-    dirs: ['content/prediction/listening'],
-    find: 'if(state.timers[section]<=0){pauseTimer();timeUp(onExpire);}',
-    replace: '/* READING_CDI: no time limit */',
-  },
-  {
-    name: 'listening marathon: no countdown after the audio ends',
-    dirs: ['content/marathon/listening'],
-    find: 'if(checkLeft <= 0){ clearInterval(checkTimer); finish(); }',
-    replace: '/* READING_CDI: no time limit */',
   },
   {
     name: 'reading: start screen says there is no time limit',

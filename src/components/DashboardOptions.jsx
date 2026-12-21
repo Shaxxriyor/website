@@ -17,10 +17,9 @@ const packs = [
 ];
 
 const parts = [
-  { id: 'pl', title: 'Listening Parts', text: 'Predicted parts 1 to 4, one at a time.', time: '8 min', count: predictionListening.length, unit: 'parts', tone: 'lilac', icon: ListeningIcon, href: '#/prediction/listening' },
+  { id: 'pl', title: 'Listening Prediction', text: 'December–January predicted full tests.', time: '30 min', count: predictionListening.length, unit: 'tests', tone: 'lilac', icon: ListeningIcon, href: '#/prediction/listening' },
   { id: 'pr', title: 'Reading Prediction', text: 'This month’s predicted reading tests.', time: '20 min', count: predictionReading.length, unit: 'tests', tone: 'rose', icon: SparkleIcon, href: '#/prediction/reading' },
   { id: 'focus', title: 'Focus Reading', text: 'One passage, read slowly with every answer explained.', time: '20 min', count: focusReading.length, unit: 'passages', tone: 'peach', icon: ReadingIcon, href: '#/focus-reading' },
-  { id: 'lm', title: 'Listening Marathon', text: 'Four parts a day for 20 days.', time: '30 min', count: 20, unit: 'days', tone: 'peach', icon: ListeningMarathonIcon, href: '#/listening-marathon' },
   { id: 'rm', title: 'Reading Marathon', text: 'A passage a day with its Uzbek translation.', time: '20 min', count: 20, unit: 'days', tone: 'mint', icon: ReadingMarathonIcon, href: '#/reading-marathon' },
   { id: 'vocab', title: 'Vocabulary', text: 'Flashcards with Uzbek translations.', time: '10 min', count: '2,952', unit: 'cards', tone: 'sky', icon: VocabularyIcon, href: '#/vocabulary' },
 ];

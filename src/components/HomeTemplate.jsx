@@ -1,12 +1,12 @@
 import { CourseCard } from './CourseCard.jsx';
-import { ArrowRight, EditIcon, ListeningIcon, ListeningMarathonIcon, MicIcon, ReadingIcon, ReadingMarathonIcon, TrophyIcon } from './Icons.jsx';
+import { ArrowRight, EditIcon, ListeningIcon, MicIcon, ReadingIcon, ReadingMarathonIcon, TrophyIcon } from './Icons.jsx';
 import { CountUp, useReveal } from '../lib/motion.jsx';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { predictionWriting } from '../data/predictionWriting.js';
 import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
-import { listeningMarathon, readingMarathon } from '../data/mock.js';
+import { readingMarathon } from '../data/mock.js';
 
 // The four December predictions, one card per IELTS skill. Speaking has no questions
 // yet, so its card has no `tab` and shows "Coming soon".
@@ -26,9 +26,9 @@ const PREDICTIONS = [
     tone: 'lilac',
     icon: ListeningIcon,
     figure: String(predictionListening.length),
-    unit: 'parts',
+    unit: 'tests',
     title: 'Listening Prediction',
-    meta: 'The Listening parts predicted for this month, with audio',
+    meta: 'December–January predicted full tests, with audio',
     tab: 'prediction/listening',
   },
   {
@@ -133,14 +133,11 @@ export function MoreCards() {
       </a>
 
       <div className="course-card tone-mint more-card more-card--duo">
-        <span className="course-card__title">Marathons</span>
-        <span className="muted-sm">{readingMarathon.days.length} days of Reading, {listeningMarathon.days.length} of Listening, in CDI format</span>
+        <span className="course-card__title">Marathon</span>
+        <span className="muted-sm">{readingMarathon.days.length} days of Reading in CDI format</span>
         <span className="more-card__links">
           <a href="#/reading-marathon" aria-label="Reading Marathon">
             <ReadingMarathonIcon size={16} /> Reading <ArrowRight size={14} />
-          </a>
-          <a href="#/listening-marathon" aria-label="Listening Marathon">
-            <ListeningMarathonIcon size={16} /> Listening <ArrowRight size={14} />
           </a>
         </span>
       </div>

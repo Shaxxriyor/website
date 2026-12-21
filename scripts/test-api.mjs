@@ -370,8 +370,6 @@ const aziz = { id: r.data.student.id };
 for (const [path, status] of [
   ['marathon/reading/day-01.html', 200],
   ['marathon/reading/day-02.html', 403],
-  ['marathon/listening/day-01.html', 200],
-  ['marathon/listening/day-03.html', 403],
   ['practice/reading/p1-a-brief-history-of-ballet.html', 200],
   ['practice/reading/p2-coral-reefs.html', 403],
   ['practice/listening/test-1.html', 200],
@@ -379,8 +377,8 @@ for (const [path, status] of [
   ['vocab/essential-words-5/unit-01.json', 200],
   ['vocab/essential-words-5/unit-02.json', 403],
   ['mock/full-mock-06-11-2026.html', 403],
-  ['prediction/listening/pred-l-p1-accommodation-enquiry.html', 200],
-  ['prediction/listening/pred-l-p2-beach-clean-up-day.html', 403],
+  ['prediction/listening/pred-l-1-accommodation-request.html', 200],
+  ['prediction/listening/pred-l-2-amateur-dramatic-society.html', 403],
   ['prediction/reading/pred-r-test-1.html', 200],
   ['prediction/reading/pred-r-test-2.html', 403],
   ['prediction/reading/table.pdf', 403],
@@ -403,8 +401,6 @@ assert.equal(r.status, 403, 'marathons still closed');
 r = await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'mock'] } });
 r = await get('marathon/reading/day-02.html', azizCookie);
 assert.equal(r.status, 200, 'Reading Marathon opened');
-r = await get('marathon/listening/day-03.html', azizCookie);
-assert.equal(r.status, 403, 'Listening Marathon still closed');
 // Editing the student without touching access keeps it.
 r = await call('students', { query: `?id=${aziz.id}` });
 const azizRow = r.data.student;
@@ -419,11 +415,11 @@ assert.equal(r.status, 401);
 r = await azizCall('me', { action: 'email-login', email: 'AZIZ@example.com', password: 'longenough1' });
 assert.equal(r.status, 200);
 // Open everything for the checks below.
-await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'listening-marathon', 'reading-practice', 'listening-practice', 'vocabulary', 'mock'] } });
+await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'reading-practice', 'listening-practice', 'vocabulary', 'mock'] } });
 // A student the teacher registers with some sections only.
-r = await call('students', { method: 'POST', body: { action: 'create', ...base, email: '', full_name: 'Marathon Only', access: ['reading-marathon', 'listening-marathon'] } });
+r = await call('students', { method: 'POST', body: { action: 'create', ...base, email: '', full_name: 'Marathon Only', access: ['reading-marathon', 'reading-practice'] } });
 r = await call('students', { query: `?id=${r.data.id}` });
-assert.deepEqual(r.data.student.access, ['reading-marathon', 'listening-marathon']);
+assert.deepEqual(r.data.student.access, ['reading-marathon', 'reading-practice']);
 const selfSignedIn = azizCookie;
 
 // Listening Practice: test 1 free, the engine is public, the rest need practice access
@@ -449,14 +445,14 @@ r = await get('vocab/evil.js', studentCookie);
 assert.equal(r.status, 404, 'scripts only from the shared engine folder');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'test-9', topic: 'Listening Test 9', seconds: 120, correct: 31, total: 40, sitting: 'listen0001' } });
 assert.equal(r.status, 200, 'listening test score saved');
-r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'pred-l-p1-lawson-primary-school', topic: 'Prediction · Part 1 · Lawson Primary School', seconds: 60, correct: 8, total: 10, sitting: 'pred000001' } });
+r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'pred-l-3-application-form', topic: 'Prediction · Test 3 · Application Form', seconds: 60, correct: 32, total: 40, sitting: 'pred000001' } });
 assert.equal(r.status, 200, 'December Prediction scores are saved');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'reading', item: 'pred-r-test-3', topic: 'Reading Prediction 3', seconds: 60, correct: 31, total: 40, sitting: 'predr00001' } });
 assert.equal(r.status, 200, 'Reading Prediction scores are saved');
 r = await get('prediction/reading/pred-r-test-3.pdf', studentCookie);
 assert.equal(r.status, 200, 'the PDF of a test');
 assert.equal(r.headers.get('content-type'), 'application/pdf');
-r = await get('prediction/listening/pred-l-p4-history-of-paint.html', studentCookie);
+r = await get('prediction/listening/pred-l-28-wildlife-conservation-society.html', studentCookie);
 assert.equal(r.status, 200, 'students the teacher registers get every section, December Prediction too');
 r = await get('prediction/listening/_shared/' + readdirSync('content/prediction/listening/_shared').find((f) => f.endsWith('.js')));
 assert.equal(r.status, 200, 'the prediction engine is public, like the practice one');

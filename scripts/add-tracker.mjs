@@ -7,7 +7,6 @@ const TAG = '<script src="../../track.js" defer></script>';
 let changed = 0;
 const DIRS = [
   join('content', 'marathon', 'reading'),
-  join('content', 'marathon', 'listening'),
   join('content', 'practice', 'reading'),
   join('content', 'practice', 'listening'),
   join('content', 'prediction', 'listening'),

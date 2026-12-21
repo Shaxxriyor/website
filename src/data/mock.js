@@ -3,12 +3,11 @@ import {
   ReadingIcon,
   ListeningIcon,
   ReadingMarathonIcon,
-  ListeningMarathonIcon,
   VocabularyIcon,
   MockTestIcon,
   SparkleIcon,
 } from '../components/Icons.jsx';
-import { LISTENING_QUESTIONS, READING_QUESTIONS } from '../lib/marathons.js';
+import { READING_QUESTIONS } from '../lib/marathons.js';
 import { MOCKS } from '../lib/mocks.js';
 import { predictionListening } from './predictionListening.js';
 import { predictionReading } from './predictionReading.js';
@@ -21,7 +20,6 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 // Each section's colour, shared by its tab and its home card.
 export const sectionTones = {
   'reading-marathon': 'mint',
-  'listening-marathon': 'peach',
   'reading-practice': 'rose',
   'listening-practice': 'lilac',
   vocabulary: 'sky',
@@ -36,7 +34,6 @@ export const categories = [
   { id: 'reading-practice', label: 'Reading Practice', icon: ReadingIcon },
   { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'reading-marathon', label: 'Reading Marathon', icon: ReadingMarathonIcon },
-  { id: 'listening-marathon', label: 'Listening Marathon', icon: ListeningMarathonIcon },
   { id: 'vocabulary', label: 'Vocabulary', icon: VocabularyIcon },
   { id: 'prediction', label: 'December Prediction', icon: SparkleIcon },
   { id: 'mock', label: 'Mock Tests', icon: MockTestIcon },
@@ -54,7 +51,6 @@ export const readingTabs = [
 export const listeningTabs = [
   { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'prediction/listening', label: 'Listening Prediction', icon: SparkleIcon },
-  { id: 'listening-marathon', label: 'Listening Marathon', icon: ListeningMarathonIcon },
 ];
 
 // Home page cards. `tab` opens that tab; cards without one are announced as coming soon.
@@ -68,7 +64,7 @@ export const popularCourses = [
     figure: String(predictionListening.length + predictionReading.length),
     unit: 'tests',
     title: 'December Prediction',
-    meta: 'The Listening parts and Reading tests predicted for this month',
+    meta: 'The Listening and Reading tests predicted for this month',
     tab: 'prediction',
   },
   {
@@ -82,18 +78,6 @@ export const popularCourses = [
     title: 'Reading Marathon',
     meta: 'One CDI-format passage a day with its Uzbek translation, 20 questions',
     tab: 'reading-marathon',
-  },
-  {
-    id: 'listening-marathon',
-    tone: 'peach',
-    category: 'Listening Marathon',
-    skill: 'listening',
-    icon: ListeningMarathonIcon,
-    figure: '20',
-    unit: 'days',
-    title: 'Listening Marathon',
-    meta: 'Four parts a day in CDI format, with the audio',
-    tab: 'listening-marathon',
   },
   {
     id: 'reading-practice',
@@ -144,16 +128,6 @@ export const popularCourses = [
     tab: 'mock',
   },
 ];
-
-// Listening Marathon: 20 days, 4 parts each.
-export const listeningMarathon = {
-  title: 'Listening Marathon',
-  subtitle: '20 days in CDI format · 4 parts a day · audio included',
-  days: LISTENING_QUESTIONS.map((questions, i) => {
-    const n = String(i + 1).padStart(2, '0');
-    return { day: i + 1, title: 'Parts 1–4', questions, href: asset(`marathon/listening/day-${n}.html`) };
-  }),
-};
 
 // Reading Marathon: 20 passages with 20 questions each, from Passage 1 (Days 1–7)
 // to Passage 3 (Days 15–20).

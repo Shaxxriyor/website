@@ -5529,10 +5529,6 @@ a.rating__row:hover .rating__chev {
   margin-bottom: 12px;
 }
 
-.pred-table {
-  margin: 0 0 12px;
-  align-self: flex-start;
-}
 .plib li.plib__row--pdf {
   display: flex;
   gap: 6px;

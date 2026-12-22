@@ -379,9 +379,9 @@ for (const [path, status] of [
   ['mock/full-mock-06-11-2026.html', 403],
   ['prediction/listening/pred-l-1-accommodation-request.html', 200],
   ['prediction/listening/pred-l-2-amateur-dramatic-society.html', 403],
-  ['prediction/reading/pred-r-test-1.html', 200],
-  ['prediction/reading/pred-r-test-2.html', 403],
-  ['prediction/reading/table.pdf', 403],
+  ['prediction/reading/pred-r-dj-1.html', 200],
+  ['prediction/reading/pred-r-dj-2.html', 403],
+  ['prediction/reading/pred-r-dj-2.pdf', 403],
 ]) {
   r = await get(path, azizCookie);
   assert.equal(r.status, status, `trial: ${path}`);
@@ -447,9 +447,9 @@ r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 
 assert.equal(r.status, 200, 'listening test score saved');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'pred-l-3-application-form', topic: 'Prediction · Test 3 · Application Form', seconds: 60, correct: 32, total: 40, sitting: 'pred000001' } });
 assert.equal(r.status, 200, 'December Prediction scores are saved');
-r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'reading', item: 'pred-r-test-3', topic: 'Reading Prediction 3', seconds: 60, correct: 31, total: 40, sitting: 'predr00001' } });
+r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'reading', item: 'pred-r-dj-3', topic: 'Reading · December–January Prediction 3', seconds: 60, correct: 31, total: 40, sitting: 'predr00001' } });
 assert.equal(r.status, 200, 'Reading Prediction scores are saved');
-r = await get('prediction/reading/pred-r-test-3.pdf', studentCookie);
+r = await get('prediction/reading/pred-r-dj-3.pdf', studentCookie);
 assert.equal(r.status, 200, 'the PDF of a test');
 assert.equal(r.headers.get('content-type'), 'application/pdf');
 r = await get('prediction/listening/pred-l-28-wildlife-conservation-society.html', studentCookie);

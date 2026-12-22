@@ -35,7 +35,7 @@ export const categories = [
   { id: 'listening-practice', label: 'Listening Practice', icon: ListeningIcon },
   { id: 'reading-marathon', label: 'Reading Marathon', icon: ReadingMarathonIcon },
   { id: 'vocabulary', label: 'Vocabulary', icon: VocabularyIcon },
-  { id: 'prediction', label: 'December Prediction', icon: SparkleIcon },
+  { id: 'prediction', label: 'December–January Prediction', icon: SparkleIcon },
   { id: 'mock', label: 'Mock Tests', icon: MockTestIcon },
 ];
 
@@ -58,13 +58,13 @@ export const popularCourses = [
   {
     id: 'prediction',
     tone: 'sky',
-    category: 'December Prediction',
+    category: 'December–January Prediction',
     skill: 'listening',
     icon: SparkleIcon,
     figure: String(predictionListening.length + predictionReading.length),
     unit: 'tests',
-    title: 'December Prediction',
-    meta: 'The Listening and Reading tests predicted for this month',
+    title: 'December–January Prediction',
+    meta: 'The Listening and Reading tests predicted for December–January',
     tab: 'prediction',
   },
   {

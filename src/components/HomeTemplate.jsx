@@ -8,7 +8,7 @@ import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { readingMarathon } from '../data/mock.js';
 
-// The four December predictions, one card per IELTS skill. Speaking has no questions
+// The December–January predictions, one card per IELTS skill. Speaking has no questions
 // yet, so its card has no `tab` and shows "Coming soon".
 const PREDICTIONS = [
   {
@@ -18,7 +18,7 @@ const PREDICTIONS = [
     figure: String(predictionReading.length),
     unit: 'tests',
     title: 'Reading Prediction',
-    meta: 'Full tests with the passages from this month’s prediction table',
+    meta: 'December–January predicted full tests, three passages each',
     tab: 'prediction/reading',
   },
   {
@@ -56,7 +56,7 @@ export function PredictionCards({ onOpen }) {
   return (
     <section className="home-pred reveal" ref={ref} aria-labelledby="pred-title">
       <h2 id="pred-title" className="sr-only">
-        December Prediction
+        December–January Prediction
       </h2>
       <div className="course-grid course-grid--bold course-grid--four">
         {PREDICTIONS.map((c, i) => (

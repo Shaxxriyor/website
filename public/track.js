@@ -11,8 +11,8 @@
     // December–January Prediction, Listening: full tests, the same exam engine.
     location.pathname.match(/prediction\/listening\/(pred-l-(\d{1,2})-[a-z0-9-]+)\.html$/);
   var predicted = /\/prediction\//.test(location.pathname);
-  // December Prediction, Reading: full tests (3 passages), the Reading Practice engine with its timer.
-  var rp = location.pathname.match(/prediction\/reading\/(pred-r-test-(\d{1,2}))\.html$/);
+  // December–January Prediction, Reading: full tests (3 passages), the Reading Practice engine with its timer.
+  var rp = location.pathname.match(/prediction\/reading\/(pred-r-dj-(\d{1,2}))\.html$/);
   if ((!m && !pm && !lm && !rp) || !window.fetch) return;
   var kind = m ? 'marathon' : 'exercise';
   var skill = m ? m[1] : lm ? 'listening' : 'reading';
@@ -153,7 +153,7 @@
       return 'Prediction · Test ' + lm[2] + (name ? ' · ' + name : '');
     }
     if (lm) return 'Listening Test ' + lm[2];
-    if (rp) return 'Reading Prediction ' + rp[2];
+    if (rp) return 'Reading · December–January Prediction ' + rp[2];
     if (item) {
       // "Passage 2: Coral Reefs" → "Passage 2 · Coral Reefs"
       var pt = (document.title || '').replace(/^\s*Passage\s*\d+\s*[:\-–—]\s*/i, '').trim();

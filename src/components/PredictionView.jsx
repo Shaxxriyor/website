@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { ArrowRight, DownloadIcon, EditIcon, LockIcon } from './Icons.jsx';
-import { predictionTable } from '../data/predictionReading.js';
 import { predictionWriting } from '../data/predictionWriting.js';
 import { askForAccess, askToSignIn } from '../lib/access.js';
 
@@ -91,7 +90,7 @@ function WritingPrediction({ signedIn, unlocked }) {
   );
 }
 
-/** December Prediction: the tests predicted for this month's exams, Listening, Reading and Writing. */
+/** December–January Prediction: the tests predicted for these months' exams, Listening, Reading and Writing. */
 export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, initial = 'listening', only = false }) {
   const [part, setPart] = useState(PARTS.some((p) => p.id === initial) ? initial : 'listening');
   return (
@@ -111,14 +110,7 @@ export function PredictionView({ results = [], attempts = [], signedIn = false, 
       ) : part === 'listening' ? (
         <PracticeLibrary key="prediction-listening" skill="prediction-listening" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} />
       ) : (
-        <>
-          {predictionTable && unlocked && (
-            <a className="btn btn--glass btn--sm pred-table" href={`${import.meta.env.BASE_URL}prediction/reading/table.pdf`} target="_blank" rel="noopener">
-              <DownloadIcon size={15} /> The prediction table: every passage, when and where it appeared (PDF)
-            </a>
-          )}
-          <PracticeLibrary key="prediction-reading" skill="prediction-reading" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} />
-        </>
+        <PracticeLibrary key="prediction-reading" skill="prediction-reading" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} />
       )}
     </>
   );

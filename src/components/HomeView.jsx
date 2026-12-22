@@ -25,8 +25,8 @@ const HEADINGS = {
   'listening-practice': ['Listening', `${listeningPractice.length} full tests with audio.`],
   'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
   vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
-  prediction: ['December Prediction', 'The Listening, Reading and Writing predicted for this month.'],
-  'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for this month.`],
+  prediction: ['December–January Prediction', 'The Listening, Reading and Writing predicted for these months.'],
+  'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for December–January.`],
   'prediction/listening': ['Listening Prediction', `${predictionListening.length} full tests predicted for December–January.`],
   mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
 };

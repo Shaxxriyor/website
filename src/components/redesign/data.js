@@ -23,7 +23,7 @@ export const SECTIONS = [
   { id: 'lpred', code: 'L02', skill: 'listening', name: 'Listening Prediction', count: predictionListening.length, unit: 'tests', time: '30 min', note: 'December–January, full tests', href: '#/prediction/listening' },
   { id: 'rpas', code: 'R01', skill: 'reading', name: 'Reading Passages', count: readingLibrary.length, unit: 'passages', time: '20 min', note: 'Passages 1, 2 and 3', href: '#/reading-practice' },
   { id: 'rfoc', code: 'R02', skill: 'reading', name: 'Focus Reading', count: focusReading.length, unit: 'passages', time: '20 min', note: 'Every answer explained', href: '#/focus-reading' },
-  { id: 'rpred', code: 'R03', skill: 'reading', name: 'Reading Prediction', count: predictionReading.length, unit: 'tests', time: '60 min', note: 'This month’s tests', href: '#/prediction/reading' },
+  { id: 'rpred', code: 'R03', skill: 'reading', name: 'Reading Prediction', count: predictionReading.length, unit: 'tests', time: '60 min', note: 'December–January, full tests', href: '#/prediction/reading' },
   { id: 'rmar', code: 'R04', skill: 'reading', name: 'Reading Marathon', count: 20, unit: 'days', time: '20 min', note: 'With Uzbek translation', href: '#/reading-marathon' },
   { id: 'wpred', code: 'W01', skill: 'writing', name: 'Writing Prediction', count: predictionWriting.total, unit: 'tasks', time: '60 min', note: 'Task 1 charts, Task 2 essays', href: '#/prediction/writing' },
   { id: 'mock', code: 'M01', skill: 'more', name: 'Mock Tests', count: MOCKS.length, unit: MOCKS.length === 1 ? 'mock' : 'mocks', time: '2 h 30 min', note: 'Listening, Reading, Writing', href: '#/mock' },

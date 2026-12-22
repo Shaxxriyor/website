@@ -15,7 +15,7 @@ export const SECTIONS = [
   { key: 'listening-practice', label: 'Listening Practice', trial: 'Test 1' },
   { key: 'vocabulary', label: 'Vocabulary', trial: 'Unit 1' },
   { key: 'mock', label: 'Mock Tests', trial: null },
-  { key: 'prediction', label: 'December Prediction', trial: 'one test' },
+  { key: 'prediction', label: 'December–January Prediction', trial: 'one test' },
 ];
 export const SECTION_KEYS = SECTIONS.map((s) => s.key);
 export const sectionLabel = (key) => SECTIONS.find((s) => s.key === key)?.label ?? key;

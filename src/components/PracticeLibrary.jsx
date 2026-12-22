@@ -57,24 +57,24 @@ const LIBRARIES = {
     search: 'Search tests, e.g. museum, school, history',
   },
   'prediction-reading': {
-    title: 'December Prediction · Reading',
+    title: 'December–January Prediction · Reading',
     icon: BookIcon,
     unit: 'tests',
     path: 'prediction/reading',
     section: 'prediction',
     summary: false,
-    trialName: 'Reading Prediction 1',
+    trialName: 'Prediction 1',
     // The printable version of each test.
     pdf: (p) => (p.pdf ? `prediction/reading/${p.id}.pdf` : null),
     items: predictionReading.map((t) => ({
       ...t,
       group: 0,
       badge: String(t.no),
-      meta: t.passages.map((x) => `${x.title}${x.twice ? ' ×2' : ''}`).join(' · '),
+      meta: t.passages.map((x) => x.title).join(' · '),
     })),
     filters: [],
-    subtitle: (items) => `${items.length} full Reading tests · 3 passages, 40 questions, 60 minutes · passages seen in exams from 17 October to 22 November`,
-    search: 'Search by passage, e.g. potato, tea, Voynich',
+    subtitle: (items) => `${items.length} full Reading tests · 3 passages, 40 questions, 60 minutes each`,
+    search: 'Search by passage, e.g. glass, Pluto, cinema',
   },
 };
 

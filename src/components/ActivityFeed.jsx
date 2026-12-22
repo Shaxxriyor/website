@@ -79,7 +79,7 @@ export function ActivityFeed({ me }) {
   if (!items.length)
     return (
       <EmptyState icon={SparkleIcon} title="No activity yet">
-        Every marathon day, practice test, vocabulary unit and mock test appears here as soon as a student does it.
+        Every practice test, vocabulary unit and mock test appears here as soon as a student does it.
       </EmptyState>
     );
 

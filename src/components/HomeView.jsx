@@ -2,15 +2,13 @@ import { navigate } from '../lib/router.js';
 import { CategoryTabs } from './CategoryTabs.jsx';
 import { PredictionCards, MoreCards } from './HomeTemplate.jsx';
 import { LivePulse } from './LivePulse.jsx';
-import { FocusCarousel, FocusView } from './FocusReading.jsx';
 import { useSpotlight } from '../lib/motion.jsx';
-import { MarathonView } from './MarathonView.jsx';
 import { PracticeLibrary } from './PracticeLibrary.jsx';
 import { VocabularyView } from './VocabularyView.jsx';
 import { MockView } from './MockView.jsx';
 import { PredictionView } from './PredictionView.jsx';
-import { ReadingMarathonIcon, SparkleIcon } from './Icons.jsx';
-import { categories, listeningTabs, readingMarathon, readingTabs } from '../data/mock.js';
+import { SparkleIcon } from './Icons.jsx';
+import { categories, listeningTabs, readingTabs } from '../data/mock.js';
 import { readingLibrary } from '../data/readingLibrary.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { listeningPractice } from '../data/listeningPractice.js';
@@ -20,10 +18,8 @@ const SOON = {};
 
 // Each section page's heading and one-line description (counts from the real data).
 const HEADINGS = {
-  'focus-reading': ['Focus Reading', 'Passages that may come up this month, every answer explained.'],
   'reading-practice': ['Reading', `${readingLibrary.length} real passages in the CDI format.`],
   'listening-practice': ['Listening', `${listeningPractice.length} full tests with audio.`],
-  'reading-marathon': ['Reading Marathon', 'One passage a day for 20 days, with Uzbek translation.'],
   vocabulary: ['Vocabulary', 'Word cards with Uzbek translations.'],
   prediction: ['December–January Prediction', 'The Listening, Reading and Writing predicted for these months.'],
   'prediction/reading': ['Reading Prediction', `${predictionReading.length} full tests predicted for December–January.`],
@@ -31,10 +27,10 @@ const HEADINGS = {
   mock: ['Mock Tests', 'Listening, Reading and Writing, timed like exam day.'],
 };
 
-/** The public student-facing dashboard (marathons and courses). */
+/** The public student-facing dashboard (the practice sections). */
 // The open tab lives in the address (#/reading-practice), so the test pages'
 // back button and the browser's Back button return to the same tab.
-export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], practice = [], signedIn = false, checking = false, me = null, admin = null }) {
+export function HomeView({ onChanged, tab: routeTab, sub = null, practice = [], signedIn = false, checking = false, me = null, admin = null }) {
   const tab = categories.some((c) => c.id === routeTab) ? routeTab : 'all';
   const setTab = (id) => navigate(id === 'all' ? '/' : `/${id}`);
   // Each section is opened per student by the teacher; until then a student may try one item.
@@ -42,14 +38,12 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
   const has = (section) => Boolean(admin) || checking || Boolean(me?.student?.access?.includes(section));
   useSpotlight();
 
-  // The home page is only the four blocks of the sketch and fits one screen:
-  // Focus Reading sliding past, the four predictions, live activity, then Rating,
-  // Listening, Reading passages and the marathons.
+  // The home page fits one screen: the four predictions, live activity, then Rating,
+  // Listening and Reading passages.
   if (tab === 'all') {
     return (
       <div className="home-fit">
         <h1 className="sr-only">IELTS Reading, Listening, Writing and Speaking predictions</h1>
-        <FocusCarousel bare signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
         <PredictionCards onOpen={setTab} />
         {/* Everyone sees it; visitors get short names from the server. Rendered once the
             session check is done, so a signed-in student never flashes the visitor copy. */}
@@ -76,16 +70,12 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
 
       {/* Keyed by tab, so switching tabs plays the slide-in animation. */}
       <div className="tab-pane" key={page}>
-        {tab === 'focus-reading' ? (
-          <FocusView signedIn={signedIn} unlocked={has('reading-practice')} results={practice} />
-        ) : tab === 'reading-practice' ? (
+        {tab === 'reading-practice' ? (
           <PracticeLibrary key="reading" skill="reading" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-practice')} />
         ) : tab === 'vocabulary' ? (
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
         ) : tab === 'listening-practice' ? (
           <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
-        ) : tab === 'reading-marathon' ? (
-          <MarathonView marathon={readingMarathon} icon={ReadingMarathonIcon} skill="reading" results={results} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-marathon')} />
         ) : tab === 'prediction' ? (
           <PredictionView key={sub} initial={sub} only={Boolean(skillTabs)} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} />
         ) : tab === 'mock' ? (
@@ -97,8 +87,8 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, results = [], p
             </span>
             <h3 className="empty__title">Coming soon</h3>
             <p className="muted-sm">{SOON[tab]}</p>
-            <button type="button" className="btn btn--dark" onClick={() => setTab('reading-marathon')}>
-              Try the Reading Marathon
+            <button type="button" className="btn btn--dark" onClick={() => setTab('reading-practice')}>
+              Try Reading Practice
             </button>
           </div>
         ) : null}

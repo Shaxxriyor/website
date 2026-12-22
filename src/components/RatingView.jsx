@@ -68,17 +68,13 @@ export function RatingView({ signedIn, version }) {
                       {isMe && <span className="rating__you">You</span>}
                     </strong>
                     <span className="muted-sm">
-                      {[s.group_name, s.level && `${s.level} ${levelName(s.level)}`].filter(Boolean).join(' · ') || 'Marathon participant'}
+                      {[s.group_name, s.level && `${s.level} ${levelName(s.level)}`].filter(Boolean).join(' · ') || 'Student'}
                     </span>
                   </span>
                   <span className="rating__stats">
                     <span className="rating__stat">
                       <b className="num">{s.minutes ? hours(s.minutes) : '0'}</b>
                       <small>studied</small>
-                    </span>
-                    <span className="rating__stat">
-                      <b className="num">{s.marathon_reading + s.marathon_listening}</b>
-                      <small>{s.marathon_reading + s.marathon_listening === 1 ? 'marathon day' : 'marathon days'}</small>
                     </span>
                     <span className="rating__stat">
                       <b className="num">{s.practice_done}</b>

@@ -4,7 +4,7 @@ import { readingLibrary } from '../data/readingLibrary.js';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
-import { readingMarathon } from '../data/mock.js';
+import { READING_TITLES } from '../lib/marathons.js';
 
 const practiceTitle = new Map([
   ...readingLibrary.map((p) => [p.id, `Passage ${p.passage} · ${p.title}`]),
@@ -12,13 +12,12 @@ const practiceTitle = new Map([
   ...predictionListening.map((t) => [t.id, `Prediction · Test ${t.no} · ${t.title}`]),
   ...predictionReading.map((t) => [t.id, `Reading · ${t.title}`]),
 ]);
-const readingDay = new Map(readingMarathon.days.map((d) => [d.day, d.title]));
 const ORD = ['1st', '2nd', '3rd'];
 const ordinal = (n) => ORD[n - 1] ?? `${n}th`;
 
 export function attemptTitle(g) {
   if (g.kind === 'marathon') {
-    const name = g.skill === 'reading' ? readingDay.get(g.day) : null;
+    const name = g.skill === 'reading' ? READING_TITLES[g.day - 1] : null;
     return `${g.skill === 'reading' ? 'Reading' : 'Listening'} Marathon · Day ${g.day}${name ? ` · ${name}` : ''}`;
   }
   return (g.item && practiceTitle.get(g.item)) || g.topic || 'Practice';

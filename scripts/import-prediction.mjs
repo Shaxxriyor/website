@@ -4,7 +4,7 @@
 // Like Listening Practice, the exam engine every page carries is moved to
 // content/prediction/listening/_shared/ once and linked from each page.
 // Writes content/prediction/listening/pred-l-N-<title>.html and src/data/predictionListening.js.
-// Run: node scripts/import-prediction.mjs "<folder>"   (then npm run add-tracker && npm run remove-timers)
+// Run: node scripts/import-prediction.mjs "<folder>"   (then npm run add-tracker)
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

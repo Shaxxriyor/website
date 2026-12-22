@@ -4,7 +4,6 @@ import { formatBand } from '../lib/band.js';
 import { ArrowLeft } from './Icons.jsx';
 import { Avatar } from './Avatar.jsx';
 import { ActivityChart } from './ActivityChart.jsx';
-import { MarathonGrid } from './MarathonGrid.jsx';
 import { PracticeSummary } from './PracticeSummary.jsx';
 import { VocabSummary } from './VocabSummary.jsx';
 import { AttemptsList } from './AttemptsList.jsx';
@@ -33,7 +32,7 @@ export function PublicProfile({ id, myId }) {
   if (error) return (<>{back}<ErrorNote error={error} onRetry={error.status === 404 ? undefined : reload} /></>);
   if (loading && !data) return (<>{back}<Skeleton rows={4} /></>);
 
-  const { student: s, summary: sum, badges, rank, of, marathon, practice, attempts, recent, activity, vocab } = data;
+  const { student: s, summary: sum, badges, rank, of, practice, attempts, recent, activity, vocab } = data;
   const isMe = s.id === myId;
 
   return (
@@ -68,9 +67,8 @@ export function PublicProfile({ id, myId }) {
       </section>
 
       {sum && (
-        <div className="stat-grid">
+        <div className="stat-grid stat-grid--3">
           <Stat tone="rose" label="Studied" value={hours(sum.minutes)} />
-          <Stat tone="lilac" label="Marathon days" value={sum.marathon_days} />
           <Stat tone="peach" label="Practice tests" value={sum.practice_done} />
           <Stat tone="sand" label="Average band" value={formatBand(sum.average_band)} />
         </div>
@@ -81,14 +79,12 @@ export function PublicProfile({ id, myId }) {
           <h2 id="pp-progress" className="label">Progress</h2>
         </div>
         <div className="marathon-progress">
-          <MarathonGrid skill="reading" label="Reading Marathon" tone="lilac" results={marathon} />
-          <MarathonGrid skill="listening" label="Listening Marathon" tone="rose" results={marathon} />
           <PracticeSummary skill="reading" results={practice} attempts={attempts} title="Real exam passages" />
           {vocab?.length > 0 && <VocabSummary vocab={vocab} />}
           {practice.some((r) => r.skill === 'listening') && (
             <PracticeSummary skill="listening" results={practice} attempts={attempts} title="Listening tests" />
           )}
-          <AttemptsList groups={attempts} title="Attempts — marathons & real exam passages" />
+          <AttemptsList groups={attempts} title="Attempts" />
         </div>
       </section>
 

@@ -3170,7 +3170,7 @@ button.course-card {
 }
 .rating__row {
   display: grid;
-  grid-template-columns: 36px 38px minmax(0, 1fr) repeat(5, 76px) 24px;
+  grid-template-columns: 36px 38px minmax(0, 1fr) repeat(3, 76px) 24px;
   align-items: center;
   gap: 12px;
   width: 100%;
@@ -3272,7 +3272,7 @@ button.course-card {
 }
 @media (max-width: 1280px) {
   .rating__row {
-    grid-template-columns: 30px 38px minmax(0, 1fr) repeat(5, 62px) 20px;
+    grid-template-columns: 30px 38px minmax(0, 1fr) repeat(3, 62px) 20px;
     gap: 8px;
   }
 }
@@ -3729,6 +3729,9 @@ a.rating__row:hover .rating__chev {
 }
 .rating__badges--hero {
   padding: 0;
+}
+.stat-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .stat-grid--5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -5388,7 +5391,7 @@ a.rating__row:hover .rating__chev {
 
 /* ---------- Rating: four stats per row (the grid had five columns) ---------- */
 .rating__row {
-  grid-template-columns: 36px 38px minmax(0, 1fr) repeat(4, minmax(58px, max-content)) 20px;
+  grid-template-columns: 36px 38px minmax(0, 1fr) repeat(3, minmax(58px, max-content)) 20px;
   column-gap: 14px;
 }
 .rating__stat {

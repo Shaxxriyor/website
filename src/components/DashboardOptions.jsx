@@ -1,12 +1,11 @@
 // Four layouts for a "Test packs / Part practice" home, shown side by side at #/dashboard/1..4
 // so one can be picked. Every card opens the real section.
-import { ListeningIcon, ReadingIcon, EditIcon, MockTestIcon, SparkleIcon, VocabularyIcon, ReadingMarathonIcon, ListeningMarathonIcon, ClockIcon, ChevronRight, ArrowRight } from './Icons.jsx';
+import { ListeningIcon, ReadingIcon, EditIcon, MockTestIcon, SparkleIcon, VocabularyIcon, ClockIcon, ChevronRight, ArrowRight } from './Icons.jsx';
 import { listeningPractice } from '../data/listeningPractice.js';
 import { readingPractice } from '../data/readingPractice.js';
 import { predictionWriting } from '../data/predictionWriting.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
-import { focusReading } from '../data/focusReading.js';
 import { MOCKS } from '../lib/mocks.js';
 
 const packs = [
@@ -19,8 +18,6 @@ const packs = [
 const parts = [
   { id: 'pl', title: 'Listening Prediction', text: 'December–January predicted full tests.', time: '30 min', count: predictionListening.length, unit: 'tests', tone: 'lilac', icon: ListeningIcon, href: '#/prediction/listening' },
   { id: 'pr', title: 'Reading Prediction', text: 'December–January predicted full tests.', time: '60 min', count: predictionReading.length, unit: 'tests', tone: 'rose', icon: SparkleIcon, href: '#/prediction/reading' },
-  { id: 'focus', title: 'Focus Reading', text: 'One passage, read slowly with every answer explained.', time: '20 min', count: focusReading.length, unit: 'passages', tone: 'peach', icon: ReadingIcon, href: '#/focus-reading' },
-  { id: 'rm', title: 'Reading Marathon', text: 'A passage a day with its Uzbek translation.', time: '20 min', count: 20, unit: 'days', tone: 'mint', icon: ReadingMarathonIcon, href: '#/reading-marathon' },
   { id: 'vocab', title: 'Vocabulary', text: 'Flashcards with Uzbek translations.', time: '10 min', count: '2,952', unit: 'cards', tone: 'sky', icon: VocabularyIcon, href: '#/vocabulary' },
 ];
 

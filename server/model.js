@@ -140,8 +140,11 @@ const LESSON_COLUMNS = `l.id, l.student_id, l.lesson_date::text AS lesson_date, 
   l.correct, l.total, l.duration_minutes, l.notes, l.source, l.item, s.full_name AS student_name, s.group_name,
   s.avatar_v`;
 
+// Rows may still hold the keys of sections that are no longer on the site.
+const withAccess = (s) => ({ ...s, access: cleanAccess(s.access) });
+
 export async function listStudents() {
-  return query(
+  const rows = await query(
     `SELECT ${STUDENT_COLUMNS},
        COUNT(l.id)::int AS lesson_count,
        COALESCE(SUM(l.duration_minutes), 0)::int AS total_minutes,
@@ -150,6 +153,7 @@ export async function listStudents() {
      GROUP BY s.id
      ORDER BY lower(s.full_name)`,
   );
+  return rows.map(withAccess);
 }
 
 export async function getStudent(studentId) {
@@ -195,7 +199,7 @@ export async function getStudent(studentId) {
   const [attempts, vocab] = await Promise.all([attemptsFor(studentId), vocabFor(studentId)]);
   return {
     vocab,
-    student,
+    student: withAccess(student),
     stats,
     attempts,
     marathon: marathonDays,

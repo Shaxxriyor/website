@@ -14,7 +14,7 @@ const hrefOf = (s) => s.href;
 
 const MENUS = [
   { id: 'listening', label: 'Listening', explore: '#/listening-practice', items: ['wave', 'lpred'] },
-  { id: 'reading', label: 'Reading', explore: '#/reading-practice', items: ['rpas', 'rfoc', 'rpred', 'rmar'] },
+  { id: 'reading', label: 'Reading', explore: '#/reading-practice', items: ['rpas', 'rpred'] },
   { id: 'writing', label: 'Writing', explore: '#/prediction/writing', items: ['wpred'] },
   { id: 'mock', label: 'Mock', href: '#/mock' },
   { id: 'vocab', label: 'Vocabulary', href: '#/vocabulary' },
@@ -424,7 +424,7 @@ function Home({ done, access = { open: true } }) {
         else askToSignIn(next.title, 'practice');
       };
   const ref = useReveal('home');
-  const grid = ['wave', 'lpred', 'rfoc', 'rpred', 'mock', 'vocab'].map(sec);
+  const grid = ['lpred', 'rpred', 'mock', 'vocab'].map(sec);
   return (
     <div ref={ref}>
       <Tile
@@ -442,7 +442,7 @@ function Home({ done, access = { open: true } }) {
         title="Reading Passages"
         lead={`${sec('rpas').count} passages. Every question type.`}
         primary={{ label: 'Start reading', href: sec('rpas').href }}
-        secondary={{ label: 'Focus Reading', href: sec('rfoc').href }}
+        secondary={{ label: 'Reading Prediction', href: sec('rpred').href }}
       >
         <PassageShot />
       </Tile>
@@ -659,7 +659,7 @@ function Listening({ results, done }) {
 export function SiteFooter() {
   const cols = [
     { h: 'Listening', ids: ['wave', 'lpred'] },
-    { h: 'Reading', ids: ['rpas', 'rfoc', 'rpred', 'rmar'] },
+    { h: 'Reading', ids: ['rpas', 'rpred'] },
     { h: 'Writing and more', ids: ['wpred', 'mock', 'vocab'] },
   ];
   return (

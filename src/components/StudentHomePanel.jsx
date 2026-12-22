@@ -4,7 +4,6 @@ import { CATEGORIES, categoryOf, hours, levelName, relativeDay, result } from '.
 import { CameraIcon, CheckIcon, LockIcon, LogoMark, LogoutIcon } from './Icons.jsx';
 import { Avatar } from './Avatar.jsx';
 import { ActivityChart } from './ActivityChart.jsx';
-import { MarathonGrid } from './MarathonGrid.jsx';
 import { PracticeSummary } from './PracticeSummary.jsx';
 import { AttemptsList } from './AttemptsList.jsx';
 import { VocabSummary } from './VocabSummary.jsx';
@@ -14,7 +13,7 @@ import { SECTIONS } from '../lib/access.js';
  * Right panel on the home page. Signed out: create a free account (every section closed
  * but one trial item each until the teacher opens it), sign in with email + password or
  * the code from the teacher, or the teacher signs in as admin.
- * Signed in: the student's own progress, saved automatically from the marathon pages.
+ * Signed in: the student's own progress, saved automatically from the test pages.
  */
 export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, onChanged, notify, wanted = null }) {
   if (me === undefined) {
@@ -22,7 +21,7 @@ export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, o
   }
   if (!me) return <SignInPanel onSignedIn={onSignedIn} onAdminSignedIn={onAdminSignedIn} initialWanted={wanted} />;
 
-  const { student: s, stats, marathon, practice, recent, activity, attempts, vocab } = me;
+  const { student: s, stats, practice, recent, activity, attempts, vocab } = me;
   return (
     <aside className="panel glass" aria-label="Your progress">
       <div className="panel__top panel__top--admin">
@@ -46,7 +45,7 @@ export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, o
 
       <div className="friends card-white friends--static">
         <span>
-          <strong>{stats.marathon_days}</strong> marathon days
+          <strong>{practice.length}</strong> {practice.length === 1 ? 'test' : 'tests'} done
         </span>
         <span>
           <strong>{hours(stats.total_minutes)}</strong> studied
@@ -55,8 +54,6 @@ export function StudentHomePanel({ me, onSignedIn, onAdminSignedIn, onSignOut, o
 
       <ActivityChart data={activity} series={CATEGORIES} title="My activity" />
 
-      <MarathonGrid skill="reading" label="Reading Marathon" tone="lilac" results={marathon} compact />
-      <MarathonGrid skill="listening" label="Listening Marathon" tone="rose" results={marathon} compact />
       <PracticeSummary skill="reading" results={practice} compact />
       {practice.some((r) => r.skill === 'listening') && <PracticeSummary skill="listening" results={practice} compact />}
       {vocab?.length > 0 && <VocabSummary vocab={vocab} compact />}
@@ -270,10 +267,10 @@ function SignInPanel({ onSignedIn, onAdminSignedIn, initialWanted = null }) {
 
         <ul className="student-signin__points">
           <li>
-            <CheckIcon size={14} /> Free trial: Day 1 of both marathons, one Reading and one Listening test, Unit 1 of Vocabulary
+            <CheckIcon size={14} /> Free trial: one Reading and one Listening test, Unit 1 of Vocabulary
           </li>
           <li>
-            <CheckIcon size={14} /> Your teacher opens marathons, practice tests, Vocabulary and mocks for you
+            <CheckIcon size={14} /> Your teacher opens practice tests, predictions, Vocabulary and mocks for you
           </li>
           <li>
             <CheckIcon size={14} /> Scores and time saved automatically

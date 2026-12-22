@@ -1,12 +1,11 @@
 import { CourseCard } from './CourseCard.jsx';
-import { ArrowRight, EditIcon, ListeningIcon, MicIcon, ReadingIcon, ReadingMarathonIcon, TrophyIcon } from './Icons.jsx';
+import { ArrowRight, EditIcon, ListeningIcon, MicIcon, ReadingIcon, TrophyIcon } from './Icons.jsx';
 import { CountUp, useReveal } from '../lib/motion.jsx';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { predictionWriting } from '../data/predictionWriting.js';
 import { readingPractice } from '../data/readingPractice.js';
 import { listeningPractice } from '../data/listeningPractice.js';
-import { readingMarathon } from '../data/mock.js';
 
 // The December–January predictions, one card per IELTS skill. Speaking has no questions
 // yet, so its card has no `tab` and shows "Coming soon".
@@ -69,7 +68,7 @@ export function PredictionCards({ onOpen }) {
 
 const WAVE = Array.from({ length: 28 }, (_, i) => 0.3 + Math.abs(Math.sin(i * 0.55)) * 0.55 + ((i * 37) % 11) / 60);
 
-/** Home, last row: Rating, Listening (with a moving wave), Reading passages and the two marathons. */
+/** Home, last row: Rating, Listening (with a moving wave) and Reading passages. */
 export function MoreCards() {
   const ref = useReveal();
   return (
@@ -131,16 +130,6 @@ export function MoreCards() {
           </span>
         </span>
       </a>
-
-      <div className="course-card tone-mint more-card more-card--duo">
-        <span className="course-card__title">Marathon</span>
-        <span className="muted-sm">{readingMarathon.days.length} days of Reading in CDI format</span>
-        <span className="more-card__links">
-          <a href="#/reading-marathon" aria-label="Reading Marathon">
-            <ReadingMarathonIcon size={16} /> Reading <ArrowRight size={14} />
-          </a>
-        </span>
-      </div>
     </section>
   );
 }

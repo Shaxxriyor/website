@@ -32,8 +32,6 @@ const ADMIN_ROUTES = ['students', 'practice', 'mock-results'];
 const NAV_OF = {
   'listening-practice': 'listening',
   'reading-practice': 'reading',
-  'focus-reading': 'reading',
-  'reading-marathon': 'reading',
   mock: 'mock',
   vocabulary: 'vocab',
   rating: 'rating',
@@ -85,7 +83,7 @@ export default function App() {
     [],
   );
 
-  // Refresh when the student comes back from a marathon tab, so new progress shows.
+  // Refresh when the student comes back from a test tab, so new progress shows.
   useEffect(() => {
     loadMe();
     const onVisible = () => document.visibilityState === 'visible' && loadMe();
@@ -202,7 +200,7 @@ export default function App() {
     );
     panel = null;
   } else if (!isAdminRoute) {
-    main = <HomeView tab={route.name} sub={route.sub} results={me?.marathon} practice={me?.practice} signedIn={Boolean(me)} checking={me === undefined} me={me} admin={admin} onChanged={loadMe} />;
+    main = <HomeView tab={route.name} sub={route.sub} practice={me?.practice} signedIn={Boolean(me)} checking={me === undefined} me={me} admin={admin} onChanged={loadMe} />;
     // The home page is only what fits one screen: no account panel beside it.
     const home = !categories.some((c) => c.id === route.name && c.id !== 'all');
     panel = home ? null : studentPanel;

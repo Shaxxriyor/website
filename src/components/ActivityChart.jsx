@@ -16,7 +16,9 @@ const showLabel = (d, i, n) => i === 0 || i === n - 1 || d.today || (i + 1) % 5 
  * Stacked bars, one per day of the current month (data from the server's
  * monthlyActivity). The headline is the selected day; the pill the month's total.
  */
-export function ActivityChart({ data, series, badge, title = 'Activity' }) {
+export function ActivityChart({ data, series: all, badge, title = 'Activity' }) {
+  // The marathons are off the site: they show only in months that have old marathon records.
+  const series = all.filter((s) => s.kind !== 'marathon' || data.some((d) => d[s.key] > 0));
   const todayIndex = () => Math.max(0, data.findIndex((d) => d.today));
   const [selected, setSelected] = useState(todayIndex);
   const [hovered, setHovered] = useState(null);

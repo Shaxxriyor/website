@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { api } from '../../lib/api.js';
-import { MARATHON_DAYS, marathonTitle, marathonTotal, todayISO } from '../../lib/format.js';
+import { todayISO } from '../../lib/format.js';
 import { CheckIcon, SearchIcon } from '../Icons.jsx';
 import { Avatar } from '../Avatar.jsx';
 import { Field, Segmented, Sheet, Skeleton, useLoad } from './ui.jsx';
@@ -8,7 +8,7 @@ import { Field, Segmented, Sheet, Skeleton, useLoad } from './ui.jsx';
 const DURATIONS = [20, 30, 45, 60, 90];
 const durationLabel = (d) => (d < 60 ? `${d} min` : `${d / 60}h`.replace('.5h', 'h 30m'));
 
-/** Record a marathon day or an exercise for one student or a whole group. */
+/** Record a practice test or exercise for one student or a whole group. */
 export function PracticeForm({ presetStudentId, onClose, onSaved }) {
   const { data, loading } = useLoad(() => api.students(), []);
   const students = useMemo(() => data?.students ?? [], [data]);
@@ -17,9 +17,7 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
   const [selected, setSelected] = useState(() => new Set(presetStudentId ? [presetStudentId] : []));
   const [search, setSearch] = useState('');
   const [form, setForm] = useState({
-    kind: 'marathon',
     skill: 'reading',
-    day: '',
     topic: '',
     correct: '',
     total: '',
@@ -31,9 +29,7 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const isMarathon = form.kind === 'marathon';
   const many = selected.size > 1;
-  const fixedTotal = isMarathon ? marathonTotal(form.skill, Number(form.day) || 1) : null;
 
   const set = (key) => (e) => {
     const value = e?.target ? e.target.value : e;
@@ -71,8 +67,7 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
   async function submit() {
     const local = {};
     if (!selected.size) local.student_ids = 'Choose at least one student';
-    if (isMarathon && !form.day) local.day = 'Choose a day';
-    if (!isMarathon && !form.topic.trim()) local.topic = 'Name the passage or exercise';
+    if (!form.topic.trim()) local.topic = 'Name the passage or exercise';
     if (Object.keys(local).length) {
       setErrors(local);
       return;
@@ -83,12 +78,11 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
       const withScore = !many && form.correct !== '';
       const { created } = await api.createLessons({
         student_ids: [...selected],
-        kind: form.kind,
+        kind: 'exercise',
         skill: form.skill,
-        day: isMarathon ? Number(form.day) : null,
-        topic: isMarathon ? marathonTitle(form.skill, Number(form.day)) ?? '' : form.topic,
+        topic: form.topic,
         correct: withScore ? Number(form.correct) : null,
-        total: withScore ? (fixedTotal ?? (form.total === '' ? null : Number(form.total))) : null,
+        total: withScore ? form.total === '' ? null : Number(form.total) : null,
         lesson_date: form.lesson_date,
         duration_minutes: Number(form.duration_minutes),
         notes: form.notes,
@@ -104,7 +98,7 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
   return (
     <Sheet
       title="Record practice"
-      subtitle="A marathon day or a practice passage — for one student or a whole group."
+      subtitle="A practice test or exercise — for one student or a whole group."
       size="lg"
       onClose={onClose}
       onSubmit={submit}
@@ -180,17 +174,6 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
         </Field>
 
         <div className="form-grid">
-          <Field label="Type" error={errors.kind}>
-            <Segmented
-              label="Type"
-              value={form.kind}
-              onChange={set('kind')}
-              options={[
-                { value: 'marathon', label: 'Marathon' },
-                { value: 'exercise', label: 'Practice' },
-              ]}
-            />
-          </Field>
           <Field label="Skill" error={errors.skill}>
             <Segmented
               label="Skill"
@@ -203,33 +186,16 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
             />
           </Field>
 
-          {isMarathon ? (
-            <Field label={`${form.skill === 'reading' ? 'Reading' : 'Listening'} Marathon day`} error={errors.day} wide htmlFor="pf-day">
-              <select id="pf-day" className="input" value={form.day} onChange={set('day')}>
-                <option value="">Choose a day…</option>
-                {Array.from({ length: MARATHON_DAYS }, (_, i) => i + 1).map((d) => {
-                  const t = marathonTitle(form.skill, d);
-                  return (
-                    <option key={d} value={d}>
-                      Day {d}
-                      {t ? ` — ${t}` : ''}
-                    </option>
-                  );
-                })}
-              </select>
-            </Field>
-          ) : (
-            <Field label="Passage or exercise" error={errors.topic} wide htmlFor="pf-topic">
-              <input
-                id="pf-topic"
-                className="input"
-                value={form.topic}
-                onChange={set('topic')}
-                placeholder={form.skill === 'reading' ? 'e.g. Matching headings — Cambridge 18 Test 2' : 'e.g. Map labelling — Section 2'}
-                maxLength={200}
-              />
-            </Field>
-          )}
+          <Field label="Passage or exercise" error={errors.topic} wide htmlFor="pf-topic">
+            <input
+              id="pf-topic"
+              className="input"
+              value={form.topic}
+              onChange={set('topic')}
+              placeholder={form.skill === 'reading' ? 'e.g. Matching headings — Cambridge 18 Test 2' : 'e.g. Map labelling — Section 2'}
+              maxLength={200}
+            />
+          </Field>
 
           <Field
             label="Score (optional)"
@@ -243,7 +209,7 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
                 type="number"
                 inputMode="numeric"
                 min={0}
-                max={fixedTotal ?? 200}
+                max={200}
                 value={many ? '' : form.correct}
                 onChange={set('correct')}
                 placeholder="Correct"
@@ -251,22 +217,18 @@ export function PracticeForm({ presetStudentId, onClose, onSaved }) {
                 disabled={many}
               />
               <span className="score__of">out of</span>
-              {fixedTotal ? (
-                <span className="score__total">{fixedTotal}</span>
-              ) : (
-                <input
-                  className="input"
-                  type="number"
-                  inputMode="numeric"
-                  min={1}
-                  max={200}
-                  value={many ? '' : form.total}
-                  onChange={set('total')}
-                  placeholder="Total"
-                  aria-label="Total questions"
-                  disabled={many}
-                />
-              )}
+              <input
+                className="input"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={200}
+                value={many ? '' : form.total}
+                onChange={set('total')}
+                placeholder="Total"
+                aria-label="Total questions"
+                disabled={many}
+              />
             </div>
           </Field>
 

@@ -3,7 +3,7 @@ import { currentAdmin, currentStudent } from '../server/auth.js';
 import { cleanPath, isEngine, lockedPage, readContent } from '../server/content.js';
 import { isFreePath, isTrialPath, sectionOf } from '../src/lib/access.js';
 
-// Serves /marathon/*, /practice/*, /vocab/* and /mock/* (rewritten here by vercel.json).
+// Serves /practice/*, /vocab/* and /mock/* (rewritten here by vercel.json).
 export const GET = route(async (request) => {
   const path = cleanPath(searchParams(request).get('path'));
   if (!path) return json({ error: 'Not found.' }, 404);

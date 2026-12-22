@@ -9,7 +9,7 @@ export function CodeSheet({ name, code, onClose, onOpenProfile }) {
   const first = name.split(' ')[0];
   const pretty = formatCode(code);
   const site = window.location.origin;
-  const message = `Hi ${first}! Your READING_CDI code is ${pretty}.\nOpen ${site}, enter the code under “Save your progress”, and every marathon day you do will be saved automatically.`;
+  const message = `Hi ${first}! Your READING_CDI code is ${pretty}.\nOpen ${site}, enter the code under “Save your progress”, and every test you do will be saved automatically.`;
 
   async function copy(text, what) {
     try {

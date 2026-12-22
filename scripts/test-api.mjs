@@ -335,15 +335,17 @@ assert.equal(r.status, 404, 'ELS Reading is gone');
 r = await get('practice/reading/p1-a-brief-history-of-ballet.html');
 assert.equal(r.status, 401, 'visitors open nothing, not even the trial items');
 assert.match(await r.text(), /Create a free account/);
-r = await get('marathon/reading/day-01.html');
+r = await get('practice/reading/p2-coral-reefs.html');
 assert.equal(r.status, 401);
 r = await get('vocab/collocations/unit-05.json', studentCookie);
 assert.equal(r.status, 200, 'students added by the teacher get every section');
 assert.equal(r.headers.get('cache-control'), 'private, no-store');
 r = await get('practice/listening/test-30.html', cookie);
 assert.equal(r.status, 200, 'teacher too');
-r = await get('marathon/reading/day-20.html', studentCookie);
+r = await get('practice/reading/p2-coral-reefs.html', studentCookie);
 assert.equal(r.status, 200);
+r = await get('marathon/reading/day-01.html', studentCookie);
+assert.equal(r.status, 404, 'the marathons are gone');
 
 // sign-up on the site: every section closed, one trial item each, until the teacher opens it
 r = await asStudent('me', { method: 'POST', body: { action: 'signup', full_name: 'Aziz Karimov', phone: '+998 90 111 22 33', email: 'aziz@example.com', password: 'short' }, ip: '7.7.7.7' });
@@ -368,8 +370,6 @@ assert.deepEqual(r.data.student.access, [], 'a new account waits for approval');
 assert.equal(r.data.student.self_registered, true);
 const aziz = { id: r.data.student.id };
 for (const [path, status] of [
-  ['marathon/reading/day-01.html', 200],
-  ['marathon/reading/day-02.html', 403],
   ['practice/reading/p1-a-brief-history-of-ballet.html', 200],
   ['practice/reading/p2-coral-reefs.html', 403],
   ['practice/listening/test-1.html', 200],
@@ -386,8 +386,8 @@ for (const [path, status] of [
   r = await get(path, azizCookie);
   assert.equal(r.status, status, `trial: ${path}`);
 }
-r = await get('marathon/reading/day-02.html', azizCookie);
-assert.match(await r.text(), /Reading Marathon is not open for you yet/);
+r = await get('practice/reading/p2-coral-reefs.html', azizCookie);
+assert.match(await r.text(), /Reading Practice is not open for you yet/);
 // The teacher sees the new student waiting and opens only the mocks.
 r = await call('students');
 assert.deepEqual(r.data.students.find((x) => x.id === aziz.id).access, []);
@@ -395,19 +395,19 @@ r = await call('students', { method: 'POST', body: { action: 'access', id: aziz.
 assert.deepEqual(r.data.access, ['mock'], 'unknown sections dropped');
 r = await get('mock/full-mock-06-11-2026.html', azizCookie);
 assert.equal(r.status, 200, 'mock opened');
-r = await get('marathon/reading/day-02.html', azizCookie);
-assert.equal(r.status, 403, 'marathons still closed');
-// …then the Reading Marathon as well.
-r = await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'mock'] } });
-r = await get('marathon/reading/day-02.html', azizCookie);
-assert.equal(r.status, 200, 'Reading Marathon opened');
+r = await get('practice/reading/p2-coral-reefs.html', azizCookie);
+assert.equal(r.status, 403, 'Reading Practice still closed');
+// …then Reading Practice as well. Keys of removed sections are dropped.
+r = await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'reading-practice', 'mock'] } });
+r = await get('practice/reading/p2-coral-reefs.html', azizCookie);
+assert.equal(r.status, 200, 'Reading Practice opened');
 // Editing the student without touching access keeps it.
 r = await call('students', { query: `?id=${aziz.id}` });
 const azizRow = r.data.student;
 r = await call('students', { method: 'POST', body: { action: 'update', id: aziz.id, ...base, email: azizRow.email, phone: azizRow.phone, full_name: 'Aziz Karimov', level: 'B1' } });
 assert.equal(r.status, 200);
 r = await call('students', { query: `?id=${aziz.id}` });
-assert.deepEqual(r.data.student.access, ['reading-marathon', 'mock'], 'edit keeps access');
+assert.deepEqual(r.data.student.access, ['reading-practice', 'mock'], 'edit keeps access');
 // Email sign-in works for accounts made on the site.
 azizCookie = '';
 r = await azizCall('me', { action: 'email-login', email: 'aziz@example.com', password: 'wrong-pass' });
@@ -415,11 +415,11 @@ assert.equal(r.status, 401);
 r = await azizCall('me', { action: 'email-login', email: 'AZIZ@example.com', password: 'longenough1' });
 assert.equal(r.status, 200);
 // Open everything for the checks below.
-await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-marathon', 'reading-practice', 'listening-practice', 'vocabulary', 'mock'] } });
+await call('students', { method: 'POST', body: { action: 'access', id: aziz.id, access: ['reading-practice', 'listening-practice', 'vocabulary', 'mock'] } });
 // A student the teacher registers with some sections only.
-r = await call('students', { method: 'POST', body: { action: 'create', ...base, email: '', full_name: 'Marathon Only', access: ['reading-marathon', 'reading-practice'] } });
+r = await call('students', { method: 'POST', body: { action: 'create', ...base, email: '', full_name: 'Reading Only', access: ['reading-practice'] } });
 r = await call('students', { query: `?id=${r.data.id}` });
-assert.deepEqual(r.data.student.access, ['reading-marathon', 'reading-practice']);
+assert.deepEqual(r.data.student.access, ['reading-practice']);
 const selfSignedIn = azizCookie;
 
 // Listening Practice: test 1 free, the engine is public, the rest need practice access
@@ -483,7 +483,7 @@ assert.equal(r.status, 422);
 r = await asStudent('me');
 assert.deepEqual(r.data.vocab.map((v) => [v.book, v.unit, v.known]), [['essential-words-5', 2, [0, 3, 7]]]);
 
-for (const bad of ['../package.json', 'marathon/../../.env', '/etc/passwd', 'marathon/reading/day-01.js', 'src/App.jsx']) {
+for (const bad of ['../package.json', 'practice/../../.env', '/etc/passwd', 'practice/reading/day-01.js', 'src/App.jsx']) {
   r = await get(bad, studentCookie);
   assert.equal(r.status, 404, `blocked: ${bad}`);
 }

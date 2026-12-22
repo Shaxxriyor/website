@@ -4,7 +4,6 @@ import { sectionLabel } from '../../lib/access.js';
 import { AccessPicker } from './AccessPicker.jsx';
 import { navigate } from '../../lib/router.js';
 import { formatCode, formatDate, hours, levelName, relativeDay, timeAgo } from '../../lib/format.js';
-import { MarathonGrid } from '../MarathonGrid.jsx';
 import { PracticeSummary } from '../PracticeSummary.jsx';
 import { AttemptsList } from '../AttemptsList.jsx';
 import { VocabSummary } from '../VocabSummary.jsx';
@@ -51,7 +50,7 @@ export function StudentProfile({ id, version, onChanged, notify, onLoaded }) {
     );
   }
 
-  const { student: s, stats, marathon, practice, lessons, attempts, vocab } = data;
+  const { student: s, stats, practice, lessons, attempts, vocab } = data;
   const shown = showAll ? lessons : lessons.slice(0, RECENT);
 
   return (
@@ -110,8 +109,7 @@ export function StudentProfile({ id, version, onChanged, notify, onLoaded }) {
         </div>
       </section>
 
-      <div className="stat-grid">
-        <Stat tone="lilac" label="Marathon days done" value={stats.marathon_days} />
+      <div className="stat-grid stat-grid--3">
         <Stat tone="mint" label="Practice done" value={stats.exercise_count} />
         <Stat tone="rose" label="Study hours" value={hours(stats.total_minutes)} />
         <Stat
@@ -126,9 +124,9 @@ export function StudentProfile({ id, version, onChanged, notify, onLoaded }) {
 
       {s.notes && <p className="profile-notes card-white">{s.notes}</p>}
 
-      <section aria-labelledby="marathon-title">
+      <section aria-labelledby="progress-title">
         <div className="section-head">
-          <h2 id="marathon-title" className="label">Progress</h2>
+          <h2 id="progress-title" className="label">Progress</h2>
           <span className="link-sm">
             {s.last_active_at
               ? `On the site ${timeAgo(s.last_active_at)}`
@@ -136,12 +134,10 @@ export function StudentProfile({ id, version, onChanged, notify, onLoaded }) {
           </span>
         </div>
         <div className="marathon-progress">
-          <MarathonGrid skill="reading" label="Reading Marathon" tone="lilac" results={marathon} />
-          <MarathonGrid skill="listening" label="Listening Marathon" tone="rose" results={marathon} />
           <PracticeSummary skill="reading" results={practice} attempts={attempts} />
           <PracticeSummary skill="listening" results={practice} attempts={attempts} />
           <VocabSummary vocab={vocab} />
-          <AttemptsList groups={attempts} title="Attempts — marathons & real exam passages" />
+          <AttemptsList groups={attempts} title="Attempts" />
         </div>
       </section>
 
@@ -162,7 +158,7 @@ export function StudentProfile({ id, version, onChanged, notify, onLoaded }) {
             title="Nothing recorded yet"
             action={
               <button className="btn btn--dark" onClick={() => setRecording(true)}>
-                <PlusIcon size={16} /> Record a marathon day or exercise
+                <PlusIcon size={16} /> Record a practice test or exercise
               </button>
             }
           />
@@ -263,7 +259,7 @@ function SectionAccess({ student, notify, onChanged }) {
         <span className="label">{waiting ? 'Waiting for your approval' : 'Open for this student'}</span>
         <p className="muted-sm">
           {waiting
-            ? `${student.full_name} signed up on the site. Everything is closed: they can only try Day 1 of each marathon, one Reading and one Listening test and Unit 1 of Vocabulary. Open the sections they paid for.`
+            ? `${student.full_name} signed up on the site. Everything is closed: they can only try one Reading and one Listening test and Unit 1 of Vocabulary. Open the sections they paid for.`
             : 'Tap a section to open or close it. A closed section still lets them try one item (mocks have no trial).'}
         </p>
       </div>
@@ -296,7 +292,7 @@ function AccessCard({ student, notify, onChanged }) {
           {student.status === 'active'
             ? student.has_password
               ? 'This student signs in with their email and password. If they forget the password, send them this code — it signs them in too.'
-              : 'Give this to the student. They enter it once on the home page, then every marathon day and practice passage they open is saved here automatically.'
+              : 'Give this to the student. They enter it once on the home page, then every test they open is saved here automatically.'
             : 'Inactive students can’t sign in. Set them to Active to let them use their code.'}
         </p>
       </div>

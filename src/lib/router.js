@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 
 // Hash routes (#/students/12) need no server rewrites on any host.
+const MOVED = {
+  'wave-listening': 'listening-practice',
+  'listening-marathon': 'listening-practice',
+  'reading-marathon': 'reading-practice',
+  'focus-reading': 'reading-practice',
+};
+
 function parse() {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   // `sub` keeps the second part as text (#/prediction/reading); `id` is it as a number.
-  // Old addresses (the WAVE page, the Listening Marathon) open the Listening page.
-  const name = parts[0] === 'wave-listening' || parts[0] === 'listening-marathon' ? 'listening-practice' : parts[0] || 'home';
+  // Addresses of removed pages open the page that took their place.
+  const name = MOVED[parts[0]] ?? (parts[0] || 'home');
   return { name, id: parts[1] ? Number(parts[1]) : null, sub: parts[1] || null };
 }
 

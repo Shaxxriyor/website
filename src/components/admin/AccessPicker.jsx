@@ -2,7 +2,6 @@ import { SECTIONS, SECTION_KEYS } from '../../lib/access.js';
 import { CheckIcon, LockIcon } from '../Icons.jsx';
 
 const TONES = {
-  'reading-marathon': 'mint',
   'reading-practice': 'rose',
   'listening-practice': 'lilac',
   vocabulary: 'sky',

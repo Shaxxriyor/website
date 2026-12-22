@@ -57,7 +57,7 @@ export function OverviewPanel({ version, onSignOut }) {
             </a>
           </div>
           {data.recent.length === 0 ? (
-            <p className="muted-sm panel__note">Marathon days and exercises you record will appear here.</p>
+            <p className="muted-sm panel__note">Practice you record will appear here.</p>
           ) : (
             <ul className="mini-lessons">
               {data.recent.map((l) => (
@@ -109,7 +109,7 @@ export function StudentPanel({ data, onSignOut }) {
 
       <div className="friends card-white friends--static">
         <span>
-          <strong>{stats.marathon_days}</strong> marathon days
+          <strong>{stats.exercise_count}</strong> practice done
         </span>
         <span>
           <strong>{hours(stats.total_minutes)}</strong> studied

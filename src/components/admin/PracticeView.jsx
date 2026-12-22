@@ -6,7 +6,8 @@ import { EmptyState, ErrorNote, Skeleton, useLoad } from './ui.jsx';
 import { PracticeForm } from './PracticeForm.jsx';
 import { PracticeRows } from './PracticeRows.jsx';
 
-const FILTERS = [{ key: '', label: 'All' }, ...CATEGORIES];
+// Old marathon records are listed under All.
+const FILTERS = [{ key: '', label: 'All' }, ...CATEGORIES.filter((c) => c.kind !== 'marathon')];
 
 export function PracticeView({ version, onChanged, notify }) {
   const [filter, setFilter] = useState('');
@@ -29,7 +30,7 @@ export function PracticeView({ version, onChanged, notify }) {
       <header className="page-head">
         <div>
           <h1 className="hero-title hero-title--page">Practice</h1>
-          <p className="muted-sm">Marathon days and exercises your students complete, newest first.</p>
+          <p className="muted-sm">Tests and exercises your students complete, newest first.</p>
         </div>
         <button className="btn btn--dark" onClick={() => setRecording(true)}>
           <PlusIcon size={16} /> Record practice
@@ -80,7 +81,7 @@ export function PracticeView({ version, onChanged, notify }) {
             )
           }
         >
-          {!q && !filter && 'Record a marathon day or an exercise for one student or a whole group.'}
+          {!q && !filter && 'Record a test or an exercise for one student or a whole group.'}
         </EmptyState>
       ) : (
         <PracticeRows

@@ -1,7 +1,7 @@
-/* READING_CDI progress tracker for the marathon, Reading and Listening Practice pages.
+/* READING_CDI progress tracker for the Reading and Listening Practice and Prediction pages.
    Signed-in students only: counts time while the page is visible and the
    student is active (or audio is playing), and saves the score as soon as the
-   page shows one. Loaded by a <script> tag at the end of each marathon page. */
+   page shows one. Loaded by a <script> tag at the end of each test page. */
 (function () {
   'use strict';
   // Marathon day pages and Reading Practice passages.
@@ -22,7 +22,7 @@
   var base = new URL('../../', location.href).href;
 
   // ---- "back to the site" button, for everyone ----
-  var backTab = predicted ? 'prediction/' + skill : lm ? 'listening-practice' : item ? 'reading-practice' : skill === 'reading' ? 'reading-marathon' : 'listening-marathon';
+  var backTab = predicted ? 'prediction/' + skill : lm ? 'listening-practice' : 'reading-practice';
   function addBackButton() {
     if (document.getElementById('rcdi-back')) return;
     var a = document.createElement('a');
@@ -105,11 +105,10 @@
     // Printing is blocked, so hide the pages' own print buttons.
     'button[onclick*="print("]{display:none!important}' +
     'img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}' +
-    // No logo watermark behind the text (the marathon pages draw one on the page background).
+    // No logo watermark behind the text (some pages draw one on the page background).
     'body,#stage-article{background-image:none!important}' +
     // Reading Practice and the full listening tests (the recording, then 2 minutes to check) keep
-    // their timer; the marathon has no time limit (scripts/remove-timers.mjs stops those
-    // countdowns), so its clocks are hidden.
+    // their timer; clocks of any other page are hidden.
     (pm || rp || lm ? '' : '#hdr-clock,#h-time{display:none!important}') +
     (pm || rp ? '' : '#timer-reading{display:none!important}');
   if (skill === 'reading') {
@@ -296,7 +295,7 @@
       if (!data || !data.student) return;
       who = data.student;
       toast('Progress saving for ' + who.full_name.split(' ')[0]);
-      // The tests and marathon days ask for the candidate's name first: fill it in.
+      // The tests ask for the candidate's name first: fill it in.
       var nameField = document.getElementById('entry-name') || document.getElementById('e-name') || document.getElementById('start-name');
       if (nameField && !nameField.value) {
         nameField.value = who.full_name;

@@ -10,7 +10,7 @@
 // no passage text: the passages themselves stay behind the account.
 //
 // Run: node scripts/build-seo.mjs   (the "build" script runs it after vite build)
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readingPractice } from '../src/data/readingPractice.js';
@@ -31,24 +31,9 @@ const slugify = (s) =>
     .replace(/[’'`]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-const norm = (s) => slugify(s.replace(/\(version \d+\)/i, ''));
 
-// Reading Marathon days, read from src/data/mock.js (it imports JSX icons, so it can't be
-// imported here). Rows look like:   [6, "The History of the Pencil (version 2)", 1],
-async function marathonDays() {
-  const src = await readFile(join(ROOT, 'src/data/mock.js'), 'utf8');
-  const block = src.slice(src.indexOf('export const readingMarathon'));
-  return [...block.matchAll(/\[\s*(\d+),\s*"((?:[^"\\]|\\.)+)",\s*(\d)\s*\]/g)].map((m) => ({
-    day: Number(m[1]),
-    title: JSON.parse(`"${m[2]}"`),
-    passage: Number(m[3]),
-  }));
-}
-
-// One entry per passage title. A title in both the practice library and the marathon gets one
-// page that links to both.
-async function passages() {
-  const days = await marathonDays();
+// One entry per passage title.
+function passages() {
   const byKey = new Map();
   for (const p of readingPractice) {
     const key = slugify(p.title);
@@ -59,21 +44,7 @@ async function passages() {
       passage: p.passage,
       questions: p.questions,
       practiceUrl: `/practice/reading/${p.id}.html`,
-      marathon: null,
     });
-  }
-  for (const d of days) {
-    // Exact title first ("…Pencil (version 2)" is its own passage), then ignoring "(version N)".
-    const match =
-      byKey.get(slugify(d.title)) ?? [...byKey.values()].find((p) => norm(p.title) === norm(d.title));
-    const day = { day: d.day, url: `/marathon/reading/day-${String(d.day).padStart(2, '0')}.html` };
-    if (match && !match.marathon) {
-      match.marathon = day;
-      continue;
-    }
-    if (match) continue;
-    const key = slugify(d.title);
-    byKey.set(key, { slug: key, title: d.title, passage: d.passage, questions: 20, practiceUrl: null, marathon: day });
   }
   return [...byKey.values()].sort((a, b) => a.title.localeCompare(b.title, 'en'));
 }
@@ -145,7 +116,6 @@ const ORG = { '@type': 'Organization', name: 'READING_CDI', url: `${SITE}/`, sam
 
 function passagePage(p, all) {
   const path = `/passages/${p.slug}/`;
-  const where = [p.practiceUrl && 'Reading Practice', p.marathon && `Reading Marathon, Day ${p.marathon.day}`].filter(Boolean);
   const title = `${p.title} – IELTS Reading Passage ${p.passage} | READING_CDI`;
   const description = `Practise “${p.title}”, an IELTS Reading Passage ${p.passage} with ${p.questions} questions, on the real computer-delivered (CDI) test screen at READING_CDI. Join @READING_CDI on Telegram for daily IELTS practice.`;
   const related = all.filter((x) => x.passage === p.passage && x.slug !== p.slug);
@@ -176,7 +146,6 @@ function passagePage(p, all) {
       },
     ],
   };
-  const open = p.practiceUrl || p.marathon.url;
   return `${head({ title, description, path, jsonLd })}
 <body><div class="wrap">
 ${top(p.title)}
@@ -186,17 +155,15 @@ ${top(p.title)}
     <li>IELTS Reading · Passage ${p.passage}</li>
     <li>${p.questions} questions</li>
     <li>Computer-delivered (CDI) format</li>
-    ${p.marathon ? '<li>Uzbek translation in the marathon</li>' : ''}
   </ul>
-  <p class="lede">“${esc(p.title)}” is an IELTS Reading Passage ${p.passage} on READING_CDI, set on the same computer-delivered screen as the real test: timed, scored the moment you finish, with your result saved for your teacher. You'll find it in ${esc(where.join(' and '))}.</p>
+  <p class="lede">“${esc(p.title)}” is an IELTS Reading Passage ${p.passage} on READING_CDI, set on the same computer-delivered screen as the real test: timed, scored the moment you finish, with your result saved for your teacher. You'll find it in Reading Practice.</p>
   <div class="actions">
-    <a class="btn btn--lime" href="${open}">Open the passage →</a>
-    ${p.practiceUrl && p.marathon ? `<a class="btn btn--line" href="${p.marathon.url}">Marathon Day ${p.marathon.day} with Uzbek translation</a>` : ''}
+    <a class="btn btn--lime" href="${p.practiceUrl}">Open the passage →</a>
     <a class="btn btn--dark" href="${TELEGRAM}" rel="noopener">Telegram: @READING_CDI</a>
   </div>
   <section class="card">
     <h2>New here?</h2>
-    <p>Create a free account on READING_CDI to try one day or test of every section for free. Your teacher then opens the full library: ${readingPractice.length} Reading passages, ${listeningPractice.length} Listening tests and two 20-day marathons.</p>
+    <p>Create a free account on READING_CDI to try one test of every section for free. Your teacher then opens the full library: ${readingPractice.length} Reading passages and ${listeningPractice.length} Listening tests.</p>
     <a class="btn btn--lime" href="/">Go to READING_CDI</a>
   </section>
   ${
@@ -242,7 +209,7 @@ ${foot}
 `;
 }
 
-const all = await passages();
+const all = passages();
 for (const p of all) {
   const dir = join(DIST, 'passages', p.slug);
   await mkdir(dir, { recursive: true });

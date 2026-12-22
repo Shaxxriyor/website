@@ -16,7 +16,6 @@ const STATUS_TABS = [
 ];
 
 const SHORT = {
-  'reading-marathon': 'R. Marathon',
   'reading-practice': 'R. Practice',
   'listening-practice': 'Listening Practice',
   vocabulary: 'Vocab',
@@ -131,7 +130,7 @@ export function StudentsView({ version, onChanged, notify }) {
             </button>
           }
         >
-          Register a student and they’ll show up here with their marathon progress and study hours.
+          Register a student and they’ll show up here with their results and study hours.
         </EmptyState>
       ) : visible.length === 0 ? (
         <EmptyState icon={SearchIcon} title="No matches">
@@ -280,7 +279,7 @@ function DeleteAllSheet({ count, onClose, onDone }) {
       }
     >
       <p className="sheet__message">
-        This removes every student and everything they did: marathon days, practice scores, attempts,
+        This removes every student and everything they did: practice scores, attempts,
         profile photos and vocabulary progress. Their codes stop working. This can’t be undone.
       </p>
       <label className="field">

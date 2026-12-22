@@ -1,12 +1,11 @@
-// Adds the progress tracker to every marathon and practice page (safe to run again).
-// Run after adding new days: npm run add-tracker
+// Adds the progress tracker to every practice and prediction page (safe to run again).
+// Run after adding new tests: npm run add-tracker
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const TAG = '<script src="../../track.js" defer></script>';
 let changed = 0;
 const DIRS = [
-  join('content', 'marathon', 'reading'),
   join('content', 'practice', 'reading'),
   join('content', 'practice', 'listening'),
   join('content', 'prediction', 'listening'),

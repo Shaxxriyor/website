@@ -5,11 +5,19 @@
       "includeFiles": "content/**"
     }
   },
-  "rewrites": [
+  "redirects": [
+    {
+      "source": "/marathon/listening/:path*",
+      "destination": "/#/listening-practice",
+      "permanent": false
+    },
     {
       "source": "/marathon/:path*",
-      "destination": "/api/content?path=marathon/:path*"
-    },
+      "destination": "/#/reading-practice",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     {
       "source": "/practice/:path*",
       "destination": "/api/content?path=practice/:path*"

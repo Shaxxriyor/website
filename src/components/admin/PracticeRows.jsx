@@ -44,7 +44,7 @@ export function PracticeRows({ lessons, showStudent = false, onDeleted }) {
                     <span className="lesson-row__title">
                       {practiceTitle(l) || <span className="muted-sm">Untitled</span>}
                       {l.source === 'auto' && (
-                        <span className="auto-tag" title="Recorded automatically when the student used the marathon page">
+                        <span className="auto-tag" title="Recorded automatically when the student used the test page">
                           Auto
                         </span>
                       )}

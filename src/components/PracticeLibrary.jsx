@@ -8,6 +8,14 @@ import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx
 import { askToSignIn, isFreeNow, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
 
+// Names of tests that aren't open for this account are blurred. The page gets made-up letters of
+// the same length, so the real name can't be read by selecting the text or removing the blur.
+const FILLER = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor'.replace(/ /g, '');
+const scramble = (text = '') => {
+  let n = text.length;
+  return text.replace(/[\p{L}\p{N}]/gu, () => FILLER[n++ % FILLER.length]);
+};
+
 const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
 const count = (list, n) => list.filter((p) => p.group === n).length;
 // Reading: the WAVE folders first, then single passages grouped by passage number.
@@ -79,7 +87,7 @@ const LIBRARIES = {
 };
 
 /** Reading or Listening Practice: every test, with the signed-in student's best score. */
-export function PracticeLibrary({ skill = 'reading', results = [], attempts = [], signedIn = false, unlocked = signedIn }) {
+export function PracticeLibrary({ skill = 'reading', results = [], attempts = [], signedIn = false, unlocked = signedIn, checking = false }) {
   const lib = LIBRARIES[skill];
   const all = lib.items;
   const Icon = lib.icon;
@@ -100,11 +108,18 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
   const done = all.filter((p) => best.has(p.id)).length;
   const pct = Math.round((done / all.length) * 100);
 
+  // `checking`: the session isn't known yet, so names stay blurred instead of flashing by.
+  // The free trial test and tests the student has already done keep their names.
+  const nameHidden = (p) => (!unlocked || checking) && !isTrialPractice(p.id) && !isFreeNow(p.id) && !best.has(p.id);
+  const someHidden = all.some(nameHidden);
+  const publicName = (p) => (nameHidden(p) ? (lib.unit === 'tests' ? `Test ${p.no}` : 'This passage') : p.title);
+
   const needle = q.trim().toLowerCase();
   const visible = all.filter(
     (p) =>
       (!passage || p.group === passage) &&
-      (!needle || p.title.toLowerCase().includes(needle) || (p.meta || '').toLowerCase().includes(needle) || (p.no != null && String(p.no) === needle)),
+      // A hidden name can't be found by searching for it either; test numbers still work.
+      (!needle || (!nameHidden(p) && `${p.title}\n${p.meta || ''}`.toLowerCase().includes(needle)) || (p.no != null && String(p.no) === needle)),
   );
 
   const renderList = (list) => (
@@ -114,18 +129,26 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
         const trial = !unlocked && signedIn && isTrialPractice(p.id);
         const free = isFreeNow(p.id); // open to everyone for now, no account needed
         const locked = !unlocked && !trial && !free;
+        const hidden = nameHidden(p);
         const Item = locked ? 'button' : 'a';
         return (
           <li key={p.id} className={lib.pdf && !locked && lib.pdf(p) ? 'plib__row--pdf' : undefined}>
             <Item
               className={`plib__item tone-${p.tone ?? tones[p.group]} ${r ? 'is-done' : ''} ${locked ? 'is-locked' : ''}`}
-              {...(locked ? { type: 'button', onClick: () => askForPractice(p.title) } : { href: href(p) })}
+              {...(locked ? { type: 'button', onClick: () => askForPractice(publicName(p)) } : { href: href(p) })}
             >
               <span className="plib__no">{p.badge}</span>
               <span className="plib__text">
-                <strong>{p.title}</strong>
+                {hidden ? (
+                  <strong>
+                    <span className="sr-only">{publicName(p)}, name hidden</span>
+                    <span className="plib__blur" aria-hidden="true">{scramble(p.title)}</span>
+                  </strong>
+                ) : (
+                  <strong>{p.title}</strong>
+                )}
                 <span className="muted-sm">
-                  {p.meta}
+                  {hidden && p.passages ? <span className="plib__blur" aria-hidden="true">{scramble(p.meta)}</span> : p.meta}
                   {p.questions ? ` · ${p.questions} questions` : ''}
                 </span>
               </span>
@@ -210,7 +233,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={lib.search}
+            placeholder={someHidden && lib.unit === 'tests' ? 'Find a test by number, e.g. 7' : lib.search}
             aria-label={`Search ${lib.unit}`}
           />
         </label>
@@ -237,6 +260,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
             <SearchIcon size={20} />
           </span>
           <h3 className="empty__title">No {lib.unit} match “{q}”</h3>
+          {someHidden && !checking && <p className="muted-sm">Names of locked {lib.unit} are hidden, so they can’t be searched.</p>}
         </div>
       ) : (
         lib.grouped ? (

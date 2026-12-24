@@ -3506,6 +3506,13 @@ button.course-card {
 .plib__item.is-locked:hover {
   opacity: 1;
 }
+/* The name of a locked test (made-up letters, see PracticeLibrary). A text shadow, not
+   filter: blur(), so hundreds of rows stay cheap to scroll. */
+.plib__blur {
+  color: transparent;
+  text-shadow: 0 0 9px color-mix(in srgb, var(--ink) 75%, transparent);
+  user-select: none;
+}
 button.day-card__link,
 button.plib__item {
   width: 100%;

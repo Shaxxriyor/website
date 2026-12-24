@@ -91,7 +91,7 @@ function WritingPrediction({ signedIn, unlocked }) {
 }
 
 /** December–January Prediction: the tests predicted for these months' exams, Listening, Reading and Writing. */
-export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, initial = 'listening', only = false }) {
+export function PredictionView({ results = [], attempts = [], signedIn = false, unlocked = false, checking = false, initial = 'listening', only = false }) {
   const [part, setPart] = useState(PARTS.some((p) => p.id === initial) ? initial : 'listening');
   return (
     <>
@@ -108,9 +108,9 @@ export function PredictionView({ results = [], attempts = [], signedIn = false, 
       {part === 'writing' ? (
         <WritingPrediction signedIn={signedIn} unlocked={unlocked} />
       ) : part === 'listening' ? (
-        <PracticeLibrary key="prediction-listening" skill="prediction-listening" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} />
+        <PracticeLibrary key="prediction-listening" skill="prediction-listening" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} checking={checking} />
       ) : (
-        <PracticeLibrary key="prediction-reading" skill="prediction-reading" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} />
+        <PracticeLibrary key="prediction-reading" skill="prediction-reading" results={results} attempts={attempts} signedIn={signedIn} unlocked={unlocked} checking={checking} />
       )}
     </>
   );

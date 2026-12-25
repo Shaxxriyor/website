@@ -51,6 +51,13 @@ export const waveReading = [
     "questions": 13
   },
   {
+    "id": "p1-glass",
+    "wave": 1,
+    "passage": 1,
+    "title": "Glass",
+    "questions": 13
+  },
+  {
     "id": "p1-mystery-drawing",
     "wave": 1,
     "passage": 1,

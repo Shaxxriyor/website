@@ -264,7 +264,7 @@ assert.equal(r.data.lessons[0].topic, 'Keeping the water away');
 r = await call('students');
 assert.ok(r.data.students.find((x) => x.id === kamola).last_active_at, 'last active is recorded');
 
-// rating: students see each other (names only), anonymous visitors don't
+// rating: students see each other (names only), anonymous visitors a short-name copy
 r = await asStudent('leaderboard');
 assert.equal(r.status, 200);
 const kRow = r.data.students.find((x) => x.full_name === 'Kamola Nazarova');
@@ -277,7 +277,14 @@ assert.equal(kRow.phone, undefined, 'no contact details in the rating');
 assert.equal(JSON.stringify(r.data).includes('@example.com'), false, 'no emails anywhere in the rating');
 assert.ok(r.data.students.every((x) => x.full_name !== 'Malika Rahimova'), 'deleted students are not listed');
 const anonRes = await api.leaderboard.GET(new Request('https://example.test/api/leaderboard'));
-assert.equal(anonRes.status, 401);
+assert.equal(anonRes.status, 200, 'the rating is open to everyone');
+{
+  const board = await anonRes.json();
+  assert.ok(board.public && board.me === null && board.students.length > 0);
+  const allowed = ['full_name', 'level', 'minutes', 'records', 'practice_done', 'average_band', 'badges'];
+  assert.ok(board.students.every((x) => Object.keys(x).every((k) => allowed.includes(k))), 'no ids, photos or history for visitors');
+  assert.ok(board.students.every((x) => /^\S+( \p{Lu}\.)?$/u.test(x.full_name)), 'first name and initial only');
+}
 r = await call('leaderboard', { query: '?period=week' });
 assert.equal(r.status, 200, 'teacher can see the rating');
 assert.equal(r.data.period, 'week');
@@ -518,7 +525,7 @@ for (const bad of ['../package.json', 'practice/../../.env', '/etc/passwd', 'pra
   const pub = await anon.json();
   assert.equal(pub.public, true);
   assert.ok(Number.isInteger(pub.students_today), 'visitors get the count of students today');
-  assert.ok(pub.feed.length > 0 && pub.feed.every((e) => e.student_id === undefined && e.avatar_v === undefined), 'no ids or photos');
+  assert.ok(pub.feed.length > 0 && pub.feed.every((e) => e.student_id === undefined && e.avatar_v === undefined && e.topic === undefined && e.item === undefined), 'no ids, photos or test names');
   assert.ok(pub.feed.every((e) => /^\S+( \p{Lu}\.)?$/u.test(e.full_name)), 'first name and initial only');
   const pubRaw = JSON.stringify(pub);
   assert.ok(!pubRaw.includes('@example.com') && !pubRaw.includes('+998') && !pubRaw.includes('access_code'), 'no private data for visitors');

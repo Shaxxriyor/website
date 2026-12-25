@@ -5461,7 +5461,7 @@ a.rating__row:hover .rating__chev {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.feed__name:hover {
+a.feed__name:hover {
   text-decoration: underline;
 }
 .feed__what {

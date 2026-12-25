@@ -38,7 +38,7 @@ export function describe(e) {
   return { what, result, tone: cat.tone, color: cat.color };
 }
 
-/** Live activity: every student's actions, newest first, for everyone signed in. */
+/** Live activity: every student's actions, newest first. Visitors get the latest 20, with short names. */
 export function ActivityFeed({ me }) {
   const [items, setItems] = useState(null);
   const [error, setError] = useState(null);
@@ -98,16 +98,20 @@ export function ActivityFeed({ me }) {
           <ul className="feed__list card-white">
             {d.items.map((e, i) => {
               const x = describe(e);
+              const isMe = e.student_id != null && e.student_id === me;
+              // Visitors' entries carry no student id: plain text, not a profile link.
+              const Who = e.student_id != null ? 'a' : 'span';
+              const page = e.student_id != null ? { href: `#/u/${e.student_id}` } : {};
               return (
-                <li key={`${e.type}-${e.at}-${e.student_id}-${i}`} className={`feed__item ${e.student_id === me ? 'is-me' : ''}`}>
-                  <a href={`#/u/${e.student_id}`} className="feed__who" aria-label={`Open ${e.full_name}'s page`}>
+                <li key={`${e.type}-${e.at}-${e.student_id}-${i}`} className={`feed__item ${isMe ? 'is-me' : ''}`}>
+                  <Who {...page} className="feed__who" aria-label={page.href ? `Open ${e.full_name}'s page` : undefined}>
                     <Avatar name={e.full_name} size={32} studentId={e.student_id} v={e.avatar_v} />
-                  </a>
+                  </Who>
                   <span className="feed__text">
-                    <a href={`#/u/${e.student_id}`} className="feed__name">
+                    <Who {...page} className="feed__name">
                       {e.full_name}
-                      {e.student_id === me && <span className="rating__you">You</span>}
-                    </a>
+                      {isMe && <span className="rating__you">You</span>}
+                    </Who>
                     <span className="feed__what">
                       <i className={`feed__dot tone-${x.tone}`} style={x.color ? { background: x.color } : undefined} />
                       {x.what}

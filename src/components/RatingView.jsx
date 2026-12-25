@@ -23,6 +23,9 @@ export function RatingView({ signedIn, version }) {
   const [view, setView] = useState(() => (location.hash.includes('activity') ? 'activity' : 'rating'));
   const { data, error, loading, reload } = useLoad(() => api.leaderboard(period), [period, signedIn, version]);
 
+  // Visitors see short names, without photos or pages to open.
+  const visitor = !signedIn;
+
   return (
     <>
       <header className="page-head">
@@ -30,8 +33,8 @@ export function RatingView({ signedIn, version }) {
           <h1 className="hero-title hero-title--page">Rating</h1>
           <p className="muted-sm">
             {view === 'activity'
-              ? 'Everything every student does, as it happens. Tap a name to see their page.'
-              : 'Who studied the most. Tap a student to see everything they did.'}
+              ? `Everything every student does, as it happens. ${visitor ? 'Sign in to see their pages.' : 'Tap a name to see their page.'}`
+              : `Who studied the most. ${visitor ? 'Sign in to see everything they did.' : 'Tap a student to see everything they did.'}`}
           </p>
         </div>
         <div className="rating__period">
@@ -40,12 +43,8 @@ export function RatingView({ signedIn, version }) {
         </div>
       </header>
 
-      {error?.status === 401 ? (
-        <EmptyState icon={TrophyIcon} title="Sign in to see the rating">
-          Sign in with the code from your teacher on the home page.
-        </EmptyState>
-      ) : view === 'activity' ? (
-        <ActivityFeed me={data?.me} />
+      {view === 'activity' ? (
+        <ActivityFeed key={signedIn ? 'member' : 'visitor'} me={data?.me} />
       ) : error ? (
         <ErrorNote error={error} onRetry={reload} />
       ) : loading && !data ? (
@@ -55,11 +54,12 @@ export function RatingView({ signedIn, version }) {
       ) : (
         <ol className="rating">
           {data.students.map((s, i) => {
-            const isMe = s.id === data.me;
+            const isMe = s.id != null && s.id === data.me;
+            const Row = s.id != null ? 'a' : 'div';
             const idle = s.records === 0;
             return (
-              <li key={s.id} className={`rating__item card-white ${isMe ? 'is-me' : ''} ${idle ? 'is-idle' : ''}`}>
-                <a className="rating__row" href={`#/u/${s.id}`} aria-label={`Open ${s.full_name}'s page`}>
+              <li key={s.id ?? `v${i}`} className={`rating__item card-white ${isMe ? 'is-me' : ''} ${idle ? 'is-idle' : ''}`}>
+                <Row className="rating__row" {...(s.id != null ? { href: `#/u/${s.id}`, 'aria-label': `Open ${s.full_name}'s page` } : {})}>
                   <span className={`rating__rank num ${!idle && i < 3 ? 'is-top' : ''}`}>{i + 1}</span>
                   <Avatar name={s.full_name} size={38} studentId={s.id} v={s.avatar_v} />
                   <span className="rating__who">
@@ -85,10 +85,12 @@ export function RatingView({ signedIn, version }) {
                       <small>avg band</small>
                     </span>
                   </span>
-                  <span className="rating__chev" aria-hidden="true">
-                    <ChevronRight size={16} />
-                  </span>
-                </a>
+                  {s.id != null && (
+                    <span className="rating__chev" aria-hidden="true">
+                      <ChevronRight size={16} />
+                    </span>
+                  )}
+                </Row>
 
                 {s.badges.length > 0 && (
                   <div className="rating__badges">

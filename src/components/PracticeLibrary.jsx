@@ -127,7 +127,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
     <ul className="plib">
       {list.map((p) => {
         const r = best.get(p.id);
-        const trial = !unlocked && signedIn && isTrialPractice(p.id);
+        const trial = !unlocked && isTrialPractice(p.id);
         const free = isFreeNow(p.id); // open to everyone for now, no account needed
         const locked = !unlocked && !trial && !free;
         const hidden = nameHidden(p);
@@ -283,7 +283,7 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
         )
       )}
       {!signedIn && (
-        <p className="muted-sm plib__hint">Create a free account to try one test. Your teacher then opens all {lib.unit} for you.</p>
+        <p className="muted-sm plib__hint">One of the {lib.unit} is free to try. Create a free account to save your score; your teacher then opens all {lib.unit} for you.</p>
       )}
     </section>
   );

@@ -13,13 +13,13 @@ const remembered = () => {
   }
 };
 
-/** Vocabulary: the books as flashcard decks, one deck per unit. Until the teacher opens it, a student may try Unit 1. */
+/** Vocabulary: the books as flashcard decks, one deck per unit. Unit 1 is open to everyone; the teacher opens the rest. */
 export function VocabularyView({ me = null, admin = null, signedIn = false, unlocked: sectionOpen = false, onChanged }) {
   const [bookId, setBookId] = useState(() => vocabularyBooks.find((b) => b.id === remembered())?.id ?? vocabularyBooks[0].id);
   const [open, setOpen] = useState(null);
   const book = vocabularyBooks.find((b) => b.id === bookId);
   const unlocked = sectionOpen || Boolean(admin);
-  const canTry = (n) => unlocked || (signedIn && n === TRIAL_UNIT);
+  const canTry = (n) => unlocked || n === TRIAL_UNIT;
 
   // Known cards per unit, from the student's saved progress.
   const progress = useMemo(() => {

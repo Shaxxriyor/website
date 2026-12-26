@@ -334,13 +334,31 @@ assert.deepEqual(r.data.attempts.find((g) => g.key === 'listening-5').tries.map(
 r = await call('students', { query: `?id=${kamola}` });
 assert.ok(r.data.attempts.some((g) => g.key === 'p2-coral-reefs' && g.tries.length === 1), 'teacher sees attempts; older scores backfilled');
 
-// course materials: visitors open nothing; students open the sections the teacher opened
+// course materials: visitors open one free item of each section; students open the sections the teacher opened
 const get = (path, cookieHeader) =>
   api.content.GET(new Request(`https://example.test/api/content?path=${encodeURIComponent(path)}`, { headers: cookieHeader ? { cookie: cookieHeader } : {} }));
 r = await get('els/day-01-1.webp');
 assert.equal(r.status, 404, 'ELS Reading is gone');
+for (const [path, status] of [
+  ['practice/reading/p1-a-brome-lives-on.html', 200],
+  ['practice/reading/p1-a-brief-history-of-ballet.html', 401],
+  ['practice/listening/test-1.html', 200],
+  ['practice/listening/test-2.html', 401],
+  ['vocab/essential-words-5/unit-01.json', 200],
+  ['vocab/collocations/unit-01.json', 200],
+  ['vocab/collocations/unit-02.json', 401],
+  ['prediction/listening/pred-l-1-accommodation-request.html', 200],
+  ['prediction/listening/pred-l-2-amateur-dramatic-society.html', 401],
+  ['prediction/reading/pred-r-dj-1.html', 200],
+  ['prediction/reading/pred-r-dj-1.pdf', 200],
+  ['prediction/reading/pred-r-dj-2.html', 401],
+  ['prediction/reading/pred-r-dj-2.pdf', 401],
+  ['mock/full-mock-06-11-2026.html', 401],
+]) {
+  r = await get(path);
+  assert.equal(r.status, status, `visitor: ${path}`);
+}
 r = await get('practice/reading/p1-a-brief-history-of-ballet.html');
-assert.equal(r.status, 401, 'visitors open nothing, not even the trial items');
 assert.match(await r.text(), /Create a free account/);
 r = await get('practice/reading/p2-coral-reefs.html');
 assert.equal(r.status, 401);
@@ -377,7 +395,7 @@ assert.deepEqual(r.data.student.access, [], 'a new account waits for approval');
 assert.equal(r.data.student.self_registered, true);
 const aziz = { id: r.data.student.id };
 for (const [path, status] of [
-  ['practice/reading/p1-a-brief-history-of-ballet.html', 200],
+  ['practice/reading/p1-a-brome-lives-on.html', 200],
   ['practice/reading/p2-coral-reefs.html', 403],
   ['practice/listening/test-1.html', 200],
   ['practice/listening/test-2.html', 403],

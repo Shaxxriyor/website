@@ -9,12 +9,12 @@ export const GET = route(async (request) => {
   if (!path) return json({ error: 'Not found.' }, 404);
 
   const engine = isEngine(path);
-  const open = engine || isFreePath(path) || Boolean(currentAdmin(request));
+  const open = engine || isTrialPath(path) || isFreePath(path) || Boolean(currentAdmin(request));
   if (!open) {
-    // Visitors: nothing (they are asked to create an account). Students: the sections the
-    // teacher opened for them, plus the one trial item of every other section.
+    // One item of every section is open to everyone (above). The rest: visitors are asked to
+    // create an account, students open the sections the teacher opened for them.
     const student = await currentStudent(request);
-    const reason = !student ? 'signin' : student.access.includes(sectionOf(path)) || isTrialPath(path) ? null : 'access';
+    const reason = !student ? 'signin' : student.access.includes(sectionOf(path)) ? null : 'access';
     if (reason) {
       return path.endsWith('.html')
         ? new Response(lockedPage(path, reason), { status: reason === 'signin' ? 401 : 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } })

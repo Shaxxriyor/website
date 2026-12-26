@@ -415,7 +415,7 @@ export function SiteHome({ practice, access = { open: true } }) {
 
 function Home({ done, access = { open: true } }) {
   const next = nextListening(done);
-  const canOpen = access.open || (access.signedIn && isTrialPractice(next.id));
+  const canOpen = access.open || isTrialPractice(next.id);
   const onStart = canOpen
     ? undefined
     : (e) => {

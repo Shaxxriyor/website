@@ -170,7 +170,7 @@ export default function App() {
         <p className="profile-page__sub">
           {me
             ? 'Your scores, study time and the sections your teacher has opened for you.'
-            : 'Create a free account to try one day or test of every section, or sign in to see your progress.'}
+            : 'Create a free account to save your scores, or sign in to see your progress.'}
         </p>
         {!me && admin ? <OverviewPanel version={version} onSignOut={signOut} /> : studentPanel}
       </section>

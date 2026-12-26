@@ -163,7 +163,7 @@ ${top(p.title)}
   </div>
   <section class="card">
     <h2>New here?</h2>
-    <p>Create a free account on READING_CDI to try one test of every section for free. Your teacher then opens the full library: ${readingPractice.length} Reading passages and ${listeningPractice.length} Listening tests.</p>
+    <p>One test of every section is free on READING_CDI. Create a free account and your teacher opens the full library: ${readingPractice.length} Reading passages and ${listeningPractice.length} Listening tests.</p>
     <a class="btn btn--lime" href="/">Go to READING_CDI</a>
   </section>
   ${

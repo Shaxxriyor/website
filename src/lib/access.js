@@ -1,13 +1,11 @@
-import { readingPractice } from '../data/readingPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 
 // Who may open what. Shared by the server (api/content) and the UI.
 //
-// Every section is opened per student by the teacher (students.access). A student
-// who signed up on the site starts with none of them and may try one item of each
-// section (one passage, one test, Unit 1) until the teacher opens it. Mock tests have no
-// trial. Visitors without an account open nothing: they are asked to sign up.
+// Every section is opened per student by the teacher (students.access). One item of each
+// section (one passage, one test, Unit 1) is open to everyone, visitors without an account
+// included; the rest waits for the teacher. Mock tests and Writing Prediction have no free item.
 
 export const SECTIONS = [
   { key: 'reading-practice', label: 'Reading Practice', trial: 'one passage' },
@@ -32,8 +30,9 @@ export function sectionOf(path) {
   return null;
 }
 
-// The one item of each section a signed-up student may try before it is opened.
-export const TRIAL_PRACTICE_ID = readingPractice.find((p) => p.passage === 1)?.id;
+// The one free item of each section. Reading: the first passage of WAVE 1, the top of the list
+// (a fixed id, so adding passages never changes which one is free).
+export const TRIAL_PRACTICE_ID = 'p1-a-brome-lives-on';
 export const TRIAL_LISTENING_ID = 'test-1';
 export const TRIAL_UNIT = 1;
 export const TRIAL_PREDICTION_ID = predictionListening[0]?.id;
@@ -46,6 +45,7 @@ const TRIAL = new Set([
   'vocab/collocations/unit-01.json',
   `prediction/listening/${TRIAL_PREDICTION_ID}.html`,
   `prediction/reading/${TRIAL_PREDICTION_READING_ID}.html`,
+  `prediction/reading/${TRIAL_PREDICTION_READING_ID}.pdf`,
 ]);
 
 // Passages anyone may open without an account until a set moment (Tashkent time, UTC+5).

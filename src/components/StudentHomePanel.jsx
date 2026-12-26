@@ -180,11 +180,11 @@ function SignInPanel({ onSignedIn, onAdminSignedIn, initialWanted = null }) {
         <h2 className="profile__name">{m.title}</h2>
         {wanted && (
           <p key={pulse} className="signin-locked">
-            <LockIcon size={14} /> <b>{wanted.what}</b> — create a free account (or sign in) to try one day or test of every section.
+            <LockIcon size={14} /> <b>{wanted.what}</b> — create a free account (or sign in). Your teacher then opens it for you.
           </p>
         )}
         {mode === 'signup' && (
-          <p className="muted-sm">Try one day or test of every section for free. Your teacher then opens the full course for you.</p>
+          <p className="muted-sm">Save your scores and study time. Your teacher then opens the full course for you.</p>
         )}
         {mode === 'login' && <p className="muted-sm">Sign in with the email and password of your account.</p>}
         {mode === 'code' && <p className="muted-sm">Enter the code from your teacher. Your scores and study time are then saved automatically.</p>}
@@ -267,7 +267,7 @@ function SignInPanel({ onSignedIn, onAdminSignedIn, initialWanted = null }) {
 
         <ul className="student-signin__points">
           <li>
-            <CheckIcon size={14} /> Free trial: one Reading and one Listening test, Unit 1 of Vocabulary
+            <CheckIcon size={14} /> Free for everyone: one test of each Reading and Listening section, Unit 1 of Vocabulary
           </li>
           <li>
             <CheckIcon size={14} /> Your teacher opens practice tests, predictions, Vocabulary and mocks for you

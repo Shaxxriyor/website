@@ -71,11 +71,11 @@ export function HomeView({ onChanged, tab: routeTab, sub = null, practice = [], 
       {/* Keyed by tab, so switching tabs plays the slide-in animation. */}
       <div className="tab-pane" key={page}>
         {tab === 'reading-practice' ? (
-          <PracticeLibrary key="reading" skill="reading" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-practice')} checking={checking} />
+          <PracticeLibrary key="reading" skill="reading" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('reading-practice')} />
         ) : tab === 'vocabulary' ? (
           <VocabularyView me={me} admin={admin} signedIn={signedIn} unlocked={has('vocabulary')} onChanged={onChanged} />
         ) : tab === 'listening-practice' ? (
-          <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} checking={checking} />
+          <PracticeLibrary key="listening" skill="listening" results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('listening-practice')} />
         ) : tab === 'prediction' ? (
           <PredictionView key={sub} initial={sub} only={Boolean(skillTabs)} results={practice} attempts={me?.attempts} signedIn={signedIn} unlocked={has('prediction')} checking={checking} />
         ) : tab === 'mock' ? (

@@ -8,7 +8,7 @@ import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx
 import { askToSignIn, isFreeNow, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
 
-// Names of tests that aren't open for this account are blurred. The page gets made-up letters of
+// Names of Prediction tests that aren't open for this account are blurred (Practice names always show). The page gets made-up letters of
 // the same length, so the real name can't be read by selecting the text or removing the blur.
 const FILLER = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor'.replace(/ /g, '');
 const scramble = (text = '') => {
@@ -108,9 +108,10 @@ export function PracticeLibrary({ skill = 'reading', results = [], attempts = []
   const done = all.filter((p) => best.has(p.id)).length;
   const pct = Math.round((done / all.length) * 100);
 
-  // `checking`: the session isn't known yet, so names stay blurred instead of flashing by.
+  // Only Prediction hides names. `checking`: the session isn't known yet, so names stay blurred instead of flashing by.
   // The free trial test and tests the student has already done keep their names.
-  const nameHidden = (p) => (!unlocked || checking) && !isTrialPractice(p.id) && !isFreeNow(p.id) && !best.has(p.id);
+  const hidesNames = skill.startsWith('prediction');
+  const nameHidden = (p) => hidesNames && (!unlocked || checking) && !isTrialPractice(p.id) && !isFreeNow(p.id) && !best.has(p.id);
   const someHidden = all.some(nameHidden);
   const publicName = (p) => (nameHidden(p) ? (lib.unit === 'tests' ? `Test ${p.no}` : 'This passage') : p.title);
 

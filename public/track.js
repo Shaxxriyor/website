@@ -122,7 +122,7 @@
     // Listening tests: header clear of the back button, plus the phone layout and helpers.
     guard.textContent += '#hdr-left{padding-left:46px}';
     var phone = document.createElement('script');
-    phone.src = base + 'listening-phone.js?v=7';
+    phone.src = base + 'listening-phone.js?v=8';
     (document.head || document.documentElement).appendChild(phone);
   }
   (document.head || document.documentElement).appendChild(guard);

@@ -1,6 +1,7 @@
 // Import December–January Prediction Listening tests (full tests, 4 parts, 40 questions) from a
 // folder of "New Listening Test N.html" files. The titles come from the folder's
-// "Test raqamlari.txt" ("New Listening Test N  —  Title  —  audio: …").
+// "Test raqamlari.txt" ("New Listening Test N  —  Title  —  audio: …"); without that file a test
+// keeps the title it already has on the site, so its id and the saved scores stay the same.
 // Like Listening Practice, the exam engine every page carries is moved to
 // content/prediction/listening/_shared/ once and linked from each page.
 // Writes content/prediction/listening/pred-l-N-<title>.html and src/data/predictionListening.js.
@@ -8,6 +9,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { predictionListening } from '../src/data/predictionListening.js';
 
 const dir = process.argv[2];
 if (!dir || !existsSync(dir)) {
@@ -29,7 +31,7 @@ const slug = (s) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
 
-const titles = new Map();
+const titles = new Map(predictionListening.map((t) => [t.no, t.title]));
 const list = join(dir, 'Test raqamlari.txt');
 if (existsSync(list)) {
   for (const line of readFileSync(list, 'utf8').split(/\r?\n/)) {

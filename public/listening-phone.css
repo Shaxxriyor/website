@@ -1,6 +1,13 @@
 /* READING_CDI · phone layout for the full Listening Practice tests.
    Loaded by track.js on practice/listening/test-N.html. The test pages are built
    for a laptop screen; these rules only apply on narrow screens. */
+/* The fold-away button of the transcript is for phones only (switched on below). */
+.rcdi-tp-toggle { display: none; }
+/* Laptops: the centred Pause button would cover the clock next to it. */
+@media (min-width: 1000px) and (max-width: 1290px) {
+  #pause-btn { left: 650px !important; }
+}
+
 @media (max-width: 600px) {
   /* Header: the back button takes the logo's place; keep the timer, menu and notes. */
   #hdr .ielts-wordmark,

@@ -8,7 +8,7 @@
   'use strict';
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = new URL('listening-phone.css?v=8', document.currentScript ? document.currentScript.src : location.href).href;
+  css.href = new URL('listening-phone.css?v=9', document.currentScript ? document.currentScript.src : location.href).href;
   (document.head || document.documentElement).appendChild(css);
 
   var body = function () { return document.body; };
@@ -86,9 +86,30 @@
     btn.onclick = function () { body().classList.toggle('rcdi-tp-min'); };
     panel.appendChild(btn);
   }
+  // The transcript ends above the question bar (and the bar under it): measure them, because
+  // their height differs between tests and screen sizes.
+  function footHeight() {
+    var h = 0;
+    ['bnav', 'ins-bar'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) h += el.getBoundingClientRect().height;
+    });
+    if (h) document.documentElement.style.setProperty('--rcdi-foot', Math.ceil(h) + 'px');
+  }
+  function watchFoot() {
+    footHeight();
+    addEventListener('resize', footHeight);
+    if (!window.ResizeObserver) return;
+    var ro = new ResizeObserver(footHeight);
+    ['bnav', 'ins-bar'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) ro.observe(el);
+    });
+  }
   // The test rebuilds the panel when review opens, so put the button back whenever it goes.
   function watch() {
     addToggle();
+    watchFoot();
     new MutationObserver(addToggle).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);

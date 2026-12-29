@@ -7,6 +7,34 @@
 @media (min-width: 1000px) and (max-width: 1290px) {
   #pause-btn { left: 650px !important; }
 }
+/* Review on a laptop: the transcript stops above the question bar, so Part 4 stays visible.
+   --rcdi-foot is the height of the bars at the bottom, measured by listening-phone.js. */
+@media (min-width: 881px) {
+  body.review-mode.tp-active #transcript-panel {
+    top: 56px !important;
+    bottom: var(--rcdi-foot, 117px) !important;
+    height: auto !important;
+  }
+  /* Previous / next: beside the transcript, not on top of it. */
+  body.review-mode.tp-active #qnav-arrows {
+    right: 464px;
+  }
+}
+
+/* Narrow windows and tablets: the four parts don't fit beside "Results", so the question bar
+   scrolls sideways and the button stays in view. */
+@media (max-width: 1000px) {
+  body.review-mode #listening-nav {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  body.review-mode #sub-btn {
+    position: sticky !important;
+    right: 0;
+    flex: 0 0 auto;
+    z-index: 2;
+  }
+}
 
 @media (max-width: 600px) {
   /* Header: the back button takes the logo's place; keep the timer, menu and notes. */
@@ -182,7 +210,7 @@
     top: auto !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: 53px !important;
+    bottom: var(--rcdi-foot, 53px) !important;
     width: auto !important;
     height: 44vh !important;
     height: 44dvh !important;
@@ -227,6 +255,7 @@
   }
   body.review-mode.tp-active #listening-area {
     padding-top: 52px !important;
+    padding-right: 16px !important; /* no column kept free for the transcript here */
     padding-bottom: calc(44vh + 24px) !important;
   }
   body.review-mode.tp-active.rcdi-tp-min #listening-area {
@@ -237,10 +266,10 @@
     top: auto !important;
     left: auto !important;
     right: 10px !important;
-    bottom: calc(44vh + 62px) !important;
+    bottom: calc(44vh + var(--rcdi-foot, 53px) + 9px) !important;
   }
   body.review-mode.tp-active.rcdi-tp-min #qnav-arrows {
-    bottom: 110px !important;
+    bottom: calc(var(--rcdi-foot, 53px) + 57px) !important;
   }
 
   /* Audio player: a full-width bar under the header. */

@@ -52,7 +52,7 @@ const TRIAL = new Set([
 // After it they are locked like the rest of Reading Practice. The server checks its own clock.
 export const FREE_READING = {
   until: '2027-01-02T00:00:00+05:00',
-  ids: ['p2-heart-of-the-community'],
+  ids: [], // none at the moment
 };
 export const isFreeNow = (id, now = Date.now()) => FREE_READING.ids.includes(id) && now < Date.parse(FREE_READING.until);
 export const isFreePath = (path, now) => isFreeNow(path.match(/^practice\/reading\/([a-z0-9-]+)\.html$/)?.[1], now);

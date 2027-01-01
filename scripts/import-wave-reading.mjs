@@ -21,7 +21,15 @@ const slugify = (t) =>
   t.normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 
 // Page titles in sentence case; the library shows title case.
-const TITLES = { 'Art-based training for engineers': 'Art-Based Training for Engineers' };
+const TITLES = {
+  'Art-based training for engineers': 'Art-Based Training for Engineers',
+  'The history of theatre design in Britain': 'The History of Theatre Design in Britain',
+  'The origins of money': 'The Origins of Money',
+  'Coral reefs (version 2)': 'Coral Reefs (Version 2)',
+};
+
+// The same passage under a new name: it replaces the old page and keeps its id, so scores stay.
+const SAME_AS = { 'The origins of money': 'p3-the-controversy-about-the-origins-of-money' };
 
 // The template's start screen says "Questions 27–40" whatever the passage; give each its own range.
 const RANGE = { 1: '1&ndash;13', 2: '14&ndash;26', 3: '27&ndash;40' };
@@ -32,8 +40,8 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const pageTitle = html.match(/<title>(?:IELTS Academic Reading\s*[—–-]\s*|Passage \d:\s*)?([^<]+)<\/title>/)?.[1].trim();
   if (![1, 2, 3].includes(passage) || !pageTitle) throw new Error(`No passage number or title in ${file}`);
-  const id = `p${passage}-${slugify(pageTitle)}`;
-  const title = readingPractice.find((p) => p.id === id)?.title ?? TITLES[pageTitle] ?? pageTitle;
+  const id = SAME_AS[pageTitle] ?? `p${passage}-${slugify(pageTitle)}`;
+  const title = TITLES[pageTitle] ?? readingPractice.find((p) => p.id === id)?.title ?? pageTitle;
   const questions = (html.match(/"answer"\s*:/g) || []).length || null;
   writeFileSync(
     join('content', 'practice', 'reading', `${id}.html`),

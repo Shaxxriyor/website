@@ -408,13 +408,6 @@ export const waveReading = [
     "questions": 14
   },
   {
-    "id": "p3-the-controversy-about-the-origins-of-money",
-    "wave": 1,
-    "passage": 3,
-    "title": "The Controversy about the Origins of Money",
-    "questions": 14
-  },
-  {
     "id": "p3-the-fortunes-of-human-societies",
     "wave": 1,
     "passage": 3,
@@ -436,10 +429,45 @@ export const waveReading = [
     "questions": 14
   },
   {
+    "id": "p1-the-development-of-research-stations-in-antarctica",
+    "wave": 2,
+    "passage": 1,
+    "title": "The Development of Research Stations in Antarctica",
+    "questions": 13
+  },
+  {
+    "id": "p1-the-history-of-theatre-design-in-britain",
+    "wave": 2,
+    "passage": 1,
+    "title": "The History of Theatre Design in Britain",
+    "questions": 13
+  },
+  {
+    "id": "p2-coral-reefs-version-2",
+    "wave": 2,
+    "passage": 2,
+    "title": "Coral Reefs (Version 2)",
+    "questions": 13
+  },
+  {
     "id": "p2-heart-of-the-community",
     "wave": 2,
     "passage": 2,
     "title": "Heart of the Community",
     "questions": 13
+  },
+  {
+    "id": "p3-research-into-the-effects-of-different-teaching-styles",
+    "wave": 2,
+    "passage": 3,
+    "title": "Research into the Effects of Different Teaching Styles",
+    "questions": 14
+  },
+  {
+    "id": "p3-the-controversy-about-the-origins-of-money",
+    "wave": 2,
+    "passage": 3,
+    "title": "The Origins of Money",
+    "questions": 14
   }
 ];

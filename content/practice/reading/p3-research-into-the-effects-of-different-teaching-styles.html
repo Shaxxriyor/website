@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Passage 3: Research into the effects of different teaching styles</title>
-<link rel="stylesheet" href="_shared/629fc92345b7.css">
+<title>Passage 3: Research into the Effects of Different Teaching Styles</title>
+<link rel="stylesheet" href="_shared/2e89a54968ba.css">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
 <div class="stage active" id="stage-registration">
   <div class="rcx-card">
     <span class="rcx-wordmark">READING_CDI</span>
-    <h1>Passage 3: Research into the effects of different teaching styles</h1>
+    <h1>Research into the effects of different teaching styles</h1>
     <p class="rcx-lead">Academic Reading &middot; Passage 3 &middot; Questions 27&ndash;40 &middot; 20 minutes</p>
     <div class="rcx-field" id="start-field">
       <label for="start-name">Candidate full name</label>
@@ -66,8 +66,8 @@
       </div>
       <!-- styled exactly like .header__name: 600 16px Arial, #000, no eye button -->
       <div class="timer" id="timer-reading" title="Time remaining">
-        <span id="timer-text" class="timer-text">20 minutes left</span>
-      </div>
+        <span id="timer-text" class="timer-text">60 minutes left</span>
+      </div><button id="pause-btn" type="button" title="Stop / resume the clock" onclick="ExamApp.togglePause()"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.3" height="16" rx="1"/><rect x="13.7" y="4" width="4.3" height="16" rx="1"/></svg><span id="pause-lbl">Stop timer</span></button>
     </div>
     <!-- Icon order and metrics match the real player exactly: wifi (a div, not a
          button) 27.4 wide, bell-o 24, bars 20.58, pencil-square-o 24; every icon
@@ -84,8 +84,8 @@
 
   <div id="pbar">
     <div id="pbar-inner">
-      <span id="pbar-title">Part 3</span>
-      <span id="pbar-desc">Read the text and answer questions 27–40.</span>
+      <span id="pbar-title">Part 1</span>
+      <span id="pbar-desc">Read the text and answer questions 1–13.</span>
     </div>
   </div>
 
@@ -180,7 +180,7 @@
       </ol>
 
       <div class="ch-note">
-        <p>Sitting a passage under real conditions is much harder than most people think &mdash; and analysing it afterwards is what separates the high scorers. You just did the hard half. Now go and read your mistakes.</p>
+        <p>Sitting a full paper under real conditions is much harder than most people think &mdash; and analysing it afterwards is what separates the high scorers. You just did the hard half. Now go and read your mistakes.</p>
         <!-- ===== EDIT PER TEST · AUTHOR CREDIT (V3 - Universal Reading - BUILD.md) ===== -->
         <p class="ch-sign">Built from scratch by <strong>Islom Kenjayev</strong> &middot; IELTS 8.5 (L&nbsp;9.0 &middot; R&nbsp;9.0)</p>
       </div>
@@ -319,21 +319,19 @@
      page 1 is the Test Report Form, page 2 the Schedule of Answers. -->
 <div id="print-report"></div>
 
-<script src="_shared/bcff5f0a9185.js"></script>
+<script src="_shared/d3ceae16e9cd.js"></script>
 
 <!-- ══ PDFX ══ the one-click PDF exporter, shared verbatim by the Writing,
      Listening and Reading tests. Inlined, so it works from a memory stick
      with the network off. See the header comment inside for what it does and
      why it is not jsPDF + html2canvas. ══ -->
-<script src="_shared/d139e2e7eb05.js"></script>
+<script src="_shared/0affc5d553a8.js"></script>
 <script>
 'use strict';
 
 const ExamApp = (function() {
 
-const STORAGE_KEY = "cdi_reading_v3_full_reading_test_14";
-const SOLO_P = 3, SOLO_TOTAL = 14, SOLO_LABEL = "Passage 3: Research into the effects of different teaching styles";   // standalone passage build
-function soloBand(score, total){ total = total || SOLO_TOTAL; return total ? bandFor(Math.round(score / total * 40)) : 0; }   // trailing digits also set CERT_TEST_NO
+const STORAGE_KEY = "cdi_reading_v3_research_into_the_effects_of_different_teaching_styles";   // trailing digits also set CERT_TEST_NO
 
 // ====================================================================
 // DATA
@@ -351,99 +349,95 @@ function soloBand(score, total){ total = total || SOLO_TOTAL; return total ? ban
 // See 'V3 - Universal Reading - BUILD.md' §3 for the field reference for each type.
 // ====================================================================
 
+const QTOTAL = 14;
+const PONLY = 3;
 const SYNONYMS = {
- "3": [
-  {
-   "id": 27,
-   "q": "attentiveness",
-   "p": "the degree of attention being paid",
-   "uz": "diqqatlilik"
-  },
-  {
-   "id": 27,
-   "q": "learning",
-   "p": "the amount they ... appeared to have learnt",
-   "uz": "o&lsquo;rganish"
-  },
-  {
-   "id": 28,
-   "q": "measure",
-   "p": "assess",
-   "uz": "baholamoq"
-  },
-  {
-   "id": 29,
-   "q": "distrust",
-   "p": "scrutiny",
-   "uz": "ishonchsizlik / sinchiklab tekshirish"
-  },
-  {
-   "id": 30,
-   "q": "occur",
-   "p": "taking place",
-   "uz": "sodir bo&lsquo;ladi"
-  },
-  {
-   "id": 31,
-   "q": "focus on",
-   "p": "concentrated ... on",
-   "uz": "e&rsquo;tibor qaratish"
-  },
-  {
-   "id": 32,
-   "q": "aimed to improve",
-   "p": "made efforts towards increasing",
-   "uz": "yaxshilashga intildi"
-  },
-  {
-   "id": 33,
-   "q": "live observation",
-   "p": "observation of teachers at work",
-   "uz": "jonli kuzatuv"
-  },
-  {
-   "id": 34,
-   "q": "success in teaching",
-   "p": "teaching ability",
-   "uz": "o&lsquo;qitishdagi muvaffaqiyat"
-  },
-  {
-   "id": 35,
-   "q": "various types of teaching",
-   "p": "different teaching styles",
-   "uz": "turli o&lsquo;qitish uslublari"
-  },
-  {
-   "id": 36,
-   "q": "focused on",
-   "p": "analyze",
-   "uz": "e&rsquo;tibor qaratdi / tahlil qildi"
-  },
-  {
-   "id": 37,
-   "q": "success in teaching",
-   "p": "good teaching",
-   "uz": "yaxshi o&lsquo;qitish"
-  },
-  {
-   "id": 38,
-   "q": "political events",
-   "p": "totalitarian regimes",
-   "uz": "siyosiy voqealar"
-  },
-  {
-   "id": 39,
-   "q": "categorized",
-   "p": "dominative ... integrative acts",
-   "uz": "toifalarga ajratilgan"
-  },
-  {
-   "id": 40,
-   "q": "children's attention",
-   "p": "attentiveness",
-   "uz": "bolalar diqqati"
-  }
- ]
+  "3": [
+    {
+      "id": 27,
+      "q": "learning",
+      "p": "the amount they ... appeared to have learnt",
+      "uz": "o&lsquo;rganish"
+    },
+    {
+      "id": 28,
+      "q": "measure",
+      "p": "assess",
+      "uz": "baholamoq"
+    },
+    {
+      "id": 29,
+      "q": "distrust",
+      "p": "scrutiny",
+      "uz": "ishonchsizlik / sinchiklab tekshirish"
+    },
+    {
+      "id": 30,
+      "q": "occur",
+      "p": "taking place",
+      "uz": "sodir bo&lsquo;ladi"
+    },
+    {
+      "id": 31,
+      "q": "focus on",
+      "p": "concentrated ... on",
+      "uz": "e&rsquo;tibor qaratish"
+    },
+    {
+      "id": 32,
+      "q": "aimed to improve",
+      "p": "made efforts towards increasing",
+      "uz": "yaxshilashga intildi"
+    },
+    {
+      "id": 33,
+      "q": "live observation",
+      "p": "observation of teachers at work",
+      "uz": "jonli kuzatuv"
+    },
+    {
+      "id": 34,
+      "q": "success in teaching",
+      "p": "teaching ability",
+      "uz": "o&lsquo;qitishdagi muvaffaqiyat"
+    },
+    {
+      "id": 35,
+      "q": "various types of teaching",
+      "p": "different teaching styles",
+      "uz": "turli o&lsquo;qitish uslublari"
+    },
+    {
+      "id": 36,
+      "q": "focused on",
+      "p": "analyze",
+      "uz": "e&rsquo;tibor qaratdi / tahlil qildi"
+    },
+    {
+      "id": 37,
+      "q": "success in teaching",
+      "p": "good teaching",
+      "uz": "yaxshi o&lsquo;qitish"
+    },
+    {
+      "id": 38,
+      "q": "political events",
+      "p": "totalitarian regimes",
+      "uz": "siyosiy voqealar"
+    },
+    {
+      "id": 39,
+      "q": "categorized",
+      "p": "dominative ... integrative acts",
+      "uz": "toifalarga ajratilgan"
+    },
+    {
+      "id": 40,
+      "q": "children's attention",
+      "p": "attentiveness",
+      "uz": "bolalar diqqati"
+    }
+  ]
 };
 function synSectionHTML() {
   var keys = Object.keys(SYNONYMS).filter(function(k){ return (SYNONYMS[k]||[]).length; });
@@ -466,181 +460,181 @@ function synSectionHTML() {
 }
 
 const SECTIONS = {
- "3": [
-  {
-   "type": "wordbank",
-   "num": "",
-   "title": "Summary Completion",
-   "noteTitle": "Research into classroom interaction: 1920&ndash;1970",
-   "instruction": "Complete the summary using the list of words, <b>A&ndash;J<\/b>, below. Write the correct letter, <b>A&ndash;J<\/b>, in boxes 27&ndash;33 on your answer sheet.",
-   "bank": [
+  "3": [
     {
-     "id": "A",
-     "word": "authoritarianism"
+      "type": "wordbank",
+      "num": "",
+      "title": "Summary Completion",
+      "noteTitle": "Research into classroom interaction: 1920&ndash;1970",
+      "instruction": "Complete the summary using the list of words, <b>A&ndash;J</b>, below. Write the correct letter, <b>A&ndash;J</b>, in boxes 27&ndash;33 on your answer sheet.",
+      "bank": [
+        {
+          "id": "A",
+          "word": "authoritarianism"
+        },
+        {
+          "id": "B",
+          "word": "competence"
+        },
+        {
+          "id": "C",
+          "word": "emergence"
+        },
+        {
+          "id": "D",
+          "word": "learning"
+        },
+        {
+          "id": "E",
+          "word": "observation"
+        },
+        {
+          "id": "F",
+          "word": "personality"
+        },
+        {
+          "id": "G",
+          "word": "processes"
+        },
+        {
+          "id": "H",
+          "word": "reliability"
+        },
+        {
+          "id": "I",
+          "word": "training"
+        },
+        {
+          "id": "J",
+          "word": "verbal behavior"
+        }
+      ],
+      "prose": "<b>1920&ndash;1939</b> Research largely investigated the relationship between children&rsquo;s attentiveness and their {{27}}. In addition, attentiveness was used to measure the {{28}} of the teachers.<br><b>1939&ndash;49</b> Research was influenced by a growing distrust of {{29}}. The period saw the beginnings of systematic analysis of the {{30}} which occur in lecture classes and in small group discussions.<br><b>1949&ndash;60</b> Classroom transactions were analysed in more detail, often with a focus on the {{31}} of teachers. Researchers aimed to improve the {{32}} of their methods.<br><b>1960&ndash;70</b> The number of studies based on live {{33}} greatly increased.",
+      "items": [
+        {
+          "id": 27,
+          "answer": "D"
+        },
+        {
+          "id": 28,
+          "answer": "B"
+        },
+        {
+          "id": 29,
+          "answer": "A"
+        },
+        {
+          "id": 30,
+          "answer": "G"
+        },
+        {
+          "id": 31,
+          "answer": "J"
+        },
+        {
+          "id": 32,
+          "answer": "H"
+        },
+        {
+          "id": 33,
+          "answer": "E"
+        }
+      ]
     },
     {
-     "id": "B",
-     "word": "competence"
+      "type": "matching-features",
+      "num": "",
+      "title": "Matching Researchers",
+      "instruction": "Look at the following descriptions (Questions 34&ndash;37) and the list of researchers below. Match each description with the correct researcher(s), <b>A&ndash;G</b>. Write the correct letter, <b>A&ndash;G</b>, in boxes 34&ndash;37 on your answer sheet.",
+      "bankLabel": "List of Researchers",
+      "people": [
+        {
+          "l": "A",
+          "name": "Domas and Tiedeman"
+        },
+        {
+          "l": "B",
+          "name": "Rostker"
+        },
+        {
+          "l": "C",
+          "name": "Rolfe"
+        },
+        {
+          "l": "D",
+          "name": "Barr"
+        },
+        {
+          "l": "E",
+          "name": "Stevens"
+        },
+        {
+          "l": "F",
+          "name": "Morrison"
+        },
+        {
+          "l": "G",
+          "name": "Lewin, Lippitt and White"
+        }
+      ],
+      "items": [
+        {
+          "id": 34,
+          "answer": "B",
+          "label": "claimed that the most important contribution to success in teaching is made by intelligence"
+        },
+        {
+          "id": 35,
+          "answer": "G",
+          "label": "set up an experiment to discover how pupils responded to various types of teaching"
+        },
+        {
+          "id": 36,
+          "answer": "E",
+          "label": "focused on the questions which teachers asked in the classroom"
+        },
+        {
+          "id": 37,
+          "answer": "C",
+          "label": "discovered a connection between success in teaching and the personality of the teacher"
+        }
+      ]
     },
     {
-     "id": "C",
-     "word": "emergence"
-    },
-    {
-     "id": "D",
-     "word": "learning"
-    },
-    {
-     "id": "E",
-     "word": "observation"
-    },
-    {
-     "id": "F",
-     "word": "personality"
-    },
-    {
-     "id": "G",
-     "word": "processes"
-    },
-    {
-     "id": "H",
-     "word": "reliability"
-    },
-    {
-     "id": "I",
-     "word": "training"
-    },
-    {
-     "id": "J",
-     "word": "verbal behavior"
+      "type": "matching-info",
+      "num": "",
+      "title": "Matching Information",
+      "instruction": "Reading Passage 3 has nine paragraphs, <b>A&ndash;I</b>. Which paragraph contains the following information? Write the correct letter, <b>A&ndash;I</b>, in boxes 38&ndash;40 on your answer sheet.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "items": [
+        {
+          "id": 38,
+          "answer": "E",
+          "label": "the influence of political events on research"
+        },
+        {
+          "id": 39,
+          "answer": "F",
+          "label": "an example of how children&rsquo;s behavior was categorized for research purposes"
+        },
+        {
+          "id": 40,
+          "answer": "D",
+          "label": "a reason for research into children&rsquo;s attention"
+        }
+      ]
     }
-   ],
-   "prose": "<b>1920&ndash;1939<\/b> Research largely investigated the relationship between children&rsquo;s attentiveness and their {{27}}. In addition, attentiveness was used to measure the {{28}} of the teachers.<br><b>1939&ndash;49<\/b> Research was influenced by a growing distrust of {{29}}. The period saw the beginnings of systematic analysis of the {{30}} which occur in lecture classes and in small group discussions.<br><b>1949&ndash;60<\/b> Classroom transactions were analysed in more detail, often with a focus on the {{31}} of teachers. Researchers aimed to improve the {{32}} of their methods.<br><b>1960&ndash;70<\/b> The number of studies based on live {{33}} greatly increased.",
-   "items": [
-    {
-     "id": 27,
-     "answer": "D"
-    },
-    {
-     "id": 28,
-     "answer": "B"
-    },
-    {
-     "id": 29,
-     "answer": "A"
-    },
-    {
-     "id": 30,
-     "answer": "G"
-    },
-    {
-     "id": 31,
-     "answer": "J"
-    },
-    {
-     "id": 32,
-     "answer": "H"
-    },
-    {
-     "id": 33,
-     "answer": "E"
-    }
-   ]
-  },
-  {
-   "type": "matching-features",
-   "num": "",
-   "title": "Matching Researchers",
-   "instruction": "Look at the following descriptions (Questions 34&ndash;37) and the list of researchers below. Match each description with the correct researcher(s), <b>A&ndash;G<\/b>. Write the correct letter, <b>A&ndash;G<\/b>, in boxes 34&ndash;37 on your answer sheet.",
-   "bankLabel": "List of Researchers",
-   "people": [
-    {
-     "l": "A",
-     "name": "Domas and Tiedeman"
-    },
-    {
-     "l": "B",
-     "name": "Rostker"
-    },
-    {
-     "l": "C",
-     "name": "Rolfe"
-    },
-    {
-     "l": "D",
-     "name": "Barr"
-    },
-    {
-     "l": "E",
-     "name": "Stevens"
-    },
-    {
-     "l": "F",
-     "name": "Morrison"
-    },
-    {
-     "l": "G",
-     "name": "Lewin, Lippitt and White"
-    }
-   ],
-   "items": [
-    {
-     "id": 34,
-     "answer": "B",
-     "label": "claimed that the most important contribution to success in teaching is made by intelligence"
-    },
-    {
-     "id": 35,
-     "answer": "G",
-     "label": "set up an experiment to discover how pupils responded to various types of teaching"
-    },
-    {
-     "id": 36,
-     "answer": "E",
-     "label": "focused on the questions which teachers asked in the classroom"
-    },
-    {
-     "id": 37,
-     "answer": "C",
-     "label": "discovered a connection between success in teaching and the personality of the teacher"
-    }
-   ]
-  },
-  {
-   "type": "matching-info",
-   "num": "",
-   "title": "Matching Information",
-   "instruction": "Reading Passage 3 has nine paragraphs, <b>A&ndash;I<\/b>. Which paragraph contains the following information? Write the correct letter, <b>A&ndash;I<\/b>, in boxes 38&ndash;40 on your answer sheet.",
-   "options": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "I"
-   ],
-   "items": [
-    {
-     "id": 38,
-     "answer": "E",
-     "label": "the influence of political events on research"
-    },
-    {
-     "id": 39,
-     "answer": "F",
-     "label": "an example of how children&rsquo;s behavior was categorized for research purposes"
-    },
-    {
-     "id": 40,
-     "answer": "D",
-     "label": "a reason for research into children&rsquo;s attention"
-    }
-   ]
-  }
- ]
+  ]
 };
 
 // ── DERIVED INDEXES (auto-built from SECTIONS — do not edit) ──────────
@@ -674,236 +668,221 @@ function rebuildTestIndex(){
 rebuildTestIndex();
 
 const PASSAGES = {
- "3": {
-  "title": "Research into the effects of different teaching styles",
-  "content": "<div><p><strong class=\"para-letter\">A<\/strong> Prior to 1960, most inquiries into pupils' learning skills explored the relationship between factors such as children's social background, personality or measured intelligence and their achievement in various school subjects. Studies of teachers were largely a quest for criteria of effectiveness, and numerous investigations sought links between personality or attitude and 'success' at teaching. By 1950, Domas and Tiedeman were able to survey 672 such studies of teacher effectiveness. Yet there was widespread disappointment with such research, partly because so little of value seemed to emerge. First of all, there was little agreement about what constituted 'good' teaching or who the good teachers were. Secondly, there were numerous conflicting and contradictory findings. No sooner had one investigator found a relationship which appeared to be significant, than another discovered the opposite effect.<\/p><p><strong class=\"para-letter\">B<\/strong> For example, in 1945, two American researchers, Rostker and Rolfe, both using standardized testing techniques and broad samples of teachers, reached exactly opposite conclusions. Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability, and that there is no significant relationship between personality and teaching ability. Rolfe, however, found no correlation between intelligence and teaching efficiency: he claimed that the teacher's personality was what produced good teaching. Another American writer, Barr (1961), summarized a massive amount of American research and underlined the chaos in the research literature on effectiveness: \"Some teachers were preferred by administrators, some were liked by the pupils, and some taught in classes where there were substantial pupil gains, and generally speaking these were not the same teachers.<\/p><p><strong class=\"para-letter\">C<\/strong> One of the earliest pieces of research dates from 1912, when Stevens made 100 random observations of lessons in a variety of subject areas, in order to analyze the number and nature of questions being asked by teachers. Stevens's overall total was 64% teacher talk and 36% pupil talk, figures which are remarkably similar to a number of findings half a century later.<\/p><p><strong class=\"para-letter\">D<\/strong> For many years in the first half of the 20th century, so-called 'formal' teaching was the norm. Teachers taught their classes as a whole group, gave out information, asked questions which predominantly required factual recall, and frequently set a common written task for the children to complete in a prescribed period of time. It was hardly surprising, therefore, that one focus of classroom interaction research in the decades following Stevens's inquiry was on the phenomenon of 'attentiveness'. A number of studies in the 1920s and 1930s, by Morrison and others, sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt. Such research was usually based on observing teachers at work, a technique which was also employed extensively by United States administrators in the 1920s and 1930s, in order to assess teachers' competence and allocate merit payments to so-called 'superior' teachers.<\/p><p><strong class=\"para-letter\">E<\/strong> As the 1930s came to an end, it was partly the emergence of totalitarian regimes in Europe which led to a shift in interest in the United States away from attentiveness, with its emphasis on the authority of the teacher, and towards a scrutiny of authoritarianism itself. A number of people began to feel that if dictatorship were to be avoided, children must learn in school how to handle democracy. Several investigators examined the processes taking place within small discussion groups, and tried to establish superiority for discussion groups over lecture classes, but with conflicting results. The movement towards what was becoming known as child-centred education was gathering momentum, and as interest in child development increased, investigators began to discover the usefulness of direct observation and the categorization of child behavior.<\/p><p><strong class=\"para-letter\">F<\/strong> This was when systematic observation of teacher-pupil interaction began in earnest. Anderson (1939) studied what he called 'domination' and \"integration' amongst kindergarten children. Dominative acts by children included blaming and snatching toys, and such acts by teachers included restricting children's activities; while children's integrative acts included sharing facilities and playing harmoniously, and those of teachers included expanding opportunities for self-direction and co-operation. Anderson then attempted to measure what is now commonly called 'classroom climate'.<\/p><p><strong class=\"para-letter\">G<\/strong> Lewin, Lippitt and White (1939 and 1943) studied the effects of different teaching styles. They arranged for three groups of five boys each to be taught in very different ways: these were labelled 'authoritarian', 'democratic' and \"laissez-faire'. The first two of these were similar to Anderson's concept of dominative and integrative teachers.<\/p><p><strong class=\"para-letter\">H<\/strong> Beginning with Withall's work in 1949, there was much greater interest in interaction within the classroom. Withall used the term 'social-emotional climate' to describe the emotional tone created as a result of face-to-face interaction in groups, and, like many who followed him, concentrated his analysis of this climate on the study of teachers' verbal behavior. Withall also made efforts towards increasing the reliability of analyses, and this important pioneering work in the development of classroom observation methodology was followed by many others during the 1950s.<\/p><p><strong class=\"para-letter\">I<\/strong> Partly because of the disappointing results of the teacher-effectiveness research, and partly because of the general neglect in earlier work of the variables of actual classroom behavior, the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work.<\/p><\/div>"
- }
+  "3": {
+    "title": "Research into the effects of different teaching styles",
+    "content": "<div><p><strong class=\"para-letter\">A</strong> Prior to 1960, most inquiries into pupils' learning skills explored the relationship between factors such as children's social background, personality or measured intelligence and their achievement in various school subjects. Studies of teachers were largely a quest for criteria of effectiveness, and numerous investigations sought links between personality or attitude and 'success' at teaching. By 1950, Domas and Tiedeman were able to survey 672 such studies of teacher effectiveness. Yet there was widespread disappointment with such research, partly because so little of value seemed to emerge. First of all, there was little agreement about what constituted 'good' teaching or who the good teachers were. Secondly, there were numerous conflicting and contradictory findings. No sooner had one investigator found a relationship which appeared to be significant, than another discovered the opposite effect.</p><p><strong class=\"para-letter\">B</strong> For example, in 1945, two American researchers, Rostker and Rolfe, both using standardized testing techniques and broad samples of teachers, reached exactly opposite conclusions. Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability, and that there is no significant relationship between personality and teaching ability. Rolfe, however, found no correlation between intelligence and teaching efficiency: he claimed that the teacher's personality was what produced good teaching. Another American writer, Barr (1961), summarized a massive amount of American research and underlined the chaos in the research literature on effectiveness: \"Some teachers were preferred by administrators, some were liked by the pupils, and some taught in classes where there were substantial pupil gains, and generally speaking these were not the same teachers.</p><p><strong class=\"para-letter\">C</strong> One of the earliest pieces of research dates from 1912, when Stevens made 100 random observations of lessons in a variety of subject areas, in order to analyze the number and nature of questions being asked by teachers. Stevens's overall total was 64% teacher talk and 36% pupil talk, figures which are remarkably similar to a number of findings half a century later.</p><p><strong class=\"para-letter\">D</strong> For many years in the first half of the 20th century, so-called 'formal' teaching was the norm. Teachers taught their classes as a whole group, gave out information, asked questions which predominantly required factual recall, and frequently set a common written task for the children to complete in a prescribed period of time. It was hardly surprising, therefore, that one focus of classroom interaction research in the decades following Stevens's inquiry was on the phenomenon of 'attentiveness'. A number of studies in the 1920s and 1930s, by Morrison and others, sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt. Such research was usually based on observing teachers at work, a technique which was also employed extensively by United States administrators in the 1920s and 1930s, in order to assess teachers' competence and allocate merit payments to so-called 'superior' teachers.</p><p><strong class=\"para-letter\">E</strong> As the 1930s came to an end, it was partly the emergence of totalitarian regimes in Europe which led to a shift in interest in the United States away from attentiveness, with its emphasis on the authority of the teacher, and towards a scrutiny of authoritarianism itself. A number of people began to feel that if dictatorship were to be avoided, children must learn in school how to handle democracy. Several investigators examined the processes taking place within small discussion groups, and tried to establish superiority for discussion groups over lecture classes, but with conflicting results. The movement towards what was becoming known as child-centred education was gathering momentum, and as interest in child development increased, investigators began to discover the usefulness of direct observation and the categorization of child behavior.</p><p><strong class=\"para-letter\">F</strong> This was when systematic observation of teacher-pupil interaction began in earnest. Anderson (1939) studied what he called 'domination' and \"integration' amongst kindergarten children. Dominative acts by children included blaming and snatching toys, and such acts by teachers included restricting children's activities; while children's integrative acts included sharing facilities and playing harmoniously, and those of teachers included expanding opportunities for self-direction and co-operation. Anderson then attempted to measure what is now commonly called 'classroom climate'.</p><p><strong class=\"para-letter\">G</strong> Lewin, Lippitt and White (1939 and 1943) studied the effects of different teaching styles. They arranged for three groups of five boys each to be taught in very different ways: these were labelled 'authoritarian', 'democratic' and \"laissez-faire'. The first two of these were similar to Anderson's concept of dominative and integrative teachers.</p><p><strong class=\"para-letter\">H</strong> Beginning with Withall's work in 1949, there was much greater interest in interaction within the classroom. Withall used the term 'social-emotional climate' to describe the emotional tone created as a result of face-to-face interaction in groups, and, like many who followed him, concentrated his analysis of this climate on the study of teachers' verbal behavior. Withall also made efforts towards increasing the reliability of analyses, and this important pioneering work in the development of classroom observation methodology was followed by many others during the 1950s.</p><p><strong class=\"para-letter\">I</strong> Partly because of the disappointing results of the teacher-effectiveness research, and partly because of the general neglect in earlier work of the variables of actual classroom behavior, the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work.</p></div>"
+  }
 };
 
 const VOCABULARY_DATA = {
- "3": {
-  "passageTitle": "Research into the effects of different teaching styles",
-  "words": []
- }
+  "3": {
+    "passageTitle": "Research into the effects of different teaching styles",
+    "words": []
+  }
 };
 
 const READING_EXPLANATIONS = {
- "27": {
-  "explanation": "<b>D &ndash; learning.<\/b> Paragraph D: studies in the 1920s and 1930s &ldquo;sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> D (learning) &mdash; D xatboshi: 1920&ndash;30-yillardagi tadqiqotlar bolalarning diqqati darajasi bilan ular qancha o&lsquo;rganganligi (learnt) o&lsquo;rtasidagi bog&lsquo;liqlikni izlagan.<\/div>",
-  "highlights": [
-   "sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "the relationship between children's attentiveness and their learning",
-    "p": "relationships between the degree of attention ... and the amount they ... had learnt"
-   }
-  ],
-  "en": "<b>D &ndash; learning.<\/b> Paragraph D: studies in the 1920s and 1930s &ldquo;sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt&rdquo;.",
-  "uz": "D (learning) &mdash; D xatboshi: 1920&ndash;30-yillardagi tadqiqotlar bolalarning diqqati darajasi bilan ular qancha o&lsquo;rganganligi (learnt) o&lsquo;rtasidagi bog&lsquo;liqlikni izlagan."
- },
- "28": {
-  "explanation": "<b>B &ndash; competence.<\/b> Paragraph D: observing teachers was used by US administrators &ldquo;in order to assess teachers&rsquo; competence and allocate merit payments&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> B (competence) &mdash; D xatboshi: AQSh ma&rsquo;murlari o&lsquo;qituvchilarni kuzatish orqali ularning malakasini (competence) baholagan va mukofot puli ajratgan.<\/div>",
-  "highlights": [
-   "in order to assess teachers' competence and allocate merit payments"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "measure the competence of the teachers",
-    "p": "assess teachers' competence"
-   }
-  ],
-  "en": "<b>B &ndash; competence.<\/b> Paragraph D: observing teachers was used by US administrators &ldquo;in order to assess teachers&rsquo; competence and allocate merit payments&rdquo;.",
-  "uz": "B (competence) &mdash; D xatboshi: AQSh ma&rsquo;murlari o&lsquo;qituvchilarni kuzatish orqali ularning malakasini (competence) baholagan va mukofot puli ajratgan."
- },
- "29": {
-  "explanation": "<b>A &ndash; authoritarianism.<\/b> Paragraph E: totalitarian regimes in Europe led to a shift &ldquo;away from attentiveness ... and towards a scrutiny of authoritarianism itself&rdquo;, as people feared dictatorship.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> A (authoritarianism) &mdash; E xatboshi: Yevropadagi totalitar rejimlar tufayli e&rsquo;tibor avtoritarizmning o&lsquo;zini tanqidiy o&lsquo;rganishga qaratilgan; odamlar diktaturadan qo&lsquo;rqqan.<\/div>",
-  "highlights": [
-   "towards a scrutiny of authoritarianism itself"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "a growing distrust of authoritarianism",
-    "p": "a scrutiny of authoritarianism itself ... if dictatorship were to be avoided"
-   }
-  ],
-  "en": "<b>A &ndash; authoritarianism.<\/b> Paragraph E: totalitarian regimes in Europe led to a shift &ldquo;away from attentiveness ... and towards a scrutiny of authoritarianism itself&rdquo;, as people feared dictatorship.",
-  "uz": "A (authoritarianism) &mdash; E xatboshi: Yevropadagi totalitar rejimlar tufayli e&rsquo;tibor avtoritarizmning o&lsquo;zini tanqidiy o&lsquo;rganishga qaratilgan; odamlar diktaturadan qo&lsquo;rqqan."
- },
- "30": {
-  "explanation": "<b>G &ndash; processes.<\/b> Paragraph E: &ldquo;Several investigators examined the processes taking place within small discussion groups&rdquo; and compared them with lecture classes.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> G (processes) &mdash; E xatboshi: bir qancha tadqiqotchilar kichik munozara guruhlarida kechadigan jarayonlarni (processes) o&lsquo;rganib, ularni ma&rsquo;ruza darslari bilan solishtirgan.<\/div>",
-  "highlights": [
-   "Several investigators examined the processes taking place within small discussion groups"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "the processes which occur",
-    "p": "the processes taking place"
-   },
-   {
-    "q": "lecture classes and small group discussions",
-    "p": "small discussion groups over lecture classes"
-   }
-  ],
-  "en": "<b>G &ndash; processes.<\/b> Paragraph E: &ldquo;Several investigators examined the processes taking place within small discussion groups&rdquo; and compared them with lecture classes.",
-  "uz": "G (processes) &mdash; E xatboshi: bir qancha tadqiqotchilar kichik munozara guruhlarida kechadigan jarayonlarni (processes) o&lsquo;rganib, ularni ma&rsquo;ruza darslari bilan solishtirgan."
- },
- "31": {
-  "explanation": "<b>J &ndash; verbal behavior.<\/b> Paragraph H: Withall &ldquo;concentrated his analysis of this climate on the study of teachers&rsquo; verbal behavior&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> J (verbal behavior) &mdash; H xatboshi: Withall sinf muhitini tahlil qilishda o&lsquo;qituvchilarning nutqiy xulqiga (verbal behavior) e&rsquo;tibor qaratgan.<\/div>",
-  "highlights": [
-   "concentrated his analysis of this climate on the study of teachers' verbal behavior"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "with a focus on",
-    "p": "concentrated his analysis ... on"
-   }
-  ],
-  "en": "<b>J &ndash; verbal behavior.<\/b> Paragraph H: Withall &ldquo;concentrated his analysis of this climate on the study of teachers&rsquo; verbal behavior&rdquo;.",
-  "uz": "J (verbal behavior) &mdash; H xatboshi: Withall sinf muhitini tahlil qilishda o&lsquo;qituvchilarning nutqiy xulqiga (verbal behavior) e&rsquo;tibor qaratgan."
- },
- "32": {
-  "explanation": "<b>H &ndash; reliability.<\/b> Paragraph H: &ldquo;Withall also made efforts towards increasing the reliability of analyses&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> H (reliability) &mdash; H xatboshi: Withall tahlillarning ishonchliligini (reliability) oshirishga harakat qilgan.<\/div>",
-  "highlights": [
-   "Withall also made efforts towards increasing the reliability of analyses"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "aimed to improve the reliability",
-    "p": "made efforts towards increasing the reliability"
-   }
-  ],
-  "en": "<b>H &ndash; reliability.<\/b> Paragraph H: &ldquo;Withall also made efforts towards increasing the reliability of analyses&rdquo;.",
-  "uz": "H (reliability) &mdash; H xatboshi: Withall tahlillarning ishonchliligini (reliability) oshirishga harakat qilgan."
- },
- "33": {
-  "explanation": "<b>E &ndash; observation.<\/b> Paragraph I: &ldquo;the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> E (observation) &mdash; I xatboshi: 1960&ndash;70-yillarda ishlayotgan o&lsquo;qituvchilarni kuzatishga (observation) asoslangan ko&lsquo;plab tadqiqotlar paydo bo&lsquo;lgan.<\/div>",
-  "highlights": [
-   "based on observation of teachers at work"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "greatly increased",
-    "p": "produced a large number of studies"
-   },
-   {
-    "q": "live observation",
-    "p": "observation of teachers at work"
-   }
-  ],
-  "en": "<b>E &ndash; observation.<\/b> Paragraph I: &ldquo;the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work&rdquo;.",
-  "uz": "E (observation) &mdash; I xatboshi: 1960&ndash;70-yillarda ishlayotgan o&lsquo;qituvchilarni kuzatishga (observation) asoslangan ko&lsquo;plab tadqiqotlar paydo bo&lsquo;lgan."
- },
- "34": {
-  "explanation": "<b>B &ndash; Rostker.<\/b> Paragraph B: &ldquo;Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> B &mdash; B xatboshi: Rostker o&lsquo;qituvchining aql-zakovati o&lsquo;qitish qobiliyatini belgilovchi eng muhim omil degan xulosaga kelgan.<\/div>",
-  "highlights": [
-   "Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "the most important contribution to success in teaching",
-    "p": "the most important single factor conditioning teaching ability"
-   }
-  ],
-  "en": "<b>B &ndash; Rostker.<\/b> Paragraph B: &ldquo;Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability&rdquo;.",
-  "uz": "B &mdash; B xatboshi: Rostker o&lsquo;qituvchining aql-zakovati o&lsquo;qitish qobiliyatini belgilovchi eng muhim omil degan xulosaga kelgan."
- },
- "35": {
-  "explanation": "<b>G &ndash; Lewin, Lippitt and White.<\/b> Paragraph G: they &ldquo;studied the effects of different teaching styles&rdquo; and &ldquo;arranged for three groups of five boys each to be taught in very different ways&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> G &mdash; G xatboshi: Lewin, Lippitt va White besh nafar o&lsquo;g&lsquo;il boladan iborat uchta guruhni turli usullarda o&lsquo;qitib, o&lsquo;qitish uslublarining ta&rsquo;sirini o&lsquo;rgangan.<\/div>",
-  "highlights": [
-   "They arranged for three groups of five boys each to be taught in very different ways"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "set up an experiment",
-    "p": "arranged for three groups of five boys"
-   },
-   {
-    "q": "various types of teaching",
-    "p": "different teaching styles"
-   }
-  ],
-  "en": "<b>G &ndash; Lewin, Lippitt and White.<\/b> Paragraph G: they &ldquo;studied the effects of different teaching styles&rdquo; and &ldquo;arranged for three groups of five boys each to be taught in very different ways&rdquo;.",
-  "uz": "G &mdash; G xatboshi: Lewin, Lippitt va White besh nafar o&lsquo;g&lsquo;il boladan iborat uchta guruhni turli usullarda o&lsquo;qitib, o&lsquo;qitish uslublarining ta&rsquo;sirini o&lsquo;rgangan."
- },
- "36": {
-  "explanation": "<b>E &ndash; Stevens.<\/b> Paragraph C: Stevens made 100 observations of lessons &ldquo;in order to analyze the number and nature of questions being asked by teachers&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> E &mdash; C xatboshi: Stevens 1912-yilda o&lsquo;qituvchilar beradigan savollarning soni va turini tahlil qilish uchun 100 ta darsni kuzatgan.<\/div>",
-  "highlights": [
-   "in order to analyze the number and nature of questions being asked by teachers"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "focused on the questions which teachers asked",
-    "p": "analyze the number and nature of questions being asked by teachers"
-   }
-  ],
-  "en": "<b>E &ndash; Stevens.<\/b> Paragraph C: Stevens made 100 observations of lessons &ldquo;in order to analyze the number and nature of questions being asked by teachers&rdquo;.",
-  "uz": "E &mdash; C xatboshi: Stevens 1912-yilda o&lsquo;qituvchilar beradigan savollarning soni va turini tahlil qilish uchun 100 ta darsni kuzatgan."
- },
- "37": {
-  "explanation": "<b>C &ndash; Rolfe.<\/b> Paragraph B: Rolfe &ldquo;claimed that the teacher&rsquo;s personality was what produced good teaching&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> C &mdash; B xatboshi: Rolfe yaxshi o&lsquo;qitishni o&lsquo;qituvchining shaxsiyati (personality) belgilaydi, deb da&rsquo;vo qilgan.<\/div>",
-  "highlights": [
-   "he claimed that the teacher's personality was what produced good teaching"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "success in teaching",
-    "p": "good teaching"
-   },
-   {
-    "q": "a connection ... and the personality",
-    "p": "the teacher's personality was what produced"
-   }
-  ],
-  "en": "<b>C &ndash; Rolfe.<\/b> Paragraph B: Rolfe &ldquo;claimed that the teacher&rsquo;s personality was what produced good teaching&rdquo;.",
-  "uz": "C &mdash; B xatboshi: Rolfe yaxshi o&lsquo;qitishni o&lsquo;qituvchining shaxsiyati (personality) belgilaydi, deb da&rsquo;vo qilgan."
- },
- "38": {
-  "explanation": "<b>E<\/b> Paragraph E: &ldquo;the emergence of totalitarian regimes in Europe ... led to a shift in interest in the United States&rdquo; in research.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> E &mdash; E xatboshi: Yevropada totalitar rejimlarning paydo bo&lsquo;lishi AQShdagi tadqiqotlar yo&lsquo;nalishini o&lsquo;zgartirgan.<\/div>",
-  "highlights": [
-   "it was partly the emergence of totalitarian regimes in Europe which led to a shift in interest in the United States"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "political events",
-    "p": "the emergence of totalitarian regimes in Europe"
-   },
-   {
-    "q": "influence on research",
-    "p": "led to a shift in interest"
-   }
-  ],
-  "en": "<b>E<\/b> Paragraph E: &ldquo;the emergence of totalitarian regimes in Europe ... led to a shift in interest in the United States&rdquo; in research.",
-  "uz": "E &mdash; E xatboshi: Yevropada totalitar rejimlarning paydo bo&lsquo;lishi AQShdagi tadqiqotlar yo&lsquo;nalishini o&lsquo;zgartirgan."
- },
- "39": {
-  "explanation": "<b>F<\/b> Paragraph F: Anderson classified behaviour as &lsquo;domination&rsquo; and &lsquo;integration&rsquo;, e.g. &ldquo;Dominative acts by children included blaming and snatching toys&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> F &mdash; F xatboshi: Anderson bolalar xulqini &laquo;domination&raquo; va &laquo;integration&raquo; turlariga ajratgan: masalan, ayblash va o&lsquo;yinchoqni tortib olish.<\/div>",
-  "highlights": [
-   "Dominative acts by children included blaming and snatching toys"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "how children's behavior was categorized",
-    "p": "Dominative acts by children included ... children's integrative acts included"
-   }
-  ],
-  "en": "<b>F<\/b> Paragraph F: Anderson classified behaviour as &lsquo;domination&rsquo; and &lsquo;integration&rsquo;, e.g. &ldquo;Dominative acts by children included blaming and snatching toys&rdquo;.",
-  "uz": "F &mdash; F xatboshi: Anderson bolalar xulqini &laquo;domination&raquo; va &laquo;integration&raquo; turlariga ajratgan: masalan, ayblash va o&lsquo;yinchoqni tortib olish."
- },
- "40": {
-  "explanation": "<b>D<\/b> Paragraph D: because &lsquo;formal&rsquo; whole-class teaching was the norm, &ldquo;It was hardly surprising, therefore, that one focus of classroom interaction research ... was on the phenomenon of &lsquo;attentiveness&rsquo;&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>Oʻzbekcha:<\/b> D &mdash; D xatboshi: o&lsquo;sha paytda &laquo;formal&raquo; o&lsquo;qitish odatiy bo&lsquo;lgani uchun tadqiqotlar bolalarning diqqatliligiga (attentiveness) qaratilgan.<\/div>",
-  "highlights": [
-   "It was hardly surprising, therefore, that one focus of classroom interaction research"
-  ],
-  "paraphraseMap": [
-   {
-    "q": "a reason for research into children's attention",
-    "p": "It was hardly surprising, therefore ... attentiveness"
-   }
-  ],
-  "en": "<b>D<\/b> Paragraph D: because &lsquo;formal&rsquo; whole-class teaching was the norm, &ldquo;It was hardly surprising, therefore, that one focus of classroom interaction research ... was on the phenomenon of &lsquo;attentiveness&rsquo;&rdquo;.",
-  "uz": "D &mdash; D xatboshi: o&lsquo;sha paytda &laquo;formal&raquo; o&lsquo;qitish odatiy bo&lsquo;lgani uchun tadqiqotlar bolalarning diqqatliligiga (attentiveness) qaratilgan."
- }
+  "27": {
+    "explanation": "<b>D &ndash; learning.</b> Paragraph D: studies in the 1920s and 1930s &ldquo;sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> D (learning) &mdash; D xatboshi: 1920&ndash;30-yillardagi tadqiqotlar bolalarning diqqati darajasi bilan ular qancha o&lsquo;rganganligi (learnt) o&lsquo;rtasidagi bog&lsquo;liqlikni izlagan.</div>",
+    "highlights": [
+      "sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt"
+    ],
+    "paraphraseMap": [],
+    "en": "<b>D &ndash; learning.</b> Paragraph D: studies in the 1920s and 1930s &ldquo;sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt&rdquo;.",
+    "uz": "D (learning) &mdash; D xatboshi: 1920&ndash;30-yillardagi tadqiqotlar bolalarning diqqati darajasi bilan ular qancha o&lsquo;rganganligi (learnt) o&lsquo;rtasidagi bog&lsquo;liqlikni izlagan.",
+    "ru": "<b>D – learning.</b> Абзац D: «sought relationships between the degree of attention being paid by children and the amount they subsequently appeared to have learnt»."
+  },
+  "28": {
+    "explanation": "<b>B &ndash; competence.</b> Paragraph D: observing teachers was used by US administrators &ldquo;in order to assess teachers&rsquo; competence and allocate merit payments&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> B (competence) &mdash; D xatboshi: AQSh ma&rsquo;murlari o&lsquo;qituvchilarni kuzatish orqali ularning malakasini (competence) baholagan va mukofot puli ajratgan.</div>",
+    "highlights": [
+      "in order to assess teachers' competence and allocate merit payments"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "measure the competence of the teachers",
+        "p": "assess teachers' competence"
+      }
+    ],
+    "en": "<b>B &ndash; competence.</b> Paragraph D: observing teachers was used by US administrators &ldquo;in order to assess teachers&rsquo; competence and allocate merit payments&rdquo;.",
+    "uz": "B (competence) &mdash; D xatboshi: AQSh ma&rsquo;murlari o&lsquo;qituvchilarni kuzatish orqali ularning malakasini (competence) baholagan va mukofot puli ajratgan.",
+    "ru": "<b>B – competence.</b> Абзац D: «in order to assess teachers' competence and allocate merit payments»; «assess teachers' competence» = «measure the competence of the teachers»."
+  },
+  "29": {
+    "explanation": "<b>A &ndash; authoritarianism.</b> Paragraph E: totalitarian regimes in Europe led to a shift &ldquo;away from attentiveness ... and towards a scrutiny of authoritarianism itself&rdquo;, as people feared dictatorship.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> A (authoritarianism) &mdash; E xatboshi: Yevropadagi totalitar rejimlar tufayli e&rsquo;tibor avtoritarizmning o&lsquo;zini tanqidiy o&lsquo;rganishga qaratilgan; odamlar diktaturadan qo&lsquo;rqqan.</div>",
+    "highlights": [
+      "towards a scrutiny of authoritarianism itself"
+    ],
+    "paraphraseMap": [],
+    "en": "<b>A &ndash; authoritarianism.</b> Paragraph E: totalitarian regimes in Europe led to a shift &ldquo;away from attentiveness ... and towards a scrutiny of authoritarianism itself&rdquo;, as people feared dictatorship.",
+    "uz": "A (authoritarianism) &mdash; E xatboshi: Yevropadagi totalitar rejimlar tufayli e&rsquo;tibor avtoritarizmning o&lsquo;zini tanqidiy o&lsquo;rganishga qaratilgan; odamlar diktaturadan qo&lsquo;rqqan.",
+    "ru": "<b>A – authoritarianism.</b> Абзац E: «towards a scrutiny of authoritarianism itself»."
+  },
+  "30": {
+    "explanation": "<b>G &ndash; processes.</b> Paragraph E: &ldquo;Several investigators examined the processes taking place within small discussion groups&rdquo; and compared them with lecture classes.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> G (processes) &mdash; E xatboshi: bir qancha tadqiqotchilar kichik munozara guruhlarida kechadigan jarayonlarni (processes) o&lsquo;rganib, ularni ma&rsquo;ruza darslari bilan solishtirgan.</div>",
+    "highlights": [
+      "Several investigators examined the processes taking place within small discussion groups"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "the processes which occur",
+        "p": "the processes taking place"
+      }
+    ],
+    "en": "<b>G &ndash; processes.</b> Paragraph E: &ldquo;Several investigators examined the processes taking place within small discussion groups&rdquo; and compared them with lecture classes.",
+    "uz": "G (processes) &mdash; E xatboshi: bir qancha tadqiqotchilar kichik munozara guruhlarida kechadigan jarayonlarni (processes) o&lsquo;rganib, ularni ma&rsquo;ruza darslari bilan solishtirgan.",
+    "ru": "<b>G – processes.</b> Абзац E: «Several investigators examined the processes taking place within small discussion groups»; «the processes taking place» = «the processes which occur»."
+  },
+  "31": {
+    "explanation": "<b>J &ndash; verbal behavior.</b> Paragraph H: Withall &ldquo;concentrated his analysis of this climate on the study of teachers&rsquo; verbal behavior&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> J (verbal behavior) &mdash; H xatboshi: Withall sinf muhitini tahlil qilishda o&lsquo;qituvchilarning nutqiy xulqiga (verbal behavior) e&rsquo;tibor qaratgan.</div>",
+    "highlights": [
+      "concentrated his analysis of this climate on the study of teachers' verbal behavior"
+    ],
+    "paraphraseMap": [],
+    "en": "<b>J &ndash; verbal behavior.</b> Paragraph H: Withall &ldquo;concentrated his analysis of this climate on the study of teachers&rsquo; verbal behavior&rdquo;.",
+    "uz": "J (verbal behavior) &mdash; H xatboshi: Withall sinf muhitini tahlil qilishda o&lsquo;qituvchilarning nutqiy xulqiga (verbal behavior) e&rsquo;tibor qaratgan.",
+    "ru": "<b>J – verbal behavior.</b> Абзац H: «concentrated his analysis of this climate on the study of teachers' verbal behavior»."
+  },
+  "32": {
+    "explanation": "<b>H &ndash; reliability.</b> Paragraph H: &ldquo;Withall also made efforts towards increasing the reliability of analyses&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> H (reliability) &mdash; H xatboshi: Withall tahlillarning ishonchliligini (reliability) oshirishga harakat qilgan.</div>",
+    "highlights": [
+      "Withall also made efforts towards increasing the reliability of analyses"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "aimed to improve the reliability",
+        "p": "made efforts towards increasing the reliability"
+      }
+    ],
+    "en": "<b>H &ndash; reliability.</b> Paragraph H: &ldquo;Withall also made efforts towards increasing the reliability of analyses&rdquo;.",
+    "uz": "H (reliability) &mdash; H xatboshi: Withall tahlillarning ishonchliligini (reliability) oshirishga harakat qilgan.",
+    "ru": "<b>H – reliability.</b> Абзац H: «Withall also made efforts towards increasing the reliability of analyses»; «made efforts towards increasing the reliability» = «aimed to improve the reliability»."
+  },
+  "33": {
+    "explanation": "<b>E &ndash; observation.</b> Paragraph I: &ldquo;the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> E (observation) &mdash; I xatboshi: 1960&ndash;70-yillarda ishlayotgan o&lsquo;qituvchilarni kuzatishga (observation) asoslangan ko&lsquo;plab tadqiqotlar paydo bo&lsquo;lgan.</div>",
+    "highlights": [
+      "based on observation of teachers at work"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "greatly increased",
+        "p": "produced a large number of studies"
+      },
+      {
+        "q": "live observation",
+        "p": "observation of teachers at work"
+      }
+    ],
+    "en": "<b>E &ndash; observation.</b> Paragraph I: &ldquo;the decade 1960-70 produced a large number of studies of classroom processes, based on observation of teachers at work&rdquo;.",
+    "uz": "E (observation) &mdash; I xatboshi: 1960&ndash;70-yillarda ishlayotgan o&lsquo;qituvchilarni kuzatishga (observation) asoslangan ko&lsquo;plab tadqiqotlar paydo bo&lsquo;lgan.",
+    "ru": "<b>E – observation.</b> Абзац I: «based on observation of teachers at work»; «produced a large number of studies» = «greatly increased»."
+  },
+  "34": {
+    "explanation": "<b>B &ndash; Rostker.</b> Paragraph B: &ldquo;Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> B &mdash; B xatboshi: Rostker o&lsquo;qituvchining aql-zakovati o&lsquo;qitish qobiliyatini belgilovchi eng muhim omil degan xulosaga kelgan.</div>",
+    "highlights": [
+      "Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "the most important contribution to success in teaching",
+        "p": "the most important single factor conditioning teaching ability"
+      }
+    ],
+    "en": "<b>B &ndash; Rostker.</b> Paragraph B: &ldquo;Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability&rdquo;.",
+    "uz": "B &mdash; B xatboshi: Rostker o&lsquo;qituvchining aql-zakovati o&lsquo;qitish qobiliyatini belgilovchi eng muhim omil degan xulosaga kelgan.",
+    "ru": "<b>B – Rostker.</b> Абзац B: «Rostker concluded that the intelligence of the teacher is the most important single factor conditioning teaching ability»; «the most important single factor conditioning teaching ability» = «the most important contribution to success in teaching»."
+  },
+  "35": {
+    "explanation": "<b>G &ndash; Lewin, Lippitt and White.</b> Paragraph G: they &ldquo;studied the effects of different teaching styles&rdquo; and &ldquo;arranged for three groups of five boys each to be taught in very different ways&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> G &mdash; G xatboshi: Lewin, Lippitt va White besh nafar o&lsquo;g&lsquo;il boladan iborat uchta guruhni turli usullarda o&lsquo;qitib, o&lsquo;qitish uslublarining ta&rsquo;sirini o&lsquo;rgangan.</div>",
+    "highlights": [
+      "They arranged for three groups of five boys each to be taught in very different ways"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "set up an experiment",
+        "p": "arranged for three groups of five boys"
+      },
+      {
+        "q": "various types of teaching",
+        "p": "different teaching styles"
+      }
+    ],
+    "en": "<b>G &ndash; Lewin, Lippitt and White.</b> Paragraph G: they &ldquo;studied the effects of different teaching styles&rdquo; and &ldquo;arranged for three groups of five boys each to be taught in very different ways&rdquo;.",
+    "uz": "G &mdash; G xatboshi: Lewin, Lippitt va White besh nafar o&lsquo;g&lsquo;il boladan iborat uchta guruhni turli usullarda o&lsquo;qitib, o&lsquo;qitish uslublarining ta&rsquo;sirini o&lsquo;rgangan.",
+    "ru": "<b>G – Lewin, Lippitt and White.</b> Абзац G: «They arranged for three groups of five boys each to be taught in very different ways»; «arranged for three groups of five boys» = «set up an experiment»."
+  },
+  "36": {
+    "explanation": "<b>E &ndash; Stevens.</b> Paragraph C: Stevens made 100 observations of lessons &ldquo;in order to analyze the number and nature of questions being asked by teachers&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> E &mdash; C xatboshi: Stevens 1912-yilda o&lsquo;qituvchilar beradigan savollarning soni va turini tahlil qilish uchun 100 ta darsni kuzatgan.</div>",
+    "highlights": [
+      "in order to analyze the number and nature of questions being asked by teachers"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "focused on the questions which teachers asked",
+        "p": "analyze the number and nature of questions being asked by teachers"
+      }
+    ],
+    "en": "<b>E &ndash; Stevens.</b> Paragraph C: Stevens made 100 observations of lessons &ldquo;in order to analyze the number and nature of questions being asked by teachers&rdquo;.",
+    "uz": "E &mdash; C xatboshi: Stevens 1912-yilda o&lsquo;qituvchilar beradigan savollarning soni va turini tahlil qilish uchun 100 ta darsni kuzatgan.",
+    "ru": "<b>E – Stevens.</b> Абзац C: «in order to analyze the number and nature of questions being asked by teachers»; «analyze the number and nature of questions being asked by teachers» = «focused on the questions which teachers asked»."
+  },
+  "37": {
+    "explanation": "<b>C &ndash; Rolfe.</b> Paragraph B: Rolfe &ldquo;claimed that the teacher&rsquo;s personality was what produced good teaching&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> C &mdash; B xatboshi: Rolfe yaxshi o&lsquo;qitishni o&lsquo;qituvchining shaxsiyati (personality) belgilaydi, deb da&rsquo;vo qilgan.</div>",
+    "highlights": [
+      "he claimed that the teacher's personality was what produced good teaching"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "success in teaching",
+        "p": "good teaching"
+      },
+      {
+        "q": "a connection ... and the personality",
+        "p": "the teacher's personality was what produced"
+      }
+    ],
+    "en": "<b>C &ndash; Rolfe.</b> Paragraph B: Rolfe &ldquo;claimed that the teacher&rsquo;s personality was what produced good teaching&rdquo;.",
+    "uz": "C &mdash; B xatboshi: Rolfe yaxshi o&lsquo;qitishni o&lsquo;qituvchining shaxsiyati (personality) belgilaydi, deb da&rsquo;vo qilgan.",
+    "ru": "<b>C – Rolfe.</b> Абзац B: «he claimed that the teacher's personality was what produced good teaching»; «good teaching» = «success in teaching»."
+  },
+  "38": {
+    "explanation": "<b>E</b> Paragraph E: &ldquo;the emergence of totalitarian regimes in Europe ... led to a shift in interest in the United States&rdquo; in research.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> E &mdash; E xatboshi: Yevropada totalitar rejimlarning paydo bo&lsquo;lishi AQShdagi tadqiqotlar yo&lsquo;nalishini o&lsquo;zgartirgan.</div>",
+    "highlights": [
+      "it was partly the emergence of totalitarian regimes in Europe which led to a shift in interest in the United States"
+    ],
+    "paraphraseMap": [
+      {
+        "q": "political events",
+        "p": "the emergence of totalitarian regimes in Europe"
+      },
+      {
+        "q": "influence on research",
+        "p": "led to a shift in interest"
+      }
+    ],
+    "en": "<b>E</b> Paragraph E: &ldquo;the emergence of totalitarian regimes in Europe ... led to a shift in interest in the United States&rdquo; in research.",
+    "uz": "E &mdash; E xatboshi: Yevropada totalitar rejimlarning paydo bo&lsquo;lishi AQShdagi tadqiqotlar yo&lsquo;nalishini o&lsquo;zgartirgan.",
+    "ru": "<b>E.</b> Абзац E: «it was partly the emergence of totalitarian regimes in Europe which led to a shift in interest in the United States»; «the emergence of totalitarian regimes in Europe» = «political events»."
+  },
+  "39": {
+    "explanation": "<b>F</b> Paragraph F: Anderson classified behaviour as &lsquo;domination&rsquo; and &lsquo;integration&rsquo;, e.g. &ldquo;Dominative acts by children included blaming and snatching toys&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> F &mdash; F xatboshi: Anderson bolalar xulqini &laquo;domination&raquo; va &laquo;integration&raquo; turlariga ajratgan: masalan, ayblash va o&lsquo;yinchoqni tortib olish.</div>",
+    "highlights": [
+      "Dominative acts by children included blaming and snatching toys"
+    ],
+    "paraphraseMap": [],
+    "en": "<b>F</b> Paragraph F: Anderson classified behaviour as &lsquo;domination&rsquo; and &lsquo;integration&rsquo;, e.g. &ldquo;Dominative acts by children included blaming and snatching toys&rdquo;.",
+    "uz": "F &mdash; F xatboshi: Anderson bolalar xulqini &laquo;domination&raquo; va &laquo;integration&raquo; turlariga ajratgan: masalan, ayblash va o&lsquo;yinchoqni tortib olish.",
+    "ru": "<b>F.</b> Абзац F: «Dominative acts by children included blaming and snatching toys»."
+  },
+  "40": {
+    "explanation": "<b>D</b> Paragraph D: because &lsquo;formal&rsquo; whole-class teaching was the norm, &ldquo;It was hardly surprising, therefore, that one focus of classroom interaction research ... was on the phenomenon of &lsquo;attentiveness&rsquo;&rdquo;.<div style=\"margin-top:9px;padding-top:8px;border-top:1px solid rgba(0,0,0,.14);\"><b>O&#699;zbekcha:</b> D &mdash; D xatboshi: o&lsquo;sha paytda &laquo;formal&raquo; o&lsquo;qitish odatiy bo&lsquo;lgani uchun tadqiqotlar bolalarning diqqatliligiga (attentiveness) qaratilgan.</div>",
+    "highlights": [
+      "It was hardly surprising, therefore, that one focus of classroom interaction research"
+    ],
+    "paraphraseMap": [],
+    "en": "<b>D</b> Paragraph D: because &lsquo;formal&rsquo; whole-class teaching was the norm, &ldquo;It was hardly surprising, therefore, that one focus of classroom interaction research ... was on the phenomenon of &lsquo;attentiveness&rsquo;&rdquo;.",
+    "uz": "D &mdash; D xatboshi: o&lsquo;sha paytda &laquo;formal&raquo; o&lsquo;qitish odatiy bo&lsquo;lgani uchun tadqiqotlar bolalarning diqqatliligiga (attentiveness) qaratilgan.",
+    "ru": "<b>D.</b> Абзац D: «It was hardly surprising, therefore, that one focus of classroom interaction research»."
+  }
 };
 
 
@@ -921,7 +900,7 @@ const state = {
   timers: { reading: 20*60 },
   passageTimes: { 1: 0, 2: 0, 3: 0 },
   warnings: 0,
-  currentPassage: SOLO_P,
+  currentPassage: PONLY,
   activeQuestion: null,
   timerHidden: false,
   timeOnPassage: 0,
@@ -1247,7 +1226,10 @@ function startTimer(section, onExpire) {
 // V3 — pacing markers. "I knew the answers but ran out of time" is a pacing
 // failure, not a language one, and Passage 3 is where the clock actually runs
 // out. One overall countdown never tells a student they are already behind.
-const PACE_MARKS = [];   // single 20-minute passage: no full-paper pacing markers
+const PACE_MARKS = [
+  { at: 20*60 - 10*60, key: '10', title: 'Ten minutes gone',
+    sub: 'Half of your 20 minutes has gone — check how many questions are still open.' }
+];
 
 function checkPace(remaining) {
   if (document.body.classList.contains('review-mode')) return;
@@ -1266,7 +1248,7 @@ function checkPace(remaining) {
 // V3 — the overall countdown never says WHERE you are behind. passageTimes is
 // already accumulating every tick; this just reads it. 15/20/25 is the split
 // the pacing research recommends, so each passage gets its own budget.
-const PASSAGE_BUDGET = {};
+const PASSAGE_BUDGET = { 1: 15*60, 2: 20*60, 3: 25*60 };
 
 function checkPassagePace() {
   if (document.body.classList.contains('review-mode')) return;
@@ -1295,6 +1277,7 @@ function showPace(title, sub) {
 }
 
 function updateTimerDisplay(section) {
+  try { paintPause(); } catch (e) {}
   section = section || 'reading';
   const el = document.getElementById('timer-'+section);
   const textEl = document.getElementById('timer-text');
@@ -1360,7 +1343,7 @@ function toast(msg, type, duration) {
 // ====================================================================
 
 function renderReading() {
-  switchPassage(state.currentPassage || SOLO_P);
+  switchPassage(state.currentPassage || 1);
   setTimeout(() => {
     Object.keys(state.readingAnswers).forEach(qid => {
       setReadingInput(qid, state.readingAnswers[qid]);
@@ -2312,7 +2295,7 @@ function navScoreLabel(p) {
 function updateReadingNav() {
   const nav = document.getElementById('reading-nav');
   if (!nav) return;
-  const cur = state.currentPassage || SOLO_P;
+  const cur = state.currentPassage || 1;
   const curQ = state.activeQuestion || firstUnanswered(cur);
 
   // The footer is three flex:1 cells with min-width:auto plus a 76.8px deliver
@@ -2333,6 +2316,8 @@ function updateReadingNav() {
         if (g.some(i => state.readingFlags[i])) cls += ' flagged';
         // A paired question counts as attempted only when BOTH answers are in.
         if (groupAnswered(g)) cls += ' on';
+        // skipped: left behind unanswered — the footer says so in red.
+        else if (g[g.length - 1] < curQ) cls += ' skipped';
         pills += `<button type="button" class="${cls}" onclick="ExamApp.jumpToReading(${g[0]})"`
                + ` aria-label="Question ${label}, ${groupAnswered(g) ? 'Attempted' : 'Not attempted'}${g.indexOf(curQ) >= 0 ? ', Active' : ''}">`
                + `<span aria-hidden="true">${label}</span></button>`;
@@ -2359,7 +2344,7 @@ function updateReadingNav() {
     ? `<button id="sub-btn" onclick="ExamApp.confirmSubmit(this)" title="Submit & finish" aria-label="Submit">${TICK}</button>`
     : `<button id="sub-btn" onclick="ExamApp.backToResults()" title="Back to results" style="font-size:14px;width:auto;max-width:none;flex:0 0 auto;padding:0 16px;">← Results</button>`;
 
-  nav.innerHTML = partHTML(SOLO_P) + submitBtn;
+  nav.innerHTML = [1,2,3].filter(p => (SECTIONS[p]||[]).length).map(partHTML).join('') + submitBtn;
 
   updateArrowState();
   markCurrentItem(curQ);
@@ -2389,21 +2374,21 @@ function markCurrentItem(qid) {
 }
 
 function updateArrowState() {
-  const cur = state.currentPassage || SOLO_P;
+  const cur = state.currentPassage || 1;
   const prev = document.querySelector('#qnav-arrows .prev');
   const next = document.querySelector('#qnav-arrows .next');
-  if (prev) prev.disabled = cur <= SOLO_P;
-  if (next) next.disabled = cur >= SOLO_P;
+  if (prev) prev.disabled = cur <= 1;
+  if (next) next.disabled = cur >= 3;
 }
 
 function nextPart() {
-  const cur = state.currentPassage || SOLO_P;
-  if (cur < SOLO_P) { switchPassage(cur + 1); const qp = document.getElementById('questions-pane'); if (qp) qp.scrollTop = 0; }
+  const cur = state.currentPassage || 1;
+  if (cur < 3) { switchPassage(cur + 1); const qp = document.getElementById('questions-pane'); if (qp) qp.scrollTop = 0; }
 }
 
 function prevPart() {
-  const cur = state.currentPassage || SOLO_P;
-  if (cur > SOLO_P) { switchPassage(cur - 1); const qp = document.getElementById('questions-pane'); if (qp) qp.scrollTop = 0; }
+  const cur = state.currentPassage || 1;
+  if (cur > 1) { switchPassage(cur - 1); const qp = document.getElementById('questions-pane'); if (qp) qp.scrollTop = 0; }
 }
 
 function jumpToReading(qid) {
@@ -3039,7 +3024,9 @@ function checkAnswerMatch(given, correct) {
 }
 
 function bandFor(score) {
-  /* The conversion table supplied for these papers, 40 questions. */
+  /* One passage is marked on its own, so the raw mark is first scaled onto the
+     40-question table this channel uses. */
+  score = Math.round(score / QTOTAL * 40);
   if (score >= 40) return 9.0;
   if (score >= 38) return 8.5;
   if (score >= 35) return 8.0;
@@ -3173,7 +3160,7 @@ function gradeReading() {
     };
   }).filter(x => x.total > 0);
 
-  return { score, total: detail.length, detail, counts, byPassage, band: soloBand(score, detail.length) };
+  return { score, total: QTOTAL, detail, counts, byPassage, band: bandFor(score) };
 }
 
 /* ── Band vocabulary ───────────────────────────────────────────
@@ -3243,8 +3230,8 @@ const BAND_TARGETS = [
 /* Reading is the one paper where the next band has a price in marks, and that
    is a far more useful sentence than "keep practising". */
 function marksForBand(target) {
-  for (let raw = 0; raw <= SOLO_TOTAL; raw++) if (soloBand(raw, SOLO_TOTAL) >= target) return raw;
-  return SOLO_TOTAL;
+  for (let raw = 0; raw <= QTOTAL; raw++) if (bandFor(raw) >= target) return raw;
+  return QTOTAL;
 }
 function bandMilestone(overall, raw) {
   if (overall <= 0) return 'No answers were submitted, so no band could be awarded.';
@@ -3261,7 +3248,7 @@ function certReduced() { try { return matchMedia('(prefers-reduced-motion: reduc
 function certLogoSrc() { const i = document.querySelector('.brand-logo, .reg-mark, .brand-ref'); return (i && i.getAttribute('src')) || ''; }
 function certDate() { return state.startedAt ? new Date(state.startedAt) : new Date(); }
 function certDateStr(d) { try { return d.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }); } catch (e) { return ''; } }
-function certTestName() { return SOLO_LABEL; }
+function certTestName() { return 'Full Reading Test ' + CERT_TEST_NO; }
 /* A stable-looking reference number. Purely cosmetic, but it is what makes a
    sheet of paper read as a record rather than a screenshot. */
 function certId(name, d) {
@@ -3279,7 +3266,7 @@ function certMinSec(secs) {
 /* A passage mark converted to the band it would be worth over a whole paper.
    Scaling to 40 is the only honest way to put a 9-out-of-13 on the 0–9 scale,
    and the legend says so rather than letting the number imply more. */
-function passageBand(p) { return p.total ? bandFor(Math.round(p.correct / p.total * 40)) : 0; }
+function passageBand(p) { return p.total ? bandFor(p.correct) : 0; }
 
 /* Which passage is the candidate's best, and which one is costing them most.
    Judged on accuracy, so a 14-question passage is not flagged simply for
@@ -3367,7 +3354,7 @@ function renderResults() {
      The one addition is the explanation row folded in under each question —
      it is the whole point of these papers, and it prints with the table. */
   const rd   = gradeReading();
-  const band = soloBand(rd.score, rd.total);
+  const band = bandFor(rd.score);
   const qs   = rd.detail;
   const tot  = qs.length || 40;
   const nC   = rd.counts.correct;
@@ -3389,6 +3376,7 @@ function renderResults() {
     const e  = (READING_EXPLANATIONS && READING_EXPLANATIONS[q.id]) || {};
     const en = e.en || e.explanation || '';
     const uz = e.uz || '';
+    const ru = e.ru || '';
     const ua = q.ua ? escapeHtml(q.ua) : '&mdash;';
     const ca = escapeHtml(String(q.ca == null ? '' : q.ca).replace(/\|/g, ' / '));
     return '<div class="res-row ' + cls(q) + '">' +
@@ -3398,6 +3386,7 @@ function renderResults() {
       badge(q) +
       '<div class="res-explain-en"><b>Why:</b> ' + en + '</div>' +
       '<div class="res-explain-uz"><b>Tushuntirish:</b> ' + uz + '</div>' +
+      (ru ? '<div class="res-explain-ru"><b>По-русски:</b> ' + ru + '</div>' : '') +
     '</div>';
   }).join('');
 
@@ -3407,13 +3396,13 @@ function renderResults() {
   '<div class="rcx-res">' +
     '<h1>Test report</h1>' +
     '<p class="rcx-who">' + escapeHtml(state.student.name || 'Candidate') +
-      ' &middot; ' + escapeHtml(SOLO_LABEL) + ' &middot; Questions 27&ndash;40</p>' +
+      ' &middot; Research into the effects of different teaching styles &middot; Reading Passage 3</p>' +
     '<div class="rcx-scorerow">' +
       sbox(nC, 'Correct') + sbox(tot, 'Questions') +
       sbox(pct + '%', 'Accuracy') + sbox(band.toFixed(1), 'Band') +
     '</div>' +
-    '<p class="rcx-scale">Your mark on this passage is scaled to the standard Academic Reading conversion table for a ' +
-      'full 40&#8209;question paper &mdash; it is a practice score, not an official IELTS result.</p>' +
+    '<p class="rcx-scale">Your band comes straight off the standard Academic Reading conversion table for a ' +
+      'single passage, scaled onto the 40&#8209;question table &mdash; it is a practice score, not an official IELTS result.</p>' +
     '<div class="res-filter-bar">' +
       '<button class="res-filter-btn active" type="button" onclick="setResFilter(\'all\',this)">All ' + tot + '</button>' +
       '<button class="res-filter-btn" type="button" onclick="setResFilter(\'wrong\',this)">&#10060; Mistakes ' + nW + '</button>' +
@@ -3603,7 +3592,7 @@ function printCertPage(rd, band, d) {
       barCell((p.correct / p.total * 100).toFixed(1), col, p.correct + '<small>/' + p.total + '</small>') +
       barCell((b / 9 * 100).toFixed(1), col, b.toFixed(1)) + '</tr>';
   }).join('') +
-  '<tr class="tot"><td class="n">Total<em>' + tot + ' questions</em></td>' +
+  '<tr class="tot"><td class="n">Whole paper<em>' + tot + ' questions</em></td>' +
     barCell((nC / tot * 100).toFixed(1), bandColorVar(band), nC + '<small>/' + tot + '</small>') +
     barCell((band / 9 * 100).toFixed(1), bandColorVar(band), band.toFixed(1)) + '</tr>';
 
@@ -3623,7 +3612,7 @@ function printCertPage(rd, band, d) {
     '<div class="pr-band-lbl">Overall band</div><div class="pr-band-num">' + band.toFixed(1) + '</div>' +
     '<div class="pr-band-lvl">' + bandLabel(band) + '</div>' +
     '<div class="pr-band-f" style="margin-top:1mm">CEFR ' + cefrOf(band) + '</div>' +
-    '<div class="pr-band-f">' + nC + ' of ' + tot + ' correct, scaled to<br>the Academic Reading band table</div></div>' +
+    '<div class="pr-band-f">' + nC + ' of ' + tot + ' correct, converted on<br>the Academic Reading band table</div></div>' +
     '<div class="pr-side"><div class="pr-scale-cap">Position on the IELTS 0–9 scale</div>' +
     '<div class="pr-scale"><i style="width:' + (band / 9 * 100).toFixed(1) + '%;background:' + bandColorVar(band) + '"></i></div>' +
     '<div class="pr-ticks">' + ticks + '</div>' +
@@ -3668,7 +3657,7 @@ function printSchedulePage(rd, d) {
 
 function printReportHtml() {
   const rd = gradeReading();
-  const band = soloBand(rd.score, rd.total);
+  const band = bandFor(rd.score);
   const d = certDate();
   /* ONE A4 sheet. The report used to carry a second page — the Schedule of
      Answers, all forty rows. The certificate is the thing a student keeps and
@@ -4746,7 +4735,7 @@ function restartSheet(onGo) {
       const left = Math.max(0, (state.timers && state.timers.reading) || 0);
       const mm = String(Math.floor(left / 60)).padStart(2, '0');
       const ss = String(left % 60).padStart(2, '0');
-      meta.textContent = `${done} of ${SOLO_TOTAL} answered \u00b7 ${mm}:${ss} remaining`;
+      meta.textContent = `${done} of 40 answered \u00b7 ${mm}:${ss} remaining`;
     }
   }
   if (yes) yes.textContent = 'Start the paper';
@@ -4800,7 +4789,7 @@ function startFresh() {
     passageTimes: { 1: 0, 2: 0, 3: 0 },
     annotations: { 1: [], 2: [], 3: [] },
     paceShown: {}, timePerQuestion: {}, answerCauses: {}, vocabBasket: [],
-    warnings: 0, currentPassage: SOLO_P, activeQuestion: null
+    warnings: 0, currentPassage: PONLY, activeQuestion: null
   });
 
   // The login card opens the paper again. Nothing is rendered and no clock
@@ -4887,7 +4876,8 @@ document.addEventListener('DOMContentLoaded', init);
 // ====================================================================
 function fpNoteHTML(id, data) {
   return '<span class="fp-row fp-en"><b>Q' + id + ' — Why:</b> ' + (data.en || '') + '</span>'
-       + '<span class="fp-row"><b>Tushuntirish:</b> ' + (data.uz || '') + '</span>';
+       + '<span class="fp-row"><b>Tushuntirish:</b> ' + (data.uz || '') + '</span>'
+       + (data.ru ? '<span class="fp-row fp-ru"><b>По-русски:</b> ' + data.ru + '</span>' : '');
 }
 function fpPaintPassage() {
   if (!document.body.classList.contains('review-mode')) return;
@@ -4941,7 +4931,41 @@ function fpStart() {
 // PUBLIC API
 // ====================================================================
 
+// ---- stop / resume the clock -------------------------------------------
+function paintPause() {
+  const on  = !!state.paused;
+  const b   = document.getElementById('pause-btn');
+  const lbl = document.getElementById('pause-lbl');
+  const pv  = document.getElementById('pv-clock');
+  if (b)   b.classList.toggle('on', on);
+  if (lbl) lbl.textContent = on ? 'Resume' : 'Stop timer';
+  if (b)   b.querySelector('svg').innerHTML = on
+      ? '<path d="M8 5v14l11-7z"/>'
+      : '<rect x="6" y="4" width="4.3" height="16" rx="1"/>'
+        + '<rect x="13.7" y="4" width="4.3" height="16" rx="1"/>';
+  if (pv)  pv.textContent = fmtMinutesLeft(state.timers.reading);
+  document.body.classList.toggle('exam-paused', on);
+}
+function togglePause() {
+  if (state.stage !== 'reading') return;
+  if (state.paused) {
+    state.paused = false;
+    startTimer('reading', function () {
+      toast('Reading time is up \u2014 exam complete', 'success');
+      finishExam();
+    });
+    paintPause();
+    toast('Timer running again', 'success');
+  } else {
+    pauseTimer();
+    state.paused = true;
+    paintPause();
+  }
+  saveState();
+}
+
 return {
+  togglePause,
   validateStart, beginReading, finishExam, fpPaintPassage,
   switchPassage, jumpToReading, toggleFlag, onReadingInput, onSelectChange, onMultiSelect,
   onDragStart, allowDrop, dragLeave, onDrop, onBankClick, onDropZoneClick,
@@ -5328,7 +5352,7 @@ body.cdi-exit #stage-reading-intro::after{opacity:0}
 
 .map-wrap .gap-input{width:96px;min-width:0;padding:2px 5px;text-align:center;font-size:.82rem;}
 </style>
-<script src="_shared/004c6fb74e39.js"></script>
+<script src="_shared/68ad790dc6be.js"></script>
 
 <!-- ════════════════════════════════════════════════════════════════════════
      MONOCHROME SKIN — grey / black / white only.
@@ -5662,6 +5686,6 @@ function setResFilter(f, btn){
   if (btn) btn.classList.add('active');
 }
 </script>
-<script src="../../track.js" defer></script>
+<div id="pause-veil"><div class="pv"><p class="pv-clock" id="pv-clock">&mdash;</p><p class="pv-ttl">Timer stopped</p><p class="pv-txt">The clock is paused and the paper is hidden. Your answers are kept &mdash; press Resume when you are ready to carry on.</p><button class="pv-btn" type="button" onclick="ExamApp.togglePause()">Resume test</button></div></div><script src="../../track.js" defer></script>
 </body>
 </html>

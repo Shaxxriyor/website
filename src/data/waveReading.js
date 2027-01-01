@@ -434,5 +434,12 @@ export const waveReading = [
     "passage": 3,
     "title": "What Is Social History",
     "questions": 14
+  },
+  {
+    "id": "p2-heart-of-the-community",
+    "wave": 2,
+    "passage": 2,
+    "title": "Heart of the Community",
+    "questions": 13
   }
 ];

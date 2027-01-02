@@ -16,8 +16,9 @@ if (!dirs.length || !dirs.every(existsSync)) {
 }
 const outDir = join('content', 'practice', 'listening');
 const sharedDir = join(outDir, '_shared');
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(sharedDir, { recursive: true });
+// Only the full tests are replaced; the WAVE parts next to them (and the engine they link to) stay.
+for (const file of readdirSync(outDir)) if (/^test-\d+\.html$/.test(file)) rmSync(join(outDir, file));
 
 const pages = [];
 for (const dir of dirs) {

@@ -1,9 +1,10 @@
 import { readingLibrary } from '../data/readingLibrary.js';
 import { listeningBlocks, listeningPractice } from '../data/listeningPractice.js';
+import { waveListening } from '../data/waveListening.js';
 import { averageBand, formatBand } from '../lib/band.js';
 import { formatDate } from '../lib/format.js';
 
-// Reading passages are grouped by passage number; listening tests in blocks of 25.
+// Reading passages are grouped by passage number; listening: the WAVE folders, then the full tests in blocks of 25.
 const SKILLS = {
   reading: {
     title: 'Reading Practice',
@@ -19,9 +20,19 @@ const SKILLS = {
   listening: {
     title: 'Listening Practice',
     head: 'Test',
-    all: listeningPractice,
-    groups: listeningBlocks.map((b) => ({ label: `Tests ${b.label}`, items: b.tests })),
-    name: (t) => t.title,
+    all: [...waveListening, ...listeningPractice],
+    groups: [
+      ...[...new Set(waveListening.map((t) => t.wave))].map((w) => ({ label: `WAVE ${w}`, items: waveListening.filter((t) => t.wave === w) })),
+      ...listeningBlocks.map((b) => ({ label: `Tests ${b.label}`, items: b.tests })),
+    ],
+    name: (t) =>
+      t.part ? (
+        <>
+          <span className="psum__p">P{t.part}</span> {t.title}
+        </>
+      ) : (
+        t.title
+      ),
   },
 };
 

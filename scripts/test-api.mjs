@@ -344,6 +344,7 @@ for (const [path, status] of [
   ['practice/reading/p1-a-brief-history-of-ballet.html', 401],
   ['practice/listening/test-1.html', 200],
   ['practice/listening/test-2.html', 401],
+  ['practice/listening/wave-1-p1-art-fairs.html', 401],
   ['vocab/essential-words-5/unit-01.json', 200],
   ['vocab/collocations/unit-01.json', 200],
   ['vocab/collocations/unit-02.json', 401],
@@ -399,6 +400,7 @@ for (const [path, status] of [
   ['practice/reading/p2-coral-reefs.html', 403],
   ['practice/listening/test-1.html', 200],
   ['practice/listening/test-2.html', 403],
+  ['practice/listening/wave-1-p1-art-fairs.html', 403],
   ['vocab/essential-words-5/unit-01.json', 200],
   ['vocab/essential-words-5/unit-02.json', 403],
   ['mock/full-mock-06-11-2026.html', 403],
@@ -470,6 +472,10 @@ r = await get('vocab/evil.js', studentCookie);
 assert.equal(r.status, 404, 'scripts only from the shared engine folder');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'test-9', topic: 'Listening Test 9', seconds: 120, correct: 31, total: 40, sitting: 'listen0001' } });
 assert.equal(r.status, 200, 'listening test score saved');
+r = await get('practice/listening/wave-1-p1-art-fairs.html', studentCookie);
+assert.equal(r.status, 200, 'WAVE parts open with Listening Practice');
+r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'wave-1-p1-art-fairs', topic: 'Listening WAVE 1 · Part 1 · Art Fairs', seconds: 60, correct: 8, total: 10, sitting: 'wave000001' } });
+assert.ok(r.status < 300, 'WAVE part score saved');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'listening', item: 'pred-l-3-application-form', topic: 'Prediction · Test 3 · Application Form', seconds: 60, correct: 32, total: 40, sitting: 'pred000001' } });
 assert.equal(r.status, 200, 'December Prediction scores are saved');
 r = await asStudent('track', { method: 'POST', body: { kind: 'exercise', skill: 'reading', item: 'pred-r-dj-3', topic: 'Reading · December–January Prediction 3', seconds: 60, correct: 31, total: 40, sitting: 'predr00001' } });

@@ -9,7 +9,9 @@
   var pm = location.pathname.match(/practice\/reading\/(p([1-3])-[a-z0-9-]+)\.html$/);
   var lm = location.pathname.match(/practice\/listening\/(test-(\d{1,3}))\.html$/) ||
     // December–January Prediction, Listening: full tests, the same exam engine.
-    location.pathname.match(/prediction\/listening\/(pred-l-(\d{1,2})-[a-z0-9-]+)\.html$/);
+    location.pathname.match(/prediction\/listening\/(pred-l-(\d{1,2})-[a-z0-9-]+)\.html$/) ||
+    // Listening Practice, WAVE folders: one part, 10 questions, the same exam engine.
+    location.pathname.match(/practice\/listening\/(wave-(\d{1,2})-p[1-4]-[a-z0-9-]+)\.html$/);
   var predicted = /\/prediction\//.test(location.pathname);
   // December–January Prediction, Reading: full tests (3 passages), the Reading Practice engine with its timer.
   var rp = location.pathname.match(/prediction\/reading\/(pred-r-dj-(\d{1,2}))\.html$/);
@@ -150,6 +152,11 @@
       var tt = (document.title || '').replace(/&middot;|·/g, '|').split('|');
       var name = (tt[1] || '').trim();
       return 'Prediction · Test ' + lm[2] + (name ? ' · ' + name : '');
+    }
+    if (lm && /^wave-/.test(item)) {
+      // "IELTS Listening Part 1 · Art Fairs · @READING_CDI" → "Listening WAVE 1 · Part 1 · Art Fairs"
+      var wt = (document.title || '').split('·');
+      return 'Listening WAVE ' + lm[2] + ' · Part ' + item.match(/-p([1-4])-/)[1] + ' · ' + (wt[1] || '').trim();
     }
     if (lm) return 'Listening Test ' + lm[2];
     if (rp) return 'Reading · December–January Prediction ' + rp[2];

@@ -4,6 +4,7 @@ import { listeningBlocks } from '../data/listeningPractice.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { waveReading } from '../data/waveReading.js';
+import { waveListening } from '../data/waveListening.js';
 import { BookIcon, ListeningIcon, LockIcon, SearchIcon, Tick } from './Icons.jsx';
 import { askToSignIn, isFreeNow, isTrialPractice } from '../lib/access.js';
 import { PracticeSummary } from './PracticeSummary.jsx';
@@ -20,6 +21,9 @@ const tones = { 0: 'sky', 1: 'mint', 2: 'peach', 3: 'lilac', 4: 'rose' };
 const count = (list, n) => list.filter((p) => p.group === n).length;
 // Reading: the WAVE folders first, then single passages grouped by passage number.
 const READING_WAVES = [...new Set(waveReading.map((p) => p.wave))];
+// Listening: the WAVE folders (single parts) first, then the full tests in blocks of 25.
+const LISTENING_WAVES = [...new Set(waveListening.map((t) => t.wave))];
+const isWave = (g) => String(g).startsWith('wave-');
 const groupName = (g) => (typeof g === 'string' && g.startsWith('wave-') ? `WAVE ${g.slice(5)}` : `Passage ${g}`);
 
 const LIBRARIES = {
@@ -43,13 +47,17 @@ const LIBRARIES = {
     icon: ListeningIcon,
     unit: 'tests',
     grouped: true,
-    groupName: (g) => `Tests ${listeningBlocks[g - 1].label}`,
-    items: listeningBlocks.flatMap((b) =>
-      b.tests.map((t) => ({ ...t, group: b.id, tone: tones[b.id % 5], badge: String(t.no), meta: '4 parts · audio included' })),
-    ),
-    filters: listeningBlocks.map((b) => ({ id: b.id, label: b.label })),
-    subtitle: (items) => `${items.length} full IELTS Listening tests · 4 parts, 40 questions each, with audio`,
-    search: 'Find a test by number, e.g. 25',
+    groupName: (g) => (isWave(g) ? groupName(g) : `Tests ${listeningBlocks[g - 1].label}`),
+    items: [
+      ...waveListening.map((t) => ({ ...t, group: `wave-${t.wave}`, tone: 'peach', badge: `P${t.part}`, meta: `Part ${t.part} · audio included` })),
+      ...listeningBlocks.flatMap((b) =>
+        b.tests.map((t) => ({ ...t, group: b.id, tone: tones[b.id % 5], badge: String(t.no), meta: '4 parts · audio included' })),
+      ),
+    ],
+    filters: [...LISTENING_WAVES.map((w) => ({ id: `wave-${w}`, label: `WAVE ${w}` })), ...listeningBlocks.map((b) => ({ id: b.id, label: b.label }))],
+    subtitle: (items) =>
+      `${LISTENING_WAVES.map((w) => `WAVE ${w}: ${count(items, `wave-${w}`)} single parts, 10 questions each`).join(' · ')} · ${items.filter((t) => t.no).length} full tests, 40 questions each · all with audio`,
+    search: 'Find a test by number or name, e.g. 25 or art fairs',
   },
   'prediction-listening': {
     title: 'December–January Prediction · Listening',

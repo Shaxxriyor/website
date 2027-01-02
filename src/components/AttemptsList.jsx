@@ -2,6 +2,7 @@ import { formatDate } from '../lib/format.js';
 import { formatBand } from '../lib/band.js';
 import { readingLibrary } from '../data/readingLibrary.js';
 import { listeningPractice } from '../data/listeningPractice.js';
+import { waveListening } from '../data/waveListening.js';
 import { predictionListening } from '../data/predictionListening.js';
 import { predictionReading } from '../data/predictionReading.js';
 import { READING_TITLES } from '../lib/marathons.js';
@@ -9,6 +10,7 @@ import { READING_TITLES } from '../lib/marathons.js';
 const practiceTitle = new Map([
   ...readingLibrary.map((p) => [p.id, `Passage ${p.passage} · ${p.title}`]),
   ...listeningPractice.map((t) => [t.id, `Listening Practice · Test ${t.no}`]),
+  ...waveListening.map((t) => [t.id, `Listening WAVE ${t.wave} · Part ${t.part} · ${t.title}`]),
   ...predictionListening.map((t) => [t.id, `Prediction · Test ${t.no} · ${t.title}`]),
   ...predictionReading.map((t) => [t.id, `Reading · ${t.title}`]),
 ]);

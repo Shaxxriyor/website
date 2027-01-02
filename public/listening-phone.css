@@ -1,5 +1,5 @@
 /* READING_CDI · phone layout for the full Listening Practice tests.
-   Loaded by track.js on practice/listening/test-N.html. The test pages are built
+   Loaded by track.js on practice/listening/*.html. The test pages are built
    for a laptop screen; these rules only apply on narrow screens. */
 /* The fold-away button of the transcript is for phones only (switched on below). */
 .rcdi-tp-toggle { display: none; }

@@ -1,5 +1,5 @@
 /* READING_CDI · phone helpers for the full Listening Practice tests.
-   Loaded by track.js on practice/listening/test-N.html (for everyone).
+   Loaded by track.js on practice/listening/*.html (for everyone).
    - the phone stylesheet (listening-phone.css)
    - matching questions: tap a word, then tap a box (dragging across a long
      page is hard on a phone), and the page scrolls while a word is dragged
